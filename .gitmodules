@@ -1,0 +1,6 @@
+[submodule "LINUXOS-THP-CS477Proj"]
+	path = LINUXOS-THP-CS477Proj
+	url = git@github.com:ADMINGUOYU/LINUXOS-THP-CS477Proj.git
+[submodule "CS477-Proj-THP_Benchmarking"]
+	path = CS477-Proj-THP_Benchmarking
+	url = git@github.com:Chocolat2/CS477-Proj-THP_Benchmarking.git
