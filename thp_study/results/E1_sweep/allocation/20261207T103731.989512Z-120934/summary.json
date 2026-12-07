@@ -1,0 +1,101 @@
+{
+  "groups": [
+    {
+      "test": "allocation",
+      "pattern": "churn",
+      "policy": "disabled",
+      "allocator": "glibc",
+      "metrics": {
+        "active_total_ns": {
+          "median": 293873521.5,
+          "min": 288739855,
+          "max": 343357101,
+          "count": 50
+        },
+        "total_ns": {
+          "median": 293873521.5,
+          "min": 288739855,
+          "max": 343357101,
+          "count": 50
+        },
+        "cold_ns": {
+          "median": 148399957.0,
+          "min": 145769423,
+          "max": 150741914,
+          "count": 50
+        },
+        "steady_ns": {
+          "median": 141495669.5,
+          "min": 137525351,
+          "max": 179273424,
+          "count": 50
+        },
+        "rss_kib": {
+          "median": 274284.0,
+          "min": 271292,
+          "max": 274956,
+          "count": 50
+        },
+        "anon_huge_kib": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0,
+          "count": 50
+        }
+      }
+    },
+    {
+      "test": "allocation",
+      "pattern": "churn",
+      "policy": "always",
+      "allocator": "glibc",
+      "metrics": {
+        "active_total_ns": {
+          "median": 293751600.0,
+          "min": 289767640,
+          "max": 331368659,
+          "count": 50
+        },
+        "total_ns": {
+          "median": 293751600.0,
+          "min": 289767640,
+          "max": 331368659,
+          "count": 50
+        },
+        "cold_ns": {
+          "median": 148446044.5,
+          "min": 146747511,
+          "max": 150433518,
+          "count": 50
+        },
+        "steady_ns": {
+          "median": 141476929.0,
+          "min": 137698803,
+          "max": 179919473,
+          "count": 50
+        },
+        "rss_kib": {
+          "median": 274280.0,
+          "min": 271292,
+          "max": 274956,
+          "count": 50
+        },
+        "anon_huge_kib": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0,
+          "count": 50
+        }
+      }
+    }
+  ],
+  "note": "Active totals exclude the observation wait. Medians are descriptive; inspect coverage, counter availability and raw runs.",
+  "instrumented_build": false,
+  "controlled_host_policies": true,
+  "sample_status_counts": {
+    "ok": 100,
+    "failed": 0,
+    "unavailable": 0,
+    "pending": 0
+  }
+}

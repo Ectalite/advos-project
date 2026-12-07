@@ -1,0 +1,8 @@
+[2026-12-07 10:46:06] Study run started: experiments ['E2']; originals journaled to `host_original.json`
+[2026-12-07 10:46:06] E2_scaling/regions_16: already done, skipped
+[2026-12-07 10:46:06] E2_scaling/regions_64: already done, skipped
+[2026-12-07 10:46:06] E2_scaling/regions_256: already done, skipped
+[2026-12-07 10:46:06] E2_scaling/regions_1024: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+[2026-12-07 10:53:33] E2_scaling/regions_1024: END rc=0 in 447.3s, samples {'ok': 90}, vmstat {thp_fault_alloc: 30878, thp_collapse_alloc: 30754, thp_split_pmd: 19}
+[2026-12-07 10:53:33] Host THP / khugepaged / perf settings restored to original values.
+[2026-12-07 10:53:33] Study run finished.

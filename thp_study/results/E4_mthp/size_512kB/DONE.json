@@ -1,0 +1,55 @@
+{
+  "exp": "E4_mthp",
+  "name": "size_512kB",
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+    "/sys/kernel/mm/transparent_hugepage/enabled": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "always",
+    "/sys/kernel/mm/transparent_hugepage/use_zero_page": "0",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "never"
+  },
+  "driver_args": [
+    "--environment",
+    "observe",
+    "--regions",
+    "256",
+    "--iterations",
+    "10",
+    "--repetitions",
+    "5",
+    "--policy",
+    "always",
+    "--defrag_schemes",
+    "always",
+    "--use_zero_page",
+    "0",
+    "--pattern",
+    "dense",
+    "sparse",
+    "random"
+  ],
+  "binaries": [
+    "matrix",
+    "chase",
+    "hash"
+  ],
+  "returncode": 0,
+  "seconds": 25.3,
+  "sample_status": {
+    "ok": 45
+  },
+  "vmstat_thp_delta": {
+    "thp_deferred_split_page": 30720
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "exp": "E1_sweep",
+  "name": "allocation",
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000"
+  },
+  "driver_args": [
+    "--regions",
+    "256",
+    "--iterations",
+    "10",
+    "--repetitions",
+    "5",
+    "--use_zero_page",
+    "1",
+    "0",
+    "--allocator",
+    "glibc"
+  ],
+  "binaries": [
+    "allocation"
+  ],
+  "returncode": 0,
+  "seconds": 37.7,
+  "sample_status": {
+    "ok": 100
+  },
+  "vmstat_thp_delta": {
+    "thp_fault_alloc": 13,
+    "thp_collapse_alloc": 16,
+    "thp_deferred_split_page": 17,
+    "thp_split_pmd": 17
+  }
+}
