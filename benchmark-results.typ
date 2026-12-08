@@ -252,7 +252,7 @@ The `phase` result showed that memory filled once and then left unused is never 
 
 === External benchmarks (E6)
 
-The five benchmarks ran unmodified, with the same harness as the kernels.
+The five benchmarks ran unmodified, with the same harness as the kernels, on the distribution kernel (Linux 6.8.0-149).
 
 - *GUPS:* the vMitosis version, 8 GiB table, $2^(30)$ updates.
 - *GAPBS:* BFS, PageRank (PR) and connected components (CC) on a saved Kronecker graph with $2^(25)$ vertices and 524 million edges, 8 threads.
@@ -295,6 +295,7 @@ The configurations covered clean and fragmented memory, every `enabled` and `def
   - `madvise` with opt-in kept almost everything (GUPS 1.30, GraphSAGE 0.68).
   - So a targeted policy that only asks for huge pages where they pay off is better than a system-wide `always`.
 - *Our handler gives the best GUPS (1.62×)* and is close to `always` on PageRank and Redis throughput. It merges all 4,096 regions of the GUPS table.
+  On fragmented memory it still reaches 1.52×, far ahead of `always` (1.01), even though 947 of the 4,096 regions could not be merged. Asking for each region explicitly gets most of the huge pages that `always` misses.
 - *But it is very expensive for programs that keep allocating large blocks.* Every new block of at least 4 MiB becomes a container whose first touches go through `userfaultfd`:
   - BFS is 3.2× slower and CC 1.6× slower: they allocate new arrays for every trial.
   - GraphSAGE creates 5,150 containers per run and becomes 8–36× slower.
