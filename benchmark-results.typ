@@ -1,6 +1,40 @@
+== Experiments
+
+The study is split into seven experiments, E1 to E7. Each one changes one group of THP settings and keeps everything else fixed, so that every effect can be traced to a single cause. E1–E5 and E7 use the project's own C kernels (`matrix`, `chase`, `hash`, `allocation`) on a 512 MiB working set, unless stated otherwise. E6 uses the external benchmarks.
+
+/ E1 — Full sweep: the baseline experiment. It runs every combination of policy (`disabled`, `always`, `khugepaged`, `selective`), access pattern (`dense`, `sparse`, `random`, `phase`), `defrag` mode (5) and `use_zero_page` (0 or 1) on the `matrix`, `chase` and `hash` kernels, plus the `allocation` kernel. It answers: _when do huge pages help, and when do they hurt?_
+
+/ E2 — Working-set size: runs `disabled`, `always` and `selective` on working sets of 32 MiB, 128 MiB, 512 MiB and 2 GiB. It answers: _how does the gain change as the data stops fitting in the caches and the TLB?_
+
+/ E3 — `khugepaged` settings: changes how often and how far the background thread scans (`scan_sleep_millisecs`, `pages_to_scan`), how sparse a region it may still merge (`max_ptes_none`), and whether it may compact (`khugepaged/defrag`). Each run then waits 3 s to give the thread time to act. It answers: _can merging later, in the background, replace allocating huge pages at fault time?_
+
+/ E4 — Multi-size THP (mTHP): enables one page size at a time, from 16 KiB to 2 MiB, against a 4 KiB baseline. It answers: _do sizes between 4 KiB and 2 MiB give part of the gain at a lower memory cost?_
+
+/ E5 — Fragmentation: repeats the `defrag` comparison on memory deliberately fragmented by a helper program, so that a huge page can only be obtained by compaction. It uses a 2 GiB working set and compares against the same runs on clean memory. It answers: _what does `defrag` do when free 2 MiB blocks are rare?_
+
+/ E6 — External benchmarks: runs GUPS, GAPBS, Redis, Fleetbench and a GraphBench model, unmodified, under every `enabled` and `defrag` mode, each mTHP size, with and without opt-in, and on clean and fragmented memory. Our handler is applied through a library loaded before the program (`LD_PRELOAD`). It answers: _do the effects seen on the kernels hold for real applications?_
+
+/ E7 — Reclaim: tests the new `selective_reclaim` policy, which gives back huge pages that are no longer used. It adds a `partial` pattern (half of each region used), uses a temporary swap file, and varies how long a region must stay unused before it is reclaimed. It answers: _can memory that was merged into huge pages, then left unused, be returned without losing the gain?_
+
+#figure(
+  table(
+    columns: 3,
+    align: (center, left, right),
+    table.header([*Exp.*], [*What varies*], [*Samples*]),
+    [E1], [all settings: policy × pattern × `defrag` × `use_zero_page`], [2,500],
+    [E2], [working-set size, 32 MiB to 2 GiB], [360],
+    [E3], [`khugepaged` settings], [288],
+    [E4], [multi-size THP (mTHP), 16 KiB to 2 MiB], [405],
+    [E5], [`defrag` on clean vs fragmented memory], [440],
+    [E6], [external benchmarks under every THP configuration], [438 runs],
+    [E7], [reclaiming unused huge pages (`selective_reclaim`)], [370],
+  ),
+  caption: [Experiments of the study.],
+)
+
 == Benchmark Results
 
-This section summarises the THP study (`thp_study_new/`, run on 2026-12-07). The raw data is in `thp_study_new/data/samples.csv`, and the detailed report is in `thp_study_new/REPORT.md`.
+This section summarises the THP study (`thp_study/`, run on 2026-12-07). The raw data is in `thp_study/data/samples.csv`, and the detailed report is in `thp_study/REPORT.md`.
 
 === Setup and scope
 
@@ -27,22 +61,7 @@ This section summarises the THP study (`thp_study_new/`, run on 2026-12-07). The
 - *Method:*
   - *Kernels:* 4,363 samples, all successful. Each sample is a fresh process pinned to one CPU. Each configuration was run 5 times (3 for E3) in shuffled order, and we report the median.
   - *External benchmarks:* 438 runs, all successful, with 3 repetitions per configuration.
-
-#figure(
-  table(
-    columns: 3,
-    align: (center, left, right),
-    table.header([*Exp.*], [*What varies*], [*Samples*]),
-    [E1], [all settings: policy × pattern × `defrag` × `use_zero_page`], [2,500],
-    [E2], [working-set size, 32 MiB to 2 GiB], [360],
-    [E3], [`khugepaged` settings], [288],
-    [E4], [multi-size THP (mTHP), 16 KiB to 2 MiB], [405],
-    [E5], [`defrag` on clean vs fragmented memory], [440],
-    [E6], [external benchmarks under every THP configuration], [438 runs],
-    [E7], [reclaiming unused huge pages (`selective_reclaim`)], [370],
-  ),
-  caption: [Experiments of the study.],
-)
+- *Experiments:* E1–E7, described in the previous section.
 
 #block(inset: 8pt, stroke: 0.5pt, radius: 4pt)[
   *How to read this section.* The kernels (E1–E5, E7) are simplified access patterns. They explain _mechanisms_: `chase` behaves like GUPS or btree lookups, `hash` like Redis key lookups, `matrix` like a STREAM-style scan, and `allocation` like Fleetbench's allocator tests. E6 shows the effect on _real applications_, and our conclusions about which policy to build rely on it first.
@@ -65,14 +84,14 @@ This section summarises the THP study (`thp_study_new/`, run on 2026-12-07). The
   caption: [E1, 512 MiB, `defrag=always`, `use_zero_page=0`, median of 5 runs.],
 )
 
-#figure(image("thp_study_new/plots/E1_steady_per_op_by_policy.png", width: 90%), caption: [Steady-state time per operation for each policy (E1).])
+#figure(image("thp_study/plots/E1_steady_per_op_by_policy.png", width: 90%), caption: [Steady-state time per operation for each policy (E1).])
 
 *Remarks.*
 - *The gain follows the dTLB miss rate.* Workloads that wait on memory latency (`chase`, `hash`) gain about 30–43%. The sequential `matrix` gains only 7–13%, because the hardware prefetcher already hides most of the address-translation cost. E6 confirms this on real programs: GUPS and PageRank gain the most.
 - *Filling memory is 36–48% cheaper* with huge pages: one page fault per 2 MiB instead of 512. This matters for short-lived processes and for workloads that allocate often.
 - *Sparse data is the worst case.* Under `always`, each region where only 4 pages are touched still gets a whole 2 MiB page. On `chase · sparse`, memory use (RSS) grows from 5.8 to 514 MiB (88×), and the total runtime from 3.3 to 199 ms (60×). Almost all of that time is spent zeroing huge pages.
 
-#figure(image("thp_study_new/plots/E1_memory_footprint.png", width: 85%), caption: [Memory use (RSS) per policy and pattern: the sparse pattern under `always` uses 88× more memory.])
+#figure(image("thp_study/plots/E1_memory_footprint.png", width: 85%), caption: [Memory use (RSS) per policy and pattern: the sparse pattern under `always` uses 88× more memory.])
 
 === Working-set size (E2)
 
@@ -126,7 +145,7 @@ This section summarises the THP study (`thp_study_new/`, run on 2026-12-07). The
   caption: [E5, `always` policy, 2 GiB working set, fragmented memory unless stated, median of 5 runs.],
 )
 
-#figure(image("thp_study_new/plots/E5_defrag_fragmented.png", width: 90%), caption: [E5: effect of `defrag` on clean and fragmented memory.])
+#figure(image("thp_study/plots/E5_defrag_fragmented.png", width: 90%), caption: [E5: effect of `defrag` on clean and fragmented memory.])
 
 *Remarks.*
 - *On fragmented memory, `defrag` decides whether huge pages exist at all.* The three modes that compact immediately (`always`, `madvise`, `defer+madvise`) keep about 95% coverage and the full steady-state gain. They pay with about 1,100 compaction stalls per 2 GiB, which makes filling memory 70–90% more expensive than on clean memory, and about 20% more expensive than with 4 KiB pages.
@@ -159,7 +178,7 @@ This section summarises the THP study (`thp_study_new/`, run on 2026-12-07). The
 
 === Multi-size THP (mTHP, E4)
 
-#figure(image("thp_study_new/plots/E4_mthp_sizes.png", width: 90%), caption: [Effect of each mTHP size from 16 KiB to 2 MiB (E4).])
+#figure(image("thp_study/plots/E4_mthp_sizes.png", width: 90%), caption: [Effect of each mTHP size from 16 KiB to 2 MiB (E4).])
 
 *Remarks.*
 - *On x86, sizes below 2 MiB mostly make page faults cheaper.* Filling memory for `chase · dense` costs 2.1 µs per page at 4 KiB and 1.3 µs at 32 KiB. But steady-state time barely changes (116 → 108 ns/op), and the dTLB miss rate stays at 11% for every size below 2 MiB. Only at 2 MiB does a page skip one level of the page table, and the time drops to 95 ns/op.
@@ -211,7 +230,7 @@ The `phase` result showed that memory filled once and then left unused is never 
   caption: [E7, 512 MiB, with a temporary 4 GiB swap file, median of 5 runs, cold threshold of 3 rounds.],
 )
 
-#figure(image("thp_study_new/plots/E7_reclaim_main.png", width: 90%), caption: [E7: memory use and steady-state time with and without reclaim.])
+#figure(image("thp_study/plots/E7_reclaim_main.png", width: 90%), caption: [E7: memory use and steady-state time with and without reclaim.])
 
 #figure(
   table(
