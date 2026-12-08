@@ -10,15 +10,19 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
 import pandas as pd
 
 STUDY = Path(__file__).resolve().parent
-RESULTS = Path(sys.argv[1]) if len(sys.argv) > 1 else STUDY / "results" / "E6_external"
+EXP = os.environ.get("E6_EXP", "E6_external")          # E8_bpf_fault -> data/E8_*.csv, E8_SUMMARY.md
+TAG = EXP.split("_")[0]
+RESULTS = Path(sys.argv[1]) if len(sys.argv) > 1 else STUDY / "results" / EXP
 DATA = STUDY / "data"
 BASE = "clean__never"
+KERNELS = "?"
 
 
 def metrics_of(case: str, m: dict) -> dict[str, float]:
@@ -59,7 +63,7 @@ def metrics_of(case: str, m: dict) -> dict[str, float]:
         out["huge_MiB"] = max(m.get(t, {}).get("max_anon_huge_kib", 0) for t in ("quotes", "algoreas")) / 1024
     stats = m.get("interpose")
     if stats is not None:   # LD_PRELOAD interposer: per-process counters, summed over the case's processes
-        for key in ("created", "promoted_regions", "failed_regions", "create_failures"):
+        for key in ("created", "promoted_regions", "failed_regions", "create_failures", "collapse_backoffs", "mremap_merges", "bpf_published"):
             out[f"interpose_{key}"] = sum(s.get(key, 0) for s in stats.values())
         out["interpose_peak_live_MiB"] = max((s.get("peak_live_bytes", 0) for s in stats.values()), default = 0) / 2**20
     return {k: v for k, v in out.items() if v is not None}
@@ -87,9 +91,12 @@ def main() -> int:
     if not rows:
         print(f"no E6 runs under {RESULTS}")
         return 1
+    global KERNELS
+    # E6 runs predate the "kernel" field; all of them ran on 6.8.0-149-generic
+    KERNELS = ", ".join(sorted({json.loads(d.read_text()).get("kernel", "6.8.0-149-generic") for d in RESULTS.glob("*/DONE.json")}))
     df = pd.DataFrame(rows)
     DATA.mkdir(exist_ok = True)
-    df.to_csv(DATA / "E6_runs.csv", index = False)
+    df.to_csv(DATA / f"{TAG}_runs.csv", index = False)
     failed = df[~df.ok].groupby(["config", "case"]).rep.nunique()
     df = df[df.ok]
 
@@ -97,7 +104,7 @@ def main() -> int:
     base = med[med.config == BASE].set_index(["case", "metric"])["median"]
     med["ratio_vs_never"] = med.apply(lambda r: r["median"] / base.get((r["case"], r["metric"]), float("nan")), axis = 1)
     med["better"] = med.metric.map(lambda m: "higher" if higher_is_better(m) else "lower")
-    med.to_csv(DATA / "E6_summary.csv", index = False)
+    med.to_csv(DATA / f"{TAG}_summary.csv", index = False)
 
     # fleetbench: one geomean ratio per suite + overall (cpu_time, lower is better)
     fleet = med[med.metric.str.startswith("fleet::")].copy()
@@ -110,7 +117,7 @@ def main() -> int:
     order = [c for c in [BASE] + sorted(configs) if c in set(med.config)]
     order = list(dict.fromkeys(order))
     main_metrics = med[~med.metric.str.startswith("fleet::")]
-    lines = ["# E6 - kernel THP configurations on the external benchmarks", "",
+    lines = [f"# {TAG} - THP configurations on the external benchmarks ({EXP}, kernel of the runs: {KERNELS})", "",
              f"Runs: {len(set(zip(df.config, df.case, df.rep)))} ok"
              + (f", failed (config/case: reps) {failed.to_dict()}" if len(failed) else "") + ".",
              f"Values are `median(config) / median({BASE})` over repetitions; `huge_MiB` is the absolute",
@@ -136,7 +143,7 @@ def main() -> int:
                   tab.round(0).reset_index().to_markdown(index = False), ""]
     base_abs = main_metrics[main_metrics.config == BASE][["case", "metric", "median", "n"]]
     lines += [f"## Absolute baseline ({BASE})", "", base_abs.round(3).to_markdown(index = False), ""]
-    (STUDY / "E6_SUMMARY.md").write_text("\n".join(lines))
+    (STUDY / f"{TAG}_SUMMARY.md").write_text("\n".join(lines))
     print("\n".join(lines))
     return 0
 

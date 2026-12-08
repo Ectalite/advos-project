@@ -1,4 +1,4 @@
-# E6 - kernel THP configurations on the external benchmarks
+# E6 - THP configurations on the external benchmarks (E6_external, kernel of the runs: 6.8.0-149-generic)
 
 Runs: 438 ok.
 Values are `median(config) / median(clean__never)` over repetitions; `huge_MiB` is the absolute
@@ -177,28 +177,28 @@ median peak AnonHugePages. Time-like metrics: < 1 is faster. `_rps` / `GUPS`: > 
 
 ## Interposer counters (absolute medians per run, summed over the case's processes)
 
-| case       | config                             |   create_failures |   created |   failed_regions |   peak_live_MiB |   promoted_regions |
-|:-----------|:-----------------------------------|------------------:|----------:|-----------------:|----------------:|-------------------:|
-| fleetbench | clean__interpose_selective         |                 0 |        13 |                0 |            4096 |               1473 |
-| fleetbench | clean__interpose_selective_reclaim |                 0 |        12 |                0 |            4096 |               1472 |
-| fleetbench | frag__interpose_selective          |                 0 |        13 |               63 |            4096 |               1410 |
-| fleetbench | frag__interpose_selective_reclaim  |                 0 |        12 |               12 |            4096 |               1456 |
-| gapbs      | clean__interpose_selective         |                 0 |        55 |               13 |            4518 |               8217 |
-| gapbs      | clean__interpose_selective_reclaim |                 0 |        55 |               19 |            4518 |               8211 |
-| gapbs      | frag__interpose_selective          |                 0 |        55 |              307 |            4518 |               7923 |
-| gapbs      | frag__interpose_selective_reclaim  |                 0 |        55 |              799 |            4518 |               7431 |
-| graphbench | clean__interpose_selective         |                 0 |      5150 |             6653 |            8154 |              40789 |
-| graphbench | clean__interpose_selective_reclaim |                 0 |      5150 |             5494 |            8154 |              41948 |
-| graphbench | frag__interpose_selective          |                 0 |      5150 |             8438 |            8154 |              39004 |
-| graphbench | frag__interpose_selective_reclaim  |                 0 |      5150 |             6622 |            8154 |              40820 |
-| gups       | clean__interpose_selective         |                 0 |         1 |                0 |            8194 |               4096 |
-| gups       | clean__interpose_selective_reclaim |                 0 |         1 |                0 |            8194 |               4096 |
-| gups       | frag__interpose_selective          |                 0 |         1 |              947 |            8194 |               3149 |
-| gups       | frag__interpose_selective_reclaim  |                 0 |         1 |              604 |            8194 |               3492 |
-| redis      | clean__interpose_selective         |                 0 |        39 |                2 |            3454 |               1592 |
-| redis      | clean__interpose_selective_reclaim |                 0 |        39 |                2 |            3454 |               1592 |
-| redis      | frag__interpose_selective          |                 0 |        39 |               85 |            3454 |               1510 |
-| redis      | frag__interpose_selective_reclaim  |                 0 |        39 |              108 |            3454 |               1486 |
+| case       | config                             |   bpf_published |   collapse_backoffs |   create_failures |   created |   failed_regions |   mremap_merges |   peak_live_MiB |   promoted_regions |
+|:-----------|:-----------------------------------|----------------:|--------------------:|------------------:|----------:|-----------------:|----------------:|----------------:|-------------------:|
+| fleetbench | clean__interpose_selective         |               0 |                   0 |                 0 |        13 |                0 |               0 |            4096 |               1473 |
+| fleetbench | clean__interpose_selective_reclaim |               0 |                   0 |                 0 |        12 |                0 |               0 |            4096 |               1472 |
+| fleetbench | frag__interpose_selective          |               0 |                   0 |                 0 |        13 |               63 |               0 |            4096 |               1410 |
+| fleetbench | frag__interpose_selective_reclaim  |               0 |                   0 |                 0 |        12 |               12 |               0 |            4096 |               1456 |
+| gapbs      | clean__interpose_selective         |               0 |                   0 |                 0 |        55 |               13 |               0 |            4518 |               8217 |
+| gapbs      | clean__interpose_selective_reclaim |               0 |                   0 |                 0 |        55 |               19 |               0 |            4518 |               8211 |
+| gapbs      | frag__interpose_selective          |               0 |                   0 |                 0 |        55 |              307 |               0 |            4518 |               7923 |
+| gapbs      | frag__interpose_selective_reclaim  |               0 |                   0 |                 0 |        55 |              799 |               0 |            4518 |               7431 |
+| graphbench | clean__interpose_selective         |               0 |                   0 |                 0 |      5150 |             6653 |               0 |            8154 |              40789 |
+| graphbench | clean__interpose_selective_reclaim |               0 |                   0 |                 0 |      5150 |             5494 |               0 |            8154 |              41948 |
+| graphbench | frag__interpose_selective          |               0 |                   0 |                 0 |      5150 |             8438 |               0 |            8154 |              39004 |
+| graphbench | frag__interpose_selective_reclaim  |               0 |                   0 |                 0 |      5150 |             6622 |               0 |            8154 |              40820 |
+| gups       | clean__interpose_selective         |               0 |                   0 |                 0 |         1 |                0 |               0 |            8194 |               4096 |
+| gups       | clean__interpose_selective_reclaim |               0 |                   0 |                 0 |         1 |                0 |               0 |            8194 |               4096 |
+| gups       | frag__interpose_selective          |               0 |                   0 |                 0 |         1 |              947 |               0 |            8194 |               3149 |
+| gups       | frag__interpose_selective_reclaim  |               0 |                   0 |                 0 |         1 |              604 |               0 |            8194 |               3492 |
+| redis      | clean__interpose_selective         |               0 |                   0 |                 0 |        39 |                2 |               0 |            3454 |               1592 |
+| redis      | clean__interpose_selective_reclaim |               0 |                   0 |                 0 |        39 |                2 |               0 |            3454 |               1592 |
+| redis      | frag__interpose_selective          |               0 |                   0 |                 0 |        39 |               85 |               0 |            3454 |               1510 |
+| redis      | frag__interpose_selective_reclaim  |               0 |                   0 |                 0 |        39 |              108 |               0 |            3454 |               1486 |
 
 ## Absolute baseline (clean__never)
 

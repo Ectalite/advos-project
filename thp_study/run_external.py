@@ -55,9 +55,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_study as rs  # noqa: E402
 import run_fragmented as rf  # noqa: E402  (fragmenter, buddy/vmstat helpers, proactiveness journaling)
 
-EXP = "E6_external"
+EXP = os.environ.get("E6_EXP", "E6_external")   # E8_bpf_fault: the 6.17 bpf_fault set (E6_SET=bpf617)
 UFFD = Path("/proc/sys/vm/unprivileged_userfaultfd")
 INTERPOSE_LIB = rs.ROOT / "build/interpose/libthp_interpose.so"
+INTERPOSE_LIB_BPF = rs.ROOT / "build/interpose/libthp_interpose_bpf.so"   # src/interpose/bpf (bpf_fault kernel only)
 OUT = rs.RESULTS / EXP
 B = Path.home() / "benchmarks"
 CPU = "3"
@@ -103,8 +104,23 @@ INTERPOSE_CONFIGS = [
     config(f"{mem}__interpose_{policy}", "madvise", frag = mem == "frag", interpose = policy, cases = INTERPOSE_CASES)
     for mem in ("clean", "frag") for policy in ("selective", "selective_reclaim")
 ]
+# E8 (bpf_fault kernel, Linux 6.17): the main kernel baselines, the userfaultfd handler and its
+# bpf_fault port, on clean and fragmented memory. Needs CAP_BPF + CAP_PERFMON in this process
+# (ambient, inherited by every benchmark process) for the bpf configurations.
+BPF617_CONFIGS = [
+    config("clean__never", "never"),
+    config("clean__always", "always"),
+    config("clean__madvise_optin", "madvise", optin = True),
+    config("frag__never", "never", frag = True),
+    config("frag__always__always", "always", "always", frag = True),
+    config("frag__madvise_optin__madvise", "madvise", "madvise", frag = True, optin = True),
+    *[config(f"{mem}__interpose_{policy}", "madvise", frag = mem == "frag", interpose = policy, cases = INTERPOSE_CASES)
+      for mem in ("clean", "frag") for policy in ("selective", "bpf")],
+]
 E6_SET = os.environ.get("E6_SET", "kernel")
-if E6_SET == "interpose":
+if E6_SET == "bpf617":
+    CONFIGS = BPF617_CONFIGS
+elif E6_SET == "interpose":
     CONFIGS = INTERPOSE_CONFIGS
 elif E6_SET == "all":
     CONFIGS = CONFIGS + INTERPOSE_CONFIGS
@@ -187,7 +203,7 @@ def base_env(cfg, out) -> dict:
     for key in ("LD_PRELOAD", "THP_INTERPOSE_POLICY", "THP_INTERPOSE_STATS"):
         env.pop(key, None)
     if cfg.get("interpose"):
-        env["LD_PRELOAD"] = str(INTERPOSE_LIB)
+        env["LD_PRELOAD"] = str(INTERPOSE_LIB_BPF if cfg["interpose"] == "bpf" else INTERPOSE_LIB)
         env["THP_INTERPOSE_POLICY"] = cfg["interpose"]
         env["THP_INTERPOSE_STATS"] = str(out / "interpose")   # one <out>/interpose.<pid> per process
     if cfg["optin"]:
@@ -411,7 +427,7 @@ def run_one(cfg, case, rep) -> str:
                 pass
         metrics["interpose"] = stats
     done.write_text(json.dumps({
-        "exp": EXP, "name": name, "config": cfg["name"], "case": case, "rep": rep,
+        "exp": EXP, "kernel": os.uname().release, "name": name, "config": cfg["name"], "case": case, "rep": rep,
         "knobs": {str(p): v for p, v in cfg["knobs"].items()}, "fragmented": cfg["fragmented"],
         "optin": cfg["optin"], "redis_thp_optout": cfg["redis_thp_optout"], "interpose": cfg.get("interpose"),
         "seconds": seconds,
@@ -434,6 +450,11 @@ def main() -> int:
         if any(c["interpose"] for c in CONFIGS):
             if not INTERPOSE_LIB.exists():
                 raise RuntimeError(f"{INTERPOSE_LIB} missing: run make -C src/interpose")
+            if any(c["interpose"] == "bpf" for c in CONFIGS):
+                if not INTERPOSE_LIB_BPF.exists():
+                    raise RuntimeError(f"{INTERPOSE_LIB_BPF} missing: run make -C src/interpose/bpf")
+                if "bpf-fault" not in os.uname().release:
+                    raise RuntimeError(f"bpf configurations need the bpf_fault kernel, running {os.uname().release}")
             rs.write(UFFD, "1")
         gapbs_graph()
         for index, (cfg, case, rep) in enumerate(items, 1):

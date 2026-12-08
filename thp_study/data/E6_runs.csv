@@ -309,6 +309,9 @@ clean__interpose_selective,fleetbench,0,True,interpose_created,11.0,False,0,0
 clean__interpose_selective,fleetbench,0,True,interpose_promoted_regions,1464.0,False,0,0
 clean__interpose_selective,fleetbench,0,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective,fleetbench,0,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,fleetbench,0,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,fleetbench,0,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,fleetbench,0,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,fleetbench,0,True,interpose_peak_live_MiB,4096.0,False,0,0
 clean__interpose_selective,fleetbench,1,True,fleet::proto::BM_PROTO_Arena,98232039.71428572,False,0,0
 clean__interpose_selective,fleetbench,1,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",160.12610429754417,False,0,0
@@ -335,6 +338,9 @@ clean__interpose_selective,fleetbench,1,True,interpose_created,13.0,False,0,0
 clean__interpose_selective,fleetbench,1,True,interpose_promoted_regions,1473.0,False,0,0
 clean__interpose_selective,fleetbench,1,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective,fleetbench,1,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,fleetbench,1,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,fleetbench,1,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,fleetbench,1,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,fleetbench,1,True,interpose_peak_live_MiB,4096.0,False,0,0
 clean__interpose_selective,fleetbench,2,True,fleet::proto::BM_PROTO_Arena,98763030.42857143,False,0,0
 clean__interpose_selective,fleetbench,2,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",150.68155826502814,False,0,0
@@ -361,6 +367,9 @@ clean__interpose_selective,fleetbench,2,True,interpose_created,14.0,False,0,0
 clean__interpose_selective,fleetbench,2,True,interpose_promoted_regions,1474.0,False,0,0
 clean__interpose_selective,fleetbench,2,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective,fleetbench,2,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,fleetbench,2,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,fleetbench,2,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,fleetbench,2,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,fleetbench,2,True,interpose_peak_live_MiB,4096.0,False,0,0
 clean__interpose_selective,gapbs,0,True,gapbs_bfs_trial_s,0.58266,False,0,0
 clean__interpose_selective,gapbs,0,True,gapbs_pr_trial_s,4.57257,False,0,0
@@ -370,6 +379,9 @@ clean__interpose_selective,gapbs,0,True,interpose_created,55.0,False,0,0
 clean__interpose_selective,gapbs,0,True,interpose_promoted_regions,8218.0,False,0,0
 clean__interpose_selective,gapbs,0,True,interpose_failed_regions,12.0,False,0,0
 clean__interpose_selective,gapbs,0,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,gapbs,0,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,gapbs,0,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,gapbs,0,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,gapbs,0,True,interpose_peak_live_MiB,4518.0,False,0,0
 clean__interpose_selective,gapbs,1,True,gapbs_bfs_trial_s,0.58085,False,0,0
 clean__interpose_selective,gapbs,1,True,gapbs_pr_trial_s,4.59995,False,0,0
@@ -379,6 +391,9 @@ clean__interpose_selective,gapbs,1,True,interpose_created,55.0,False,0,0
 clean__interpose_selective,gapbs,1,True,interpose_promoted_regions,8213.0,False,0,0
 clean__interpose_selective,gapbs,1,True,interpose_failed_regions,17.0,False,0,0
 clean__interpose_selective,gapbs,1,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,gapbs,1,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,gapbs,1,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,gapbs,1,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,gapbs,1,True,interpose_peak_live_MiB,4518.0,False,0,0
 clean__interpose_selective,gapbs,2,True,gapbs_bfs_trial_s,0.56972,False,0,0
 clean__interpose_selective,gapbs,2,True,gapbs_pr_trial_s,4.39326,False,0,0
@@ -388,6 +403,9 @@ clean__interpose_selective,gapbs,2,True,interpose_created,55.0,False,0,0
 clean__interpose_selective,gapbs,2,True,interpose_promoted_regions,8217.0,False,0,0
 clean__interpose_selective,gapbs,2,True,interpose_failed_regions,13.0,False,0,0
 clean__interpose_selective,gapbs,2,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,gapbs,2,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,gapbs,2,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,gapbs,2,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,gapbs,2,True,interpose_peak_live_MiB,4518.0,False,0,0
 clean__interpose_selective,graphbench,0,True,graphbench_quotes_epoch_s,39.368,False,0,0
 clean__interpose_selective,graphbench,0,True,graphbench_algoreas_epoch_s,31.193,False,0,0
@@ -396,6 +414,9 @@ clean__interpose_selective,graphbench,0,True,interpose_created,5150.0,False,0,0
 clean__interpose_selective,graphbench,0,True,interpose_promoted_regions,40950.0,False,0,0
 clean__interpose_selective,graphbench,0,True,interpose_failed_regions,6492.0,False,0,0
 clean__interpose_selective,graphbench,0,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,graphbench,0,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,graphbench,0,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,graphbench,0,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,graphbench,0,True,interpose_peak_live_MiB,8154.0,False,0,0
 clean__interpose_selective,graphbench,1,True,graphbench_quotes_epoch_s,39.419,False,0,0
 clean__interpose_selective,graphbench,1,True,graphbench_algoreas_epoch_s,31.285,False,0,0
@@ -404,6 +425,9 @@ clean__interpose_selective,graphbench,1,True,interpose_created,5150.0,False,0,0
 clean__interpose_selective,graphbench,1,True,interpose_promoted_regions,40789.0,False,0,0
 clean__interpose_selective,graphbench,1,True,interpose_failed_regions,6653.0,False,0,0
 clean__interpose_selective,graphbench,1,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,graphbench,1,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,graphbench,1,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,graphbench,1,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,graphbench,1,True,interpose_peak_live_MiB,8154.0,False,0,0
 clean__interpose_selective,graphbench,2,True,graphbench_quotes_epoch_s,39.056,False,0,0
 clean__interpose_selective,graphbench,2,True,graphbench_algoreas_epoch_s,31.545,False,0,0
@@ -412,6 +436,9 @@ clean__interpose_selective,graphbench,2,True,interpose_created,5150.0,False,0,0
 clean__interpose_selective,graphbench,2,True,interpose_promoted_regions,40619.0,False,0,0
 clean__interpose_selective,graphbench,2,True,interpose_failed_regions,6823.0,False,0,0
 clean__interpose_selective,graphbench,2,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,graphbench,2,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,graphbench,2,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,graphbench,2,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,graphbench,2,True,interpose_peak_live_MiB,8154.0,False,0,0
 clean__interpose_selective,gups,0,True,gups_update_s,51.425,False,0,0
 clean__interpose_selective,gups,0,True,gups_GUPS,0.02088,False,0,0
@@ -420,6 +447,9 @@ clean__interpose_selective,gups,0,True,interpose_created,1.0,False,0,0
 clean__interpose_selective,gups,0,True,interpose_promoted_regions,4096.0,False,0,0
 clean__interpose_selective,gups,0,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective,gups,0,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,gups,0,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,gups,0,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,gups,0,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,gups,0,True,interpose_peak_live_MiB,8194.0,False,0,0
 clean__interpose_selective,gups,1,True,gups_update_s,50.923,False,0,0
 clean__interpose_selective,gups,1,True,gups_GUPS,0.02109,False,0,0
@@ -428,6 +458,9 @@ clean__interpose_selective,gups,1,True,interpose_created,1.0,False,0,0
 clean__interpose_selective,gups,1,True,interpose_promoted_regions,4095.0,False,0,0
 clean__interpose_selective,gups,1,True,interpose_failed_regions,1.0,False,0,0
 clean__interpose_selective,gups,1,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,gups,1,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,gups,1,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,gups,1,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,gups,1,True,interpose_peak_live_MiB,8194.0,False,0,0
 clean__interpose_selective,gups,2,True,gups_update_s,50.468,False,0,0
 clean__interpose_selective,gups,2,True,gups_GUPS,0.02128,False,0,0
@@ -436,6 +469,9 @@ clean__interpose_selective,gups,2,True,interpose_created,1.0,False,0,0
 clean__interpose_selective,gups,2,True,interpose_promoted_regions,4096.0,False,0,0
 clean__interpose_selective,gups,2,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective,gups,2,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,gups,2,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,gups,2,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,gups,2,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,gups,2,True,interpose_peak_live_MiB,8194.0,False,0,0
 clean__interpose_selective,redis,0,True,redis_GET_rps,122040.52,False,0,0
 clean__interpose_selective,redis,0,True,redis_GET_p99_ms,0.351,False,0,0
@@ -452,6 +488,9 @@ clean__interpose_selective,redis,0,True,interpose_created,39.0,False,0,0
 clean__interpose_selective,redis,0,True,interpose_promoted_regions,1592.0,False,0,0
 clean__interpose_selective,redis,0,True,interpose_failed_regions,2.0,False,0,0
 clean__interpose_selective,redis,0,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,redis,0,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,redis,0,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,redis,0,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,redis,0,True,interpose_peak_live_MiB,3454.0,False,0,0
 clean__interpose_selective,redis,1,True,redis_GET_rps,127502.23,False,0,0
 clean__interpose_selective,redis,1,True,redis_GET_p99_ms,0.327,False,0,0
@@ -468,6 +507,9 @@ clean__interpose_selective,redis,1,True,interpose_created,39.0,False,0,0
 clean__interpose_selective,redis,1,True,interpose_promoted_regions,1593.0,False,0,0
 clean__interpose_selective,redis,1,True,interpose_failed_regions,1.0,False,0,0
 clean__interpose_selective,redis,1,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,redis,1,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,redis,1,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,redis,1,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,redis,1,True,interpose_peak_live_MiB,3454.0,False,0,0
 clean__interpose_selective,redis,2,True,redis_GET_rps,127016.38,False,0,0
 clean__interpose_selective,redis,2,True,redis_GET_p99_ms,0.335,False,0,0
@@ -484,6 +526,9 @@ clean__interpose_selective,redis,2,True,interpose_created,39.0,False,0,0
 clean__interpose_selective,redis,2,True,interpose_promoted_regions,1591.0,False,0,0
 clean__interpose_selective,redis,2,True,interpose_failed_regions,3.0,False,0,0
 clean__interpose_selective,redis,2,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective,redis,2,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective,redis,2,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective,redis,2,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective,redis,2,True,interpose_peak_live_MiB,3454.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,0,True,fleet::proto::BM_PROTO_Arena,101903718.21428572,False,0,0
 clean__interpose_selective_reclaim,fleetbench,0,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",159.46487678781614,False,0,0
@@ -510,6 +555,9 @@ clean__interpose_selective_reclaim,fleetbench,0,True,interpose_created,14.0,Fals
 clean__interpose_selective_reclaim,fleetbench,0,True,interpose_promoted_regions,1472.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,0,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,0,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,fleetbench,0,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,fleetbench,0,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,fleetbench,0,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,0,True,interpose_peak_live_MiB,4096.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,1,True,fleet::proto::BM_PROTO_Arena,102496669.28571428,False,0,0
 clean__interpose_selective_reclaim,fleetbench,1,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",156.0752090618697,False,0,0
@@ -536,6 +584,9 @@ clean__interpose_selective_reclaim,fleetbench,1,True,interpose_created,12.0,Fals
 clean__interpose_selective_reclaim,fleetbench,1,True,interpose_promoted_regions,1476.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,1,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,1,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,fleetbench,1,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,fleetbench,1,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,fleetbench,1,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,1,True,interpose_peak_live_MiB,4096.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,2,True,fleet::proto::BM_PROTO_Arena,99037382.42857145,False,0,0
 clean__interpose_selective_reclaim,fleetbench,2,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",149.7366475564414,False,0,0
@@ -562,6 +613,9 @@ clean__interpose_selective_reclaim,fleetbench,2,True,interpose_created,12.0,Fals
 clean__interpose_selective_reclaim,fleetbench,2,True,interpose_promoted_regions,1459.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,2,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,2,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,fleetbench,2,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,fleetbench,2,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,fleetbench,2,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,fleetbench,2,True,interpose_peak_live_MiB,4096.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,0,True,gapbs_bfs_trial_s,0.58196,False,0,0
 clean__interpose_selective_reclaim,gapbs,0,True,gapbs_pr_trial_s,4.40161,False,0,0
@@ -571,6 +625,9 @@ clean__interpose_selective_reclaim,gapbs,0,True,interpose_created,55.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,0,True,interpose_promoted_regions,8211.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,0,True,interpose_failed_regions,19.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,0,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,gapbs,0,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,gapbs,0,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,gapbs,0,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,0,True,interpose_peak_live_MiB,4518.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,1,True,gapbs_bfs_trial_s,0.57342,False,0,0
 clean__interpose_selective_reclaim,gapbs,1,True,gapbs_pr_trial_s,4.37094,False,0,0
@@ -580,6 +637,9 @@ clean__interpose_selective_reclaim,gapbs,1,True,interpose_created,55.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,1,True,interpose_promoted_regions,8210.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,1,True,interpose_failed_regions,20.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,1,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,gapbs,1,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,gapbs,1,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,gapbs,1,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,1,True,interpose_peak_live_MiB,4518.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,2,True,gapbs_bfs_trial_s,0.60351,False,0,0
 clean__interpose_selective_reclaim,gapbs,2,True,gapbs_pr_trial_s,4.41904,False,0,0
@@ -589,6 +649,9 @@ clean__interpose_selective_reclaim,gapbs,2,True,interpose_created,55.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,2,True,interpose_promoted_regions,8216.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,2,True,interpose_failed_regions,14.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,2,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,gapbs,2,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,gapbs,2,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,gapbs,2,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,gapbs,2,True,interpose_peak_live_MiB,4518.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,0,True,graphbench_quotes_epoch_s,46.809,False,0,0
 clean__interpose_selective_reclaim,graphbench,0,True,graphbench_algoreas_epoch_s,39.028,False,0,0
@@ -597,6 +660,9 @@ clean__interpose_selective_reclaim,graphbench,0,True,interpose_created,5150.0,Fa
 clean__interpose_selective_reclaim,graphbench,0,True,interpose_promoted_regions,42145.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,0,True,interpose_failed_regions,5297.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,0,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,graphbench,0,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,graphbench,0,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,graphbench,0,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,0,True,interpose_peak_live_MiB,8154.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,1,True,graphbench_quotes_epoch_s,46.897,False,0,0
 clean__interpose_selective_reclaim,graphbench,1,True,graphbench_algoreas_epoch_s,37.377,False,0,0
@@ -605,6 +671,9 @@ clean__interpose_selective_reclaim,graphbench,1,True,interpose_created,5150.0,Fa
 clean__interpose_selective_reclaim,graphbench,1,True,interpose_promoted_regions,41948.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,1,True,interpose_failed_regions,5494.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,1,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,graphbench,1,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,graphbench,1,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,graphbench,1,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,1,True,interpose_peak_live_MiB,8154.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,2,True,graphbench_quotes_epoch_s,46.564,False,0,0
 clean__interpose_selective_reclaim,graphbench,2,True,graphbench_algoreas_epoch_s,38.422,False,0,0
@@ -613,6 +682,9 @@ clean__interpose_selective_reclaim,graphbench,2,True,interpose_created,5150.0,Fa
 clean__interpose_selective_reclaim,graphbench,2,True,interpose_promoted_regions,41781.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,2,True,interpose_failed_regions,5661.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,2,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,graphbench,2,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,graphbench,2,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,graphbench,2,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,graphbench,2,True,interpose_peak_live_MiB,8154.0,False,0,0
 clean__interpose_selective_reclaim,gups,0,True,gups_update_s,78.413,False,0,0
 clean__interpose_selective_reclaim,gups,0,True,gups_GUPS,0.01369,False,0,0
@@ -621,6 +693,9 @@ clean__interpose_selective_reclaim,gups,0,True,interpose_created,1.0,False,0,0
 clean__interpose_selective_reclaim,gups,0,True,interpose_promoted_regions,4096.0,False,0,0
 clean__interpose_selective_reclaim,gups,0,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective_reclaim,gups,0,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,gups,0,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,gups,0,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,gups,0,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,gups,0,True,interpose_peak_live_MiB,8194.0,False,0,0
 clean__interpose_selective_reclaim,gups,1,True,gups_update_s,73.04,False,0,0
 clean__interpose_selective_reclaim,gups,1,True,gups_GUPS,0.0147,False,0,0
@@ -629,6 +704,9 @@ clean__interpose_selective_reclaim,gups,1,True,interpose_created,1.0,False,0,0
 clean__interpose_selective_reclaim,gups,1,True,interpose_promoted_regions,4096.0,False,0,0
 clean__interpose_selective_reclaim,gups,1,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective_reclaim,gups,1,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,gups,1,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,gups,1,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,gups,1,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,gups,1,True,interpose_peak_live_MiB,8194.0,False,0,0
 clean__interpose_selective_reclaim,gups,2,True,gups_update_s,73.6,False,0,0
 clean__interpose_selective_reclaim,gups,2,True,gups_GUPS,0.01459,False,0,0
@@ -637,6 +715,9 @@ clean__interpose_selective_reclaim,gups,2,True,interpose_created,1.0,False,0,0
 clean__interpose_selective_reclaim,gups,2,True,interpose_promoted_regions,4096.0,False,0,0
 clean__interpose_selective_reclaim,gups,2,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective_reclaim,gups,2,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,gups,2,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,gups,2,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,gups,2,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,gups,2,True,interpose_peak_live_MiB,8194.0,False,0,0
 clean__interpose_selective_reclaim,redis,0,True,redis_GET_rps,105585.48,False,0,0
 clean__interpose_selective_reclaim,redis,0,True,redis_GET_p99_ms,0.375,False,0,0
@@ -653,6 +734,9 @@ clean__interpose_selective_reclaim,redis,0,True,interpose_created,39.0,False,0,0
 clean__interpose_selective_reclaim,redis,0,True,interpose_promoted_regions,1589.0,False,0,0
 clean__interpose_selective_reclaim,redis,0,True,interpose_failed_regions,5.0,False,0,0
 clean__interpose_selective_reclaim,redis,0,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,redis,0,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,redis,0,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,redis,0,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,redis,0,True,interpose_peak_live_MiB,3454.0,False,0,0
 clean__interpose_selective_reclaim,redis,1,True,redis_GET_rps,126823.08,False,0,0
 clean__interpose_selective_reclaim,redis,1,True,redis_GET_p99_ms,0.335,False,0,0
@@ -669,6 +753,9 @@ clean__interpose_selective_reclaim,redis,1,True,interpose_created,39.0,False,0,0
 clean__interpose_selective_reclaim,redis,1,True,interpose_promoted_regions,1594.0,False,0,0
 clean__interpose_selective_reclaim,redis,1,True,interpose_failed_regions,0.0,False,0,0
 clean__interpose_selective_reclaim,redis,1,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,redis,1,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,redis,1,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,redis,1,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,redis,1,True,interpose_peak_live_MiB,3454.0,False,0,0
 clean__interpose_selective_reclaim,redis,2,True,redis_GET_rps,125675.51,False,0,0
 clean__interpose_selective_reclaim,redis,2,True,redis_GET_p99_ms,0.335,False,0,0
@@ -685,6 +772,9 @@ clean__interpose_selective_reclaim,redis,2,True,interpose_created,39.0,False,0,0
 clean__interpose_selective_reclaim,redis,2,True,interpose_promoted_regions,1592.0,False,0,0
 clean__interpose_selective_reclaim,redis,2,True,interpose_failed_regions,2.0,False,0,0
 clean__interpose_selective_reclaim,redis,2,True,interpose_create_failures,0.0,False,0,0
+clean__interpose_selective_reclaim,redis,2,True,interpose_collapse_backoffs,0.0,False,0,0
+clean__interpose_selective_reclaim,redis,2,True,interpose_mremap_merges,0.0,False,0,0
+clean__interpose_selective_reclaim,redis,2,True,interpose_bpf_published,0.0,False,0,0
 clean__interpose_selective_reclaim,redis,2,True,interpose_peak_live_MiB,3454.0,False,0,0
 clean__madvise,fleetbench,0,True,fleet::proto::BM_PROTO_Arena,101335773.5,False,0,0
 clean__madvise,fleetbench,0,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",178.04984480368194,False,0,0
@@ -2853,6 +2943,9 @@ frag__interpose_selective,fleetbench,0,True,interpose_created,13.0,True,1799,2
 frag__interpose_selective,fleetbench,0,True,interpose_promoted_regions,998.0,True,1799,2
 frag__interpose_selective,fleetbench,0,True,interpose_failed_regions,442.0,True,1799,2
 frag__interpose_selective,fleetbench,0,True,interpose_create_failures,0.0,True,1799,2
+frag__interpose_selective,fleetbench,0,True,interpose_collapse_backoffs,0.0,True,1799,2
+frag__interpose_selective,fleetbench,0,True,interpose_mremap_merges,0.0,True,1799,2
+frag__interpose_selective,fleetbench,0,True,interpose_bpf_published,0.0,True,1799,2
 frag__interpose_selective,fleetbench,0,True,interpose_peak_live_MiB,4096.0,True,1799,2
 frag__interpose_selective,fleetbench,1,True,fleet::proto::BM_PROTO_Arena,102128293.07142857,True,1225,0
 frag__interpose_selective,fleetbench,1,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",148.35795853021176,True,1225,0
@@ -2879,6 +2972,9 @@ frag__interpose_selective,fleetbench,1,True,interpose_created,12.0,True,1225,0
 frag__interpose_selective,fleetbench,1,True,interpose_promoted_regions,1445.0,True,1225,0
 frag__interpose_selective,fleetbench,1,True,interpose_failed_regions,10.0,True,1225,0
 frag__interpose_selective,fleetbench,1,True,interpose_create_failures,0.0,True,1225,0
+frag__interpose_selective,fleetbench,1,True,interpose_collapse_backoffs,0.0,True,1225,0
+frag__interpose_selective,fleetbench,1,True,interpose_mremap_merges,0.0,True,1225,0
+frag__interpose_selective,fleetbench,1,True,interpose_bpf_published,0.0,True,1225,0
 frag__interpose_selective,fleetbench,1,True,interpose_peak_live_MiB,4096.0,True,1225,0
 frag__interpose_selective,fleetbench,2,True,fleet::proto::BM_PROTO_Arena,103524460.64285715,True,1292,0
 frag__interpose_selective,fleetbench,2,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",139.89747282440538,True,1292,0
@@ -2905,6 +3001,9 @@ frag__interpose_selective,fleetbench,2,True,interpose_created,14.0,True,1292,0
 frag__interpose_selective,fleetbench,2,True,interpose_promoted_regions,1410.0,True,1292,0
 frag__interpose_selective,fleetbench,2,True,interpose_failed_regions,63.0,True,1292,0
 frag__interpose_selective,fleetbench,2,True,interpose_create_failures,0.0,True,1292,0
+frag__interpose_selective,fleetbench,2,True,interpose_collapse_backoffs,0.0,True,1292,0
+frag__interpose_selective,fleetbench,2,True,interpose_mremap_merges,0.0,True,1292,0
+frag__interpose_selective,fleetbench,2,True,interpose_bpf_published,0.0,True,1292,0
 frag__interpose_selective,fleetbench,2,True,interpose_peak_live_MiB,4096.0,True,1292,0
 frag__interpose_selective,gapbs,0,True,gapbs_bfs_trial_s,0.61727,True,2496,0
 frag__interpose_selective,gapbs,0,True,gapbs_pr_trial_s,4.47638,True,2496,0
@@ -2914,6 +3013,9 @@ frag__interpose_selective,gapbs,0,True,interpose_created,55.0,True,2496,0
 frag__interpose_selective,gapbs,0,True,interpose_promoted_regions,8082.0,True,2496,0
 frag__interpose_selective,gapbs,0,True,interpose_failed_regions,148.0,True,2496,0
 frag__interpose_selective,gapbs,0,True,interpose_create_failures,0.0,True,2496,0
+frag__interpose_selective,gapbs,0,True,interpose_collapse_backoffs,0.0,True,2496,0
+frag__interpose_selective,gapbs,0,True,interpose_mremap_merges,0.0,True,2496,0
+frag__interpose_selective,gapbs,0,True,interpose_bpf_published,0.0,True,2496,0
 frag__interpose_selective,gapbs,0,True,interpose_peak_live_MiB,4518.0,True,2496,0
 frag__interpose_selective,gapbs,1,True,gapbs_bfs_trial_s,0.57903,True,2781,0
 frag__interpose_selective,gapbs,1,True,gapbs_pr_trial_s,4.49681,True,2781,0
@@ -2923,6 +3025,9 @@ frag__interpose_selective,gapbs,1,True,interpose_created,55.0,True,2781,0
 frag__interpose_selective,gapbs,1,True,interpose_promoted_regions,7923.0,True,2781,0
 frag__interpose_selective,gapbs,1,True,interpose_failed_regions,307.0,True,2781,0
 frag__interpose_selective,gapbs,1,True,interpose_create_failures,0.0,True,2781,0
+frag__interpose_selective,gapbs,1,True,interpose_collapse_backoffs,0.0,True,2781,0
+frag__interpose_selective,gapbs,1,True,interpose_mremap_merges,0.0,True,2781,0
+frag__interpose_selective,gapbs,1,True,interpose_bpf_published,0.0,True,2781,0
 frag__interpose_selective,gapbs,1,True,interpose_peak_live_MiB,4518.0,True,2781,0
 frag__interpose_selective,gapbs,2,True,gapbs_bfs_trial_s,0.5899,True,6704,0
 frag__interpose_selective,gapbs,2,True,gapbs_pr_trial_s,4.37357,True,6704,0
@@ -2932,6 +3037,9 @@ frag__interpose_selective,gapbs,2,True,interpose_created,55.0,True,6704,0
 frag__interpose_selective,gapbs,2,True,interpose_promoted_regions,5665.0,True,6704,0
 frag__interpose_selective,gapbs,2,True,interpose_failed_regions,2565.0,True,6704,0
 frag__interpose_selective,gapbs,2,True,interpose_create_failures,0.0,True,6704,0
+frag__interpose_selective,gapbs,2,True,interpose_collapse_backoffs,0.0,True,6704,0
+frag__interpose_selective,gapbs,2,True,interpose_mremap_merges,0.0,True,6704,0
+frag__interpose_selective,gapbs,2,True,interpose_bpf_published,0.0,True,6704,0
 frag__interpose_selective,gapbs,2,True,interpose_peak_live_MiB,4518.0,True,6704,0
 frag__interpose_selective,graphbench,0,True,graphbench_quotes_epoch_s,38.834,True,7068,0
 frag__interpose_selective,graphbench,0,True,graphbench_algoreas_epoch_s,32.327,True,7068,0
@@ -2940,6 +3048,9 @@ frag__interpose_selective,graphbench,0,True,interpose_created,5150.0,True,7068,0
 frag__interpose_selective,graphbench,0,True,interpose_promoted_regions,39384.0,True,7068,0
 frag__interpose_selective,graphbench,0,True,interpose_failed_regions,8058.0,True,7068,0
 frag__interpose_selective,graphbench,0,True,interpose_create_failures,0.0,True,7068,0
+frag__interpose_selective,graphbench,0,True,interpose_collapse_backoffs,0.0,True,7068,0
+frag__interpose_selective,graphbench,0,True,interpose_mremap_merges,0.0,True,7068,0
+frag__interpose_selective,graphbench,0,True,interpose_bpf_published,0.0,True,7068,0
 frag__interpose_selective,graphbench,0,True,interpose_peak_live_MiB,8154.0,True,7068,0
 frag__interpose_selective,graphbench,1,True,graphbench_quotes_epoch_s,38.948,True,6726,0
 frag__interpose_selective,graphbench,1,True,graphbench_algoreas_epoch_s,31.9,True,6726,0
@@ -2948,6 +3059,9 @@ frag__interpose_selective,graphbench,1,True,interpose_created,5150.0,True,6726,0
 frag__interpose_selective,graphbench,1,True,interpose_promoted_regions,39004.0,True,6726,0
 frag__interpose_selective,graphbench,1,True,interpose_failed_regions,8438.0,True,6726,0
 frag__interpose_selective,graphbench,1,True,interpose_create_failures,0.0,True,6726,0
+frag__interpose_selective,graphbench,1,True,interpose_collapse_backoffs,0.0,True,6726,0
+frag__interpose_selective,graphbench,1,True,interpose_mremap_merges,0.0,True,6726,0
+frag__interpose_selective,graphbench,1,True,interpose_bpf_published,0.0,True,6726,0
 frag__interpose_selective,graphbench,1,True,interpose_peak_live_MiB,8154.0,True,6726,0
 frag__interpose_selective,graphbench,2,True,graphbench_quotes_epoch_s,38.548,True,13390,0
 frag__interpose_selective,graphbench,2,True,graphbench_algoreas_epoch_s,32.196,True,13390,0
@@ -2956,6 +3070,9 @@ frag__interpose_selective,graphbench,2,True,interpose_created,5150.0,True,13390,
 frag__interpose_selective,graphbench,2,True,interpose_promoted_regions,35605.0,True,13390,0
 frag__interpose_selective,graphbench,2,True,interpose_failed_regions,11837.0,True,13390,0
 frag__interpose_selective,graphbench,2,True,interpose_create_failures,0.0,True,13390,0
+frag__interpose_selective,graphbench,2,True,interpose_collapse_backoffs,0.0,True,13390,0
+frag__interpose_selective,graphbench,2,True,interpose_mremap_merges,0.0,True,13390,0
+frag__interpose_selective,graphbench,2,True,interpose_bpf_published,0.0,True,13390,0
 frag__interpose_selective,graphbench,2,True,interpose_peak_live_MiB,8154.0,True,13390,0
 frag__interpose_selective,gups,0,True,gups_update_s,53.786,True,4838,0
 frag__interpose_selective,gups,0,True,gups_GUPS,0.01996,True,4838,0
@@ -2964,6 +3081,9 @@ frag__interpose_selective,gups,0,True,interpose_created,1.0,True,4838,0
 frag__interpose_selective,gups,0,True,interpose_promoted_regions,3404.0,True,4838,0
 frag__interpose_selective,gups,0,True,interpose_failed_regions,692.0,True,4838,0
 frag__interpose_selective,gups,0,True,interpose_create_failures,0.0,True,4838,0
+frag__interpose_selective,gups,0,True,interpose_collapse_backoffs,0.0,True,4838,0
+frag__interpose_selective,gups,0,True,interpose_mremap_merges,0.0,True,4838,0
+frag__interpose_selective,gups,0,True,interpose_bpf_published,0.0,True,4838,0
 frag__interpose_selective,gups,0,True,interpose_peak_live_MiB,8194.0,True,4838,0
 frag__interpose_selective,gups,1,True,gups_update_s,54.534,True,5090,0
 frag__interpose_selective,gups,1,True,gups_GUPS,0.01969,True,5090,0
@@ -2972,6 +3092,9 @@ frag__interpose_selective,gups,1,True,interpose_created,1.0,True,5090,0
 frag__interpose_selective,gups,1,True,interpose_promoted_regions,3149.0,True,5090,0
 frag__interpose_selective,gups,1,True,interpose_failed_regions,947.0,True,5090,0
 frag__interpose_selective,gups,1,True,interpose_create_failures,0.0,True,5090,0
+frag__interpose_selective,gups,1,True,interpose_collapse_backoffs,0.0,True,5090,0
+frag__interpose_selective,gups,1,True,interpose_mremap_merges,0.0,True,5090,0
+frag__interpose_selective,gups,1,True,interpose_bpf_published,0.0,True,5090,0
 frag__interpose_selective,gups,1,True,interpose_peak_live_MiB,8194.0,True,5090,0
 frag__interpose_selective,gups,2,True,gups_update_s,61.762,True,6504,0
 frag__interpose_selective,gups,2,True,gups_GUPS,0.01739,True,6504,0
@@ -2980,6 +3103,9 @@ frag__interpose_selective,gups,2,True,interpose_created,1.0,True,6504,0
 frag__interpose_selective,gups,2,True,interpose_promoted_regions,1780.0,True,6504,0
 frag__interpose_selective,gups,2,True,interpose_failed_regions,2316.0,True,6504,0
 frag__interpose_selective,gups,2,True,interpose_create_failures,0.0,True,6504,0
+frag__interpose_selective,gups,2,True,interpose_collapse_backoffs,0.0,True,6504,0
+frag__interpose_selective,gups,2,True,interpose_mremap_merges,0.0,True,6504,0
+frag__interpose_selective,gups,2,True,interpose_bpf_published,0.0,True,6504,0
 frag__interpose_selective,gups,2,True,interpose_peak_live_MiB,8194.0,True,6504,0
 frag__interpose_selective,redis,0,True,redis_GET_rps,126023.95,True,1713,0
 frag__interpose_selective,redis,0,True,redis_GET_p99_ms,0.335,True,1713,0
@@ -2996,6 +3122,9 @@ frag__interpose_selective,redis,0,True,interpose_created,39.0,True,1713,0
 frag__interpose_selective,redis,0,True,interpose_promoted_regions,1471.0,True,1713,0
 frag__interpose_selective,redis,0,True,interpose_failed_regions,125.0,True,1713,0
 frag__interpose_selective,redis,0,True,interpose_create_failures,0.0,True,1713,0
+frag__interpose_selective,redis,0,True,interpose_collapse_backoffs,0.0,True,1713,0
+frag__interpose_selective,redis,0,True,interpose_mremap_merges,0.0,True,1713,0
+frag__interpose_selective,redis,0,True,interpose_bpf_published,0.0,True,1713,0
 frag__interpose_selective,redis,0,True,interpose_peak_live_MiB,3454.0,True,1713,0
 frag__interpose_selective,redis,1,True,redis_GET_rps,116400.89,True,1565,0
 frag__interpose_selective,redis,1,True,redis_GET_p99_ms,0.375,True,1565,0
@@ -3012,6 +3141,9 @@ frag__interpose_selective,redis,1,True,interpose_created,39.0,True,1565,0
 frag__interpose_selective,redis,1,True,interpose_promoted_regions,1583.0,True,1565,0
 frag__interpose_selective,redis,1,True,interpose_failed_regions,10.0,True,1565,0
 frag__interpose_selective,redis,1,True,interpose_create_failures,0.0,True,1565,0
+frag__interpose_selective,redis,1,True,interpose_collapse_backoffs,0.0,True,1565,0
+frag__interpose_selective,redis,1,True,interpose_mremap_merges,0.0,True,1565,0
+frag__interpose_selective,redis,1,True,interpose_bpf_published,0.0,True,1565,0
 frag__interpose_selective,redis,1,True,interpose_peak_live_MiB,3454.0,True,1565,0
 frag__interpose_selective,redis,2,True,redis_GET_rps,126198.89,True,1643,0
 frag__interpose_selective,redis,2,True,redis_GET_p99_ms,0.391,True,1643,0
@@ -3028,6 +3160,9 @@ frag__interpose_selective,redis,2,True,interpose_created,39.0,True,1643,0
 frag__interpose_selective,redis,2,True,interpose_promoted_regions,1510.0,True,1643,0
 frag__interpose_selective,redis,2,True,interpose_failed_regions,85.0,True,1643,0
 frag__interpose_selective,redis,2,True,interpose_create_failures,0.0,True,1643,0
+frag__interpose_selective,redis,2,True,interpose_collapse_backoffs,0.0,True,1643,0
+frag__interpose_selective,redis,2,True,interpose_mremap_merges,0.0,True,1643,0
+frag__interpose_selective,redis,2,True,interpose_bpf_published,0.0,True,1643,0
 frag__interpose_selective,redis,2,True,interpose_peak_live_MiB,3454.0,True,1643,0
 frag__interpose_selective_reclaim,fleetbench,0,True,fleet::proto::BM_PROTO_Arena,105158502.53846152,True,1244,0
 frag__interpose_selective_reclaim,fleetbench,0,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",144.91969116129937,True,1244,0
@@ -3054,6 +3189,9 @@ frag__interpose_selective_reclaim,fleetbench,0,True,interpose_created,12.0,True,
 frag__interpose_selective_reclaim,fleetbench,0,True,interpose_promoted_regions,1456.0,True,1244,0
 frag__interpose_selective_reclaim,fleetbench,0,True,interpose_failed_regions,9.0,True,1244,0
 frag__interpose_selective_reclaim,fleetbench,0,True,interpose_create_failures,0.0,True,1244,0
+frag__interpose_selective_reclaim,fleetbench,0,True,interpose_collapse_backoffs,0.0,True,1244,0
+frag__interpose_selective_reclaim,fleetbench,0,True,interpose_mremap_merges,0.0,True,1244,0
+frag__interpose_selective_reclaim,fleetbench,0,True,interpose_bpf_published,0.0,True,1244,0
 frag__interpose_selective_reclaim,fleetbench,0,True,interpose_peak_live_MiB,4096.0,True,1244,0
 frag__interpose_selective_reclaim,fleetbench,1,True,fleet::proto::BM_PROTO_Arena,101293682.78571428,True,1414,0
 frag__interpose_selective_reclaim,fleetbench,1,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",156.42574016463607,True,1414,0
@@ -3080,6 +3218,9 @@ frag__interpose_selective_reclaim,fleetbench,1,True,interpose_created,12.0,True,
 frag__interpose_selective_reclaim,fleetbench,1,True,interpose_promoted_regions,1856.0,True,1414,0
 frag__interpose_selective_reclaim,fleetbench,1,True,interpose_failed_regions,125.0,True,1414,0
 frag__interpose_selective_reclaim,fleetbench,1,True,interpose_create_failures,0.0,True,1414,0
+frag__interpose_selective_reclaim,fleetbench,1,True,interpose_collapse_backoffs,0.0,True,1414,0
+frag__interpose_selective_reclaim,fleetbench,1,True,interpose_mremap_merges,0.0,True,1414,0
+frag__interpose_selective_reclaim,fleetbench,1,True,interpose_bpf_published,0.0,True,1414,0
 frag__interpose_selective_reclaim,fleetbench,1,True,interpose_peak_live_MiB,5120.0,True,1414,0
 frag__interpose_selective_reclaim,fleetbench,2,True,fleet::proto::BM_PROTO_Arena,104603051.84615384,True,1243,0
 frag__interpose_selective_reclaim,fleetbench,2,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",164.4436968681199,True,1243,0
@@ -3106,6 +3247,9 @@ frag__interpose_selective_reclaim,fleetbench,2,True,interpose_created,12.0,True,
 frag__interpose_selective_reclaim,fleetbench,2,True,interpose_promoted_regions,1449.0,True,1243,0
 frag__interpose_selective_reclaim,fleetbench,2,True,interpose_failed_regions,12.0,True,1243,0
 frag__interpose_selective_reclaim,fleetbench,2,True,interpose_create_failures,0.0,True,1243,0
+frag__interpose_selective_reclaim,fleetbench,2,True,interpose_collapse_backoffs,0.0,True,1243,0
+frag__interpose_selective_reclaim,fleetbench,2,True,interpose_mremap_merges,0.0,True,1243,0
+frag__interpose_selective_reclaim,fleetbench,2,True,interpose_bpf_published,0.0,True,1243,0
 frag__interpose_selective_reclaim,fleetbench,2,True,interpose_peak_live_MiB,4096.0,True,1243,0
 frag__interpose_selective_reclaim,gapbs,0,True,gapbs_bfs_trial_s,0.5859,True,2529,0
 frag__interpose_selective_reclaim,gapbs,0,True,gapbs_pr_trial_s,4.34281,True,2529,0
@@ -3115,6 +3259,9 @@ frag__interpose_selective_reclaim,gapbs,0,True,interpose_created,55.0,True,2529,
 frag__interpose_selective_reclaim,gapbs,0,True,interpose_promoted_regions,8084.0,True,2529,0
 frag__interpose_selective_reclaim,gapbs,0,True,interpose_failed_regions,146.0,True,2529,0
 frag__interpose_selective_reclaim,gapbs,0,True,interpose_create_failures,0.0,True,2529,0
+frag__interpose_selective_reclaim,gapbs,0,True,interpose_collapse_backoffs,0.0,True,2529,0
+frag__interpose_selective_reclaim,gapbs,0,True,interpose_mremap_merges,0.0,True,2529,0
+frag__interpose_selective_reclaim,gapbs,0,True,interpose_bpf_published,0.0,True,2529,0
 frag__interpose_selective_reclaim,gapbs,0,True,interpose_peak_live_MiB,4518.0,True,2529,0
 frag__interpose_selective_reclaim,gapbs,1,True,gapbs_bfs_trial_s,0.58847,True,3711,0
 frag__interpose_selective_reclaim,gapbs,1,True,gapbs_pr_trial_s,4.48482,True,3711,0
@@ -3124,6 +3271,9 @@ frag__interpose_selective_reclaim,gapbs,1,True,interpose_created,55.0,True,3711,
 frag__interpose_selective_reclaim,gapbs,1,True,interpose_promoted_regions,7431.0,True,3711,0
 frag__interpose_selective_reclaim,gapbs,1,True,interpose_failed_regions,799.0,True,3711,0
 frag__interpose_selective_reclaim,gapbs,1,True,interpose_create_failures,0.0,True,3711,0
+frag__interpose_selective_reclaim,gapbs,1,True,interpose_collapse_backoffs,0.0,True,3711,0
+frag__interpose_selective_reclaim,gapbs,1,True,interpose_mremap_merges,0.0,True,3711,0
+frag__interpose_selective_reclaim,gapbs,1,True,interpose_bpf_published,0.0,True,3711,0
 frag__interpose_selective_reclaim,gapbs,1,True,interpose_peak_live_MiB,4518.0,True,3711,0
 frag__interpose_selective_reclaim,gapbs,2,True,gapbs_bfs_trial_s,0.61855,True,9395,0
 frag__interpose_selective_reclaim,gapbs,2,True,gapbs_pr_trial_s,5.44809,True,9395,0
@@ -3133,6 +3283,9 @@ frag__interpose_selective_reclaim,gapbs,2,True,interpose_created,55.0,True,9395,
 frag__interpose_selective_reclaim,gapbs,2,True,interpose_promoted_regions,4271.0,True,9395,0
 frag__interpose_selective_reclaim,gapbs,2,True,interpose_failed_regions,3959.0,True,9395,0
 frag__interpose_selective_reclaim,gapbs,2,True,interpose_create_failures,0.0,True,9395,0
+frag__interpose_selective_reclaim,gapbs,2,True,interpose_collapse_backoffs,0.0,True,9395,0
+frag__interpose_selective_reclaim,gapbs,2,True,interpose_mremap_merges,0.0,True,9395,0
+frag__interpose_selective_reclaim,gapbs,2,True,interpose_bpf_published,0.0,True,9395,0
 frag__interpose_selective_reclaim,gapbs,2,True,interpose_peak_live_MiB,4518.0,True,9395,0
 frag__interpose_selective_reclaim,graphbench,0,True,graphbench_quotes_epoch_s,46.491,True,5996,0
 frag__interpose_selective_reclaim,graphbench,0,True,graphbench_algoreas_epoch_s,39.677,True,5996,0
@@ -3141,6 +3294,9 @@ frag__interpose_selective_reclaim,graphbench,0,True,interpose_created,5150.0,Tru
 frag__interpose_selective_reclaim,graphbench,0,True,interpose_promoted_regions,40820.0,True,5996,0
 frag__interpose_selective_reclaim,graphbench,0,True,interpose_failed_regions,6622.0,True,5996,0
 frag__interpose_selective_reclaim,graphbench,0,True,interpose_create_failures,0.0,True,5996,0
+frag__interpose_selective_reclaim,graphbench,0,True,interpose_collapse_backoffs,0.0,True,5996,0
+frag__interpose_selective_reclaim,graphbench,0,True,interpose_mremap_merges,0.0,True,5996,0
+frag__interpose_selective_reclaim,graphbench,0,True,interpose_bpf_published,0.0,True,5996,0
 frag__interpose_selective_reclaim,graphbench,0,True,interpose_peak_live_MiB,8154.0,True,5996,0
 frag__interpose_selective_reclaim,graphbench,1,True,graphbench_quotes_epoch_s,43.873,True,21177,0
 frag__interpose_selective_reclaim,graphbench,1,True,graphbench_algoreas_epoch_s,39.637,True,21177,0
@@ -3149,6 +3305,9 @@ frag__interpose_selective_reclaim,graphbench,1,True,interpose_created,5150.0,Tru
 frag__interpose_selective_reclaim,graphbench,1,True,interpose_promoted_regions,31954.0,True,21177,0
 frag__interpose_selective_reclaim,graphbench,1,True,interpose_failed_regions,15488.0,True,21177,0
 frag__interpose_selective_reclaim,graphbench,1,True,interpose_create_failures,0.0,True,21177,0
+frag__interpose_selective_reclaim,graphbench,1,True,interpose_collapse_backoffs,0.0,True,21177,0
+frag__interpose_selective_reclaim,graphbench,1,True,interpose_mremap_merges,0.0,True,21177,0
+frag__interpose_selective_reclaim,graphbench,1,True,interpose_bpf_published,0.0,True,21177,0
 frag__interpose_selective_reclaim,graphbench,1,True,interpose_peak_live_MiB,8154.0,True,21177,0
 frag__interpose_selective_reclaim,graphbench,2,True,graphbench_quotes_epoch_s,47.316,True,3369,0
 frag__interpose_selective_reclaim,graphbench,2,True,graphbench_algoreas_epoch_s,39.228,True,3369,0
@@ -3157,6 +3316,9 @@ frag__interpose_selective_reclaim,graphbench,2,True,interpose_created,5150.0,Tru
 frag__interpose_selective_reclaim,graphbench,2,True,interpose_promoted_regions,42295.0,True,3369,0
 frag__interpose_selective_reclaim,graphbench,2,True,interpose_failed_regions,5147.0,True,3369,0
 frag__interpose_selective_reclaim,graphbench,2,True,interpose_create_failures,0.0,True,3369,0
+frag__interpose_selective_reclaim,graphbench,2,True,interpose_collapse_backoffs,0.0,True,3369,0
+frag__interpose_selective_reclaim,graphbench,2,True,interpose_mremap_merges,0.0,True,3369,0
+frag__interpose_selective_reclaim,graphbench,2,True,interpose_bpf_published,0.0,True,3369,0
 frag__interpose_selective_reclaim,graphbench,2,True,interpose_peak_live_MiB,8154.0,True,3369,0
 frag__interpose_selective_reclaim,gups,0,True,gups_update_s,84.425,True,6067,0
 frag__interpose_selective_reclaim,gups,0,True,gups_GUPS,0.01272,True,6067,0
@@ -3165,6 +3327,9 @@ frag__interpose_selective_reclaim,gups,0,True,interpose_created,1.0,True,6067,0
 frag__interpose_selective_reclaim,gups,0,True,interpose_promoted_regions,3280.0,True,6067,0
 frag__interpose_selective_reclaim,gups,0,True,interpose_failed_regions,816.0,True,6067,0
 frag__interpose_selective_reclaim,gups,0,True,interpose_create_failures,0.0,True,6067,0
+frag__interpose_selective_reclaim,gups,0,True,interpose_collapse_backoffs,0.0,True,6067,0
+frag__interpose_selective_reclaim,gups,0,True,interpose_mremap_merges,0.0,True,6067,0
+frag__interpose_selective_reclaim,gups,0,True,interpose_bpf_published,0.0,True,6067,0
 frag__interpose_selective_reclaim,gups,0,True,interpose_peak_live_MiB,8194.0,True,6067,0
 frag__interpose_selective_reclaim,gups,1,True,gups_update_s,72.14,True,5553,0
 frag__interpose_selective_reclaim,gups,1,True,gups_GUPS,0.01488,True,5553,0
@@ -3173,6 +3338,9 @@ frag__interpose_selective_reclaim,gups,1,True,interpose_created,1.0,True,5553,0
 frag__interpose_selective_reclaim,gups,1,True,interpose_promoted_regions,3492.0,True,5553,0
 frag__interpose_selective_reclaim,gups,1,True,interpose_failed_regions,604.0,True,5553,0
 frag__interpose_selective_reclaim,gups,1,True,interpose_create_failures,0.0,True,5553,0
+frag__interpose_selective_reclaim,gups,1,True,interpose_collapse_backoffs,0.0,True,5553,0
+frag__interpose_selective_reclaim,gups,1,True,interpose_mremap_merges,0.0,True,5553,0
+frag__interpose_selective_reclaim,gups,1,True,interpose_bpf_published,0.0,True,5553,0
 frag__interpose_selective_reclaim,gups,1,True,interpose_peak_live_MiB,8194.0,True,5553,0
 frag__interpose_selective_reclaim,gups,2,True,gups_update_s,68.826,True,5985,0
 frag__interpose_selective_reclaim,gups,2,True,gups_GUPS,0.0156,True,5985,0
@@ -3181,6 +3349,9 @@ frag__interpose_selective_reclaim,gups,2,True,interpose_created,1.0,True,5985,0
 frag__interpose_selective_reclaim,gups,2,True,interpose_promoted_regions,3745.0,True,5985,0
 frag__interpose_selective_reclaim,gups,2,True,interpose_failed_regions,351.0,True,5985,0
 frag__interpose_selective_reclaim,gups,2,True,interpose_create_failures,0.0,True,5985,0
+frag__interpose_selective_reclaim,gups,2,True,interpose_collapse_backoffs,0.0,True,5985,0
+frag__interpose_selective_reclaim,gups,2,True,interpose_mremap_merges,0.0,True,5985,0
+frag__interpose_selective_reclaim,gups,2,True,interpose_bpf_published,0.0,True,5985,0
 frag__interpose_selective_reclaim,gups,2,True,interpose_peak_live_MiB,8194.0,True,5985,0
 frag__interpose_selective_reclaim,redis,0,True,redis_GET_rps,125628.14,True,2683,0
 frag__interpose_selective_reclaim,redis,0,True,redis_GET_p99_ms,0.351,True,2683,0
@@ -3197,6 +3368,9 @@ frag__interpose_selective_reclaim,redis,0,True,interpose_created,39.0,True,2683,
 frag__interpose_selective_reclaim,redis,0,True,interpose_promoted_regions,534.0,True,2683,0
 frag__interpose_selective_reclaim,redis,0,True,interpose_failed_regions,1060.0,True,2683,0
 frag__interpose_selective_reclaim,redis,0,True,interpose_create_failures,0.0,True,2683,0
+frag__interpose_selective_reclaim,redis,0,True,interpose_collapse_backoffs,0.0,True,2683,0
+frag__interpose_selective_reclaim,redis,0,True,interpose_mremap_merges,0.0,True,2683,0
+frag__interpose_selective_reclaim,redis,0,True,interpose_bpf_published,0.0,True,2683,0
 frag__interpose_selective_reclaim,redis,0,True,interpose_peak_live_MiB,3454.0,True,2683,0
 frag__interpose_selective_reclaim,redis,1,True,redis_GET_rps,126198.89,True,1677,0
 frag__interpose_selective_reclaim,redis,1,True,redis_GET_p99_ms,0.335,True,1677,0
@@ -3213,6 +3387,9 @@ frag__interpose_selective_reclaim,redis,1,True,interpose_created,39.0,True,1677,
 frag__interpose_selective_reclaim,redis,1,True,interpose_promoted_regions,1486.0,True,1677,0
 frag__interpose_selective_reclaim,redis,1,True,interpose_failed_regions,108.0,True,1677,0
 frag__interpose_selective_reclaim,redis,1,True,interpose_create_failures,0.0,True,1677,0
+frag__interpose_selective_reclaim,redis,1,True,interpose_collapse_backoffs,0.0,True,1677,0
+frag__interpose_selective_reclaim,redis,1,True,interpose_mremap_merges,0.0,True,1677,0
+frag__interpose_selective_reclaim,redis,1,True,interpose_bpf_published,0.0,True,1677,0
 frag__interpose_selective_reclaim,redis,1,True,interpose_peak_live_MiB,3454.0,True,1677,0
 frag__interpose_selective_reclaim,redis,2,True,redis_GET_rps,103359.17,True,1643,0
 frag__interpose_selective_reclaim,redis,2,True,redis_GET_p99_ms,0.375,True,1643,0
@@ -3229,6 +3406,9 @@ frag__interpose_selective_reclaim,redis,2,True,interpose_created,39.0,True,1643,
 frag__interpose_selective_reclaim,redis,2,True,interpose_promoted_regions,1530.0,True,1643,0
 frag__interpose_selective_reclaim,redis,2,True,interpose_failed_regions,65.0,True,1643,0
 frag__interpose_selective_reclaim,redis,2,True,interpose_create_failures,0.0,True,1643,0
+frag__interpose_selective_reclaim,redis,2,True,interpose_collapse_backoffs,0.0,True,1643,0
+frag__interpose_selective_reclaim,redis,2,True,interpose_mremap_merges,0.0,True,1643,0
+frag__interpose_selective_reclaim,redis,2,True,interpose_bpf_published,0.0,True,1643,0
 frag__interpose_selective_reclaim,redis,2,True,interpose_peak_live_MiB,3454.0,True,1643,0
 frag__madvise_optin__always,fleetbench,0,True,fleet::proto::BM_PROTO_Arena,103253973.07142857,True,222,0
 frag__madvise_optin__always,fleetbench,0,True,"fleet::swissmap::BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0",187.5495419876483,True,222,0

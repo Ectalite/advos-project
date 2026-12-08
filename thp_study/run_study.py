@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -38,6 +39,10 @@ PARANOID = Path("/proc/sys/kernel/perf_event_paranoid")
 MTHP_SIZES = [16, 32, 64, 128, 256, 512, 1024, 2048]
 SWAPFILE = Path("/var/tmp/thp-study.swap")   # temporary swap for MADV_PAGEOUT (E7); removed by restore()
 CONFIG_LOCAL = ROOT / "config.local.json"
+# STUDY_KERNEL_TAG=k617 re-runs experiments into results/<exp>_k617/ (e.g. on the 6.17 bpf_fault kernel),
+# leaving the original results alone; analyze.py selects by exact exp name, so it ignores them.
+# thp_study/compare_kernels.py compares the two.
+KERNEL_TAG = os.environ.get("STUDY_KERNEL_TAG", "")
 
 CPU = "3"          # pin workloads to one core to cut scheduler noise
 REGIONS = "256"    # 256 x 2 MiB = 512 MiB working set (well past the dTLB reach)
@@ -137,6 +142,8 @@ def log(message: str) -> None:
 # ---------------------------------------------------------------- one config
 def run_config(exp: str, name: str, knobs: dict[Path, str], driver_args: list[str],
                binaries: list[str], reclaim: dict | None = None) -> None:
+    if KERNEL_TAG:
+        exp = f"{exp}_{KERNEL_TAG}"
     out = RESULTS / exp / name
     done = out / "DONE.json"
     if done.exists():
@@ -167,6 +174,7 @@ def run_config(exp: str, name: str, knobs: dict[Path, str], driver_args: list[st
     record = {"exp": exp, "name": name, "knobs": {str(p): v for p, v in knobs.items()}, "reclaim": reclaim,
               "driver_args": driver_args, "binaries": binaries, "returncode": code,
               "seconds": round(time.monotonic() - started, 1), "sample_status": status,
+              "kernel": os.uname().release,
               "vmstat_thp_delta": delta}
     done.write_text(json.dumps(record, indent = 2))
     log(f"{exp}/{name}: END rc={code} in {record['seconds']}s, samples {status}, "
