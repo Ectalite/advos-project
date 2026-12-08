@@ -1,0 +1,16 @@
+2026-12-07T23:03:24+00:00
+Running /home/advos2026-1/benchmarks/fleetbench/bazel-bin/fleetbench/simd/simd_benchmark
+Run on (16 X 2199.9 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x16)
+  L1 Instruction 32 KiB (x16)
+  L2 Unified 4096 KiB (x16)
+  L3 Unified 16384 KiB (x1)
+Load Average: 1.99, 1.63, 1.67
+***WARNING*** ASLR is enabled, the results may have unreproducible noise in them.
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                                                                       Time             CPU   Iterations UserCounters...
+-------------------------------------------------------------------------------------------------------------------------------------------------
+BM_SIMD_SerialDistanceComputation/num_blocks:256/enable_avx512:false/flush_cache:false   10014113 ns     10005568 ns          141 bytes_per_second=11.9143Gi/s items_per_second=99.9443M/s
+BM_SIMD_SerialTopn/num_blocks:256/enable_avx512:false/flush_cache:false                   9808476 ns      9800484 ns          140 bytes_per_second=12.1636Gi/s items_per_second=102.036M/s
+BM_SIMD_SerialTopnFloat/num_blocks:256/enable_avx512:false/flush_cache:false              9782663 ns      9774890 ns          140 bytes_per_second=12.1955Gi/s items_per_second=102.303M/s

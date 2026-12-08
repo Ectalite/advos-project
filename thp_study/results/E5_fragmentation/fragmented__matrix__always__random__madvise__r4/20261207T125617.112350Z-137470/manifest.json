@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "kernel": {
+    "system": "Linux",
+    "node": "advos2026-1-2406-117",
+    "release": "6.8.0-149-generic",
+    "version": "#149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "config": {
+    "kernel": {
+      "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git",
+      "revision": "8cd9520d35a6c38db6567e97dd93b1f11f185dc6",
+      "version_makefile_url": "https://raw.githubusercontent.com/torvalds/linux/{revision}/Makefile",
+      "checkout_path": "./linux",
+      "build_path": "./build/kernel",
+      "install_record": "./build/kernel-install.local.json",
+      "name": "THP_kernel"
+    },
+    "environment": {
+      "python": {
+        "venv_path": "/home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/.venv",
+        "requirements": "./requirements.txt",
+        "installed": true
+      }
+    },
+    "policy": {
+      "base_page_bytes": 4096,
+      "region_bytes": 2097152,
+      "density_threshold_pages": 384,
+      "run_threshold_pages": 256,
+      "collapse_retries": 1
+    },
+    "evaluation": {
+      "results_path": "./results",
+      "regions": 32,
+      "iterations": 1,
+      "threads": 8,
+      "repetitions": 1,
+      "wait_ms": 0,
+      "seed": 477,
+      "timeout_seconds": 120,
+      "tcmalloc_library": null
+    }
+  },
+  "revision": "d225eb6af0f8a7b215d233ae8028f735612b2720",
+  "settings_before": {
+    "/sys/kernel/mm/transparent_hugepage/enabled": "always [madvise] never",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "always defer defer+madvise madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size": "2097152",
+    "/proc/sys/vm/unprivileged_userfaultfd": "0",
+    "/proc/sys/kernel/perf_event_paranoid": "2",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "always [inherit] madvise never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_swap": "64",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_shared": "256"
+  },
+  "arguments": {
+    "binary": [
+      "matrix=/home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/build/evaluation/release/matrix"
+    ],
+    "test": null,
+    "policy": [
+      "always"
+    ],
+    "defrag_schemes": [
+      "madvise"
+    ],
+    "pattern": [
+      "random"
+    ],
+    "use_zero_page": [
+      0
+    ],
+    "shrink_underused": [
+      0
+    ],
+    "allocator": [
+      "glibc",
+      "tcmalloc"
+    ],
+    "tcmalloc": null,
+    "environment": "managed",
+    "enable_userfaultfd": false,
+    "regions": 1024,
+    "iterations": 10,
+    "threads": 8,
+    "repetitions": 1,
+    "cpu": 3,
+    "wait_ms": 0,
+    "seed": 477,
+    "timeout": 120,
+    "results": "/home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/thp_study/results/E5_fragmentation/fragmented__matrix__always__random__madvise__r4"
+  },
+  "binary_sha256": {
+    "matrix": "6b56c5f7a455ca65e33af5edd03661a12bf8c1bc770930c1035dcf6de1b5daee"
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "samples": [
+    {
+      "test": "matrix",
+      "policy": "always",
+      "pattern": "random",
+      "defrag_scheme": "madvise",
+      "use_zero_page": 0,
+      "shrink_underused": 0,
+      "allocator": "container",
+      "repetition": 0,
+      "status": "ok",
+      "settings": {
+        "/sys/kernel/mm/transparent_hugepage/enabled": "[always] madvise never",
+        "/sys/kernel/mm/transparent_hugepage/defrag": "always defer defer+madvise [madvise] never",
+        "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size": "2097152",
+        "/proc/sys/vm/unprivileged_userfaultfd": "0",
+        "/proc/sys/kernel/perf_event_paranoid": "2",
+        "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "always inherit madvise [never]",
+        "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "always inherit madvise [never]",
+        "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "always inherit madvise [never]",
+        "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "always [inherit] madvise never",
+        "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "always inherit madvise [never]",
+        "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "always inherit madvise [never]",
+        "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "always inherit madvise [never]",
+        "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "always inherit madvise [never]",
+        "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+        "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+        "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+        "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+        "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+        "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_swap": "64",
+        "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_shared": "256"
+      },
+      "result_file": "00000-matrix-always-random-container-madvise-0-0.json",
+      "command": [
+        "/home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/build/evaluation/release/matrix",
+        "--results",
+        "/home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/thp_study/results/E5_fragmentation/fragmented__matrix__always__random__madvise__r4/20261207T125617.112350Z-137470/00000-matrix-always-random-container-madvise-0-0.json",
+        "--policy",
+        "always",
+        "--pattern",
+        "random",
+        "--regions",
+        "1024",
+        "--iterations",
+        "10",
+        "--threads",
+        "8",
+        "--wait-ms",
+        "0",
+        "--seed",
+        "477"
+      ],
+      "returncode": 0,
+      "process_wall_ns": 5383780937,
+      "warnings": [],
+      "measurements": {
+        "schema_version": 1,
+        "test": "matrix",
+        "pattern": "random",
+        "policy": 1,
+        "regions": 1024,
+        "base_page_bytes": 4096,
+        "region_bytes": 2097152,
+        "iterations": 10,
+        "seed": 477,
+        "populated_pages": 524288,
+        "reused_pages": 524288,
+        "setup_ns": 7140858,
+        "cold_ns": 1574440492,
+        "wait_ns": 107621,
+        "steady_ns": 3678984749,
+        "drain_ns": 80,
+        "total_ns": 5320806100,
+        "operations": 5242880,
+        "checksum": 2684354560,
+        "threads": 8,
+        "density_threshold_pages": 384,
+        "run_threshold_pages": 256,
+        "collapse_retries": 1,
+        "cold_rss_kib": 2102964,
+        "cold_anon_huge_kib": 2007040,
+        "rss_kib": 2103092,
+        "anon_huge_kib": 2007040,
+        "peak_rss_kib": 2102992,
+        "arena_memory_errno": 0,
+        "arena_rss_kib": 2097152,
+        "arena_anon_huge_kib": 2007040,
+        "minor_faults": 24539,
+        "major_faults": 0,
+        "perf_scope": "steady_main_thread_user",
+        "perf": [
+          {
+            "event": "dTLB-loads",
+            "errno": 0,
+            "raw": 5431625672,
+            "time_enabled": 3737225221,
+            "time_running": 3737225221,
+            "scaled": 5431625672.0
+          },
+          {
+            "event": "dTLB-load-misses",
+            "errno": 0,
+            "raw": 3209392,
+            "time_enabled": 3678890141,
+            "time_running": 3678890141,
+            "scaled": 3209392.0
+          }
+        ],
+        "fault_events": 0,
+        "distinct_pages": 0,
+        "stale_events": 0,
+        "collapse_attempts": 0,
+        "collapse_failures": 0,
+        "collapse_ns": 0,
+        "promoted_regions": 0,
+        "failed_regions": 0,
+        "runtime_errno": 0,
+        "region_stats": [],
+        "complete": true,
+        "active_total_ns": 5320698479
+      }
+    }
+  ],
+  "complete": true,
+  "source_status": " M scripts/evaluation/driver.py\n M scripts/evaluation/environment.py\n?? thp_study/\n",
+  "build_flags": {
+    "matrix": "CC=cc\nCPPFLAGS= \nCFLAGS=-O2 -g -std=c99 -Wall -Wextra -Wpedantic\nLDFLAGS=\nLDLIBS=-pthread -ldl\n"
+  },
+  "instrumented_build": false,
+  "environment_original": {
+    "/sys/kernel/mm/transparent_hugepage/enabled": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "never",
+    "/sys/kernel/mm/transparent_hugepage/use_zero_page": "0",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "inherit",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "never",
+    "/proc/sys/vm/unprivileged_userfaultfd": "0"
+  },
+  "settings_after": {
+    "/sys/kernel/mm/transparent_hugepage/enabled": "always [madvise] never",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "always defer defer+madvise madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size": "2097152",
+    "/proc/sys/vm/unprivileged_userfaultfd": "0",
+    "/proc/sys/kernel/perf_event_paranoid": "2",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "always [inherit] madvise never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "always inherit madvise [never]",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_swap": "64",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_shared": "256"
+  },
+  "all_samples_passed": true
+}

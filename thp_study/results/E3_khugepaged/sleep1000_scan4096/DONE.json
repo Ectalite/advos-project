@@ -1,0 +1,44 @@
+{
+  "exp": "E3_khugepaged",
+  "name": "sleep1000_scan4096",
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "1000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000"
+  },
+  "driver_args": [
+    "--regions",
+    "256",
+    "--iterations",
+    "10",
+    "--repetitions",
+    "3",
+    "--wait-ms",
+    "3000",
+    "--policy",
+    "disabled",
+    "khugepaged",
+    "--defrag_schemes",
+    "always",
+    "--use_zero_page",
+    "0",
+    "--pattern",
+    "dense",
+    "sparse",
+    "phase"
+  ],
+  "binaries": [
+    "matrix",
+    "chase"
+  ],
+  "returncode": 0,
+  "seconds": 123.2,
+  "sample_status": {
+    "ok": 36
+  },
+  "vmstat_thp_delta": {
+    "thp_collapse_alloc": 419
+  }
+}

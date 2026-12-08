@@ -118,3 +118,111 @@
 - `2026-12-07 10:53:33` E2_scaling/regions_1024: END rc=0 in 447.3s, samples {'ok': 90}, vmstat {thp_fault_alloc: 30878, thp_collapse_alloc: 30754, thp_split_pmd: 19}
 - `2026-12-07 10:53:33` Host THP / khugepaged / perf settings restored to original values.
 - `2026-12-07 10:53:33` Study run finished.
+- `2026-12-07 11:00:23` E5_fragmentation: START, 440 single-sample runs (5 reps x clean/fragmented), regions=1024, fragmenter reserve 256 MiB, compaction_proactiveness=0
+- `2026-12-07 11:11:54` E5_fragmentation: 44/440 done, 0 failures, 12 min elapsed
+- `2026-12-07 11:27:21` E5_fragmentation: 88/440 done, 0 failures, 27 min elapsed
+- `2026-12-07 11:42:47` E5_fragmentation: 132/440 done, 0 failures, 42 min elapsed
+- `2026-12-07 11:54:49` E5_fragmentation: 176/440 done, 0 failures, 54 min elapsed
+- `2026-12-07 12:08:38` E5_fragmentation: 220/440 done, 0 failures, 68 min elapsed
+- `2026-12-07 12:22:24` E5_fragmentation: 264/440 done, 0 failures, 82 min elapsed
+- `2026-12-07 12:36:51` E5_fragmentation: 308/440 done, 0 failures, 96 min elapsed
+- `2026-12-07 12:49:36` E5_fragmentation: 352/440 done, 0 failures, 109 min elapsed
+- `2026-12-07 13:03:56` E5_fragmentation: 396/440 done, 0 failures, 124 min elapsed
+- `2026-12-07 13:17:09` E5_fragmentation: 440/440 done, 0 failures, 137 min elapsed
+- `2026-12-07 13:17:09` Host THP / khugepaged / perf settings restored to original values.
+- `2026-12-07 13:17:09` E5_fragmentation: END, 440 runs, 0 failures, 137 min
+- `2026-12-07 13:44` **E5 done** (440/440 ok). Findings added to REPORT.md (finding 4b, TL;DR, limitations); E2 2 GiB sentence corrected with the re-run (−15%, no fallbacks). Plot: plots/E5_defrag_fragmented.png.
+- `2026-12-07 14:38:46` Study run started: experiments ['E5']; originals journaled to `host_original.json`
+- `2026-12-07 14:38:46` Temporary swap enabled: `/var/tmp/thp-study.swap` (4 GiB)
+- `2026-12-07 14:38:46` E5_reclaim/main: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+- `2026-12-07 14:54:04` E5_reclaim/main: END rc=0 in 918.2s, samples {'ok': 300}, vmstat {thp_fault_alloc: 38550, thp_collapse_alloc: 33830, thp_split_pmd: 10091}
+- `2026-12-07 14:54:04` E5_reclaim/idle_gap: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+- `2026-12-07 14:57:31` E5_reclaim/idle_gap: END rc=0 in 206.2s, samples {'ok': 40}, vmstat {thp_fault_alloc: 80, thp_collapse_alloc: 15444, thp_split_pmd: 5303}
+- `2026-12-07 14:57:31` E5_reclaim/cold_epochs_1: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+- `2026-12-07 14:58:08` E5_reclaim/cold_epochs_1: END rc=0 in 37.8s, samples {'ok': 10}, vmstat {thp_collapse_alloc: 3679, thp_split_pmd: 2362}
+- `2026-12-07 14:58:08` E5_reclaim/cold_epochs_3: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+- `2026-12-07 14:58:47` E5_reclaim/cold_epochs_3: END rc=0 in 38.2s, samples {'ok': 10}, vmstat {thp_fault_alloc: 40, thp_collapse_alloc: 4189, thp_split_pmd: 2132}
+- `2026-12-07 14:58:47` E5_reclaim/cold_epochs_10: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+- `2026-12-07 14:59:22` E5_reclaim/cold_epochs_10: END rc=0 in 34.8s, samples {'ok': 10}, vmstat {thp_collapse_alloc: 2604, thp_split_pmd: 1323}
+- `2026-12-07 14:59:26` E5_reclaim/timeline/chase_phase_wait0_selective: rc=0, 215 points
+- `2026-12-07 14:59:30` E5_reclaim/timeline/chase_partial_wait0_selective: rc=0, 210 points
+- `2026-12-07 14:59:36` E5_reclaim/timeline/chase_dense_wait1500_selective: rc=0, 288 points
+- `2026-12-07 14:59:41` E5_reclaim/timeline/chase_phase_wait0_selective_reclaim: rc=0, 212 points
+- `2026-12-07 14:59:45` E5_reclaim/timeline/chase_partial_wait0_selective_reclaim: rc=0, 199 points
+- `2026-12-07 14:59:51` E5_reclaim/timeline/chase_dense_wait1500_selective_reclaim: rc=0, 285 points
+- `2026-12-07 14:59:51` Temporary swap removed: `/var/tmp/thp-study.swap`
+- `2026-12-07 14:59:51` Host THP / khugepaged / perf settings restored to original values.
+- `2026-12-07 14:59:51` Study run finished.
+
+## Follow-up: reclaiming unused huge pages (`selective_reclaim`, E7)
+- `2026-12-07 15:05` Request: the handler should also split and reclaim unused huge pages (the phase note). Analysis: phase RSS is
+  514.8 MiB under `disabled` too, so phase memory is **cold live data** (needs pageout to swap), not huge-page waste. The real
+  huge-page waste is **zero-filled subpages**. Agreed design with the user: zero-subpage shrink + cold-region demotion, with temporary swap.
+- Implemented the `selective_reclaim` policy (reclaim thread, PROT_NONE/SIGSEGV access sampling, `MADV_DONTNEED` of zero subpages
+  under a PROT_READ guard, `MADV_PAGEOUT` demotion, `MADV_COLLAPSE` re-promotion). New `partial` pattern, `--min-steady-ms`.
+- Bugs found and fixed while testing:
+  1. Demoted regions were never re-promoted, which caused hot-region splits on a swapless host.
+  2. `MADV_COLLAPSE` failed with EAGAIN because of concurrent `mprotect` VMA splits; fixed by gating reclaim rounds against pending collapses.
+  3. Sampled-state tracking read the guard instead of a reclaimer-owned flag, so hot regions were never counted as hot.
+- Correctness: 45+ runs of the 8-thread `correctness` workload with aggressive reclaim (2 ms rounds) → **0 failures**.
+- zram not available (module not built for 6.8.0-149) → temporary 4 GiB swap file `/var/tmp/thp-study.swap`.
+- `2026-12-07 14:38–14:59` E7 ran (originally logged as `E5_reclaim`): 370 / 370 samples ok. Swap file removed; config.local.json,
+  THP/khugepaged/perf settings restored (verified).
+- `2026-12-07 15:10` **Renamed `E5_reclaim` → `E7_reclaim`.** E5 (defrag × fragmentation) and E6 (external benchmarks) belong to another
+  session. My analysis briefly overwrote that session's `data/E5_summary.csv`; it was regenerated with `summarize_e5.py`
+  (`E5_SUMMARY.md` byte-identical).
+- Sensitivity showed `reclaim_cold_epochs=3` causes false demotions during selective's ~1–2 s population → default raised to **10** (1 s).
+- Findings written to REPORT.md, finding 8. Plots: `plots/E7_*.png`.
+
+## Status: DONE (E1–E4, E7 by this session; E5, E6 by other sessions)
+- `2026-12-07 15:07:12` E6_external: START, 378 runs (26 configs, 5 cases, 3 reps); compaction_proactiveness=0
+- `2026-12-07 15:50:07` E6_external: 25/378 done, 0 failures, 0.7 h elapsed, ETA 10.0 h
+- `2026-12-07 16:00:33` Host THP / khugepaged / perf settings restored to original values.
+- `2026-12-07 16:37:34` E6_external: START, 378 runs (26 configs, 5 cases, 3 reps); compaction_proactiveness=0
+- `2026-12-07 16:37:34` E6_external: 25/378 done, 0 failures, 0.0 h elapsed, ETA 0.0 h
+- `2026-12-07 17:11:44` E6_external: 50/378 done, 0 failures, 0.6 h elapsed, ETA 9.3 h
+- `2026-12-07 17:56:15` E6_external: 75/378 done, 0 failures, 1.3 h elapsed, ETA 8.8 h
+- `2026-12-07 18:40:36` E6_external: 100/378 done, 0 failures, 2.1 h elapsed, ETA 8.1 h
+- `2026-12-07 19:27:23` E6_external: 125/378 done, 0 failures, 2.8 h elapsed, ETA 7.5 h
+- `2026-12-07 20:06:16` E6_external: 150/378 done, 0 failures, 3.5 h elapsed, ETA 6.6 h
+- `2026-12-07 20:47:12` E6_external: 175/378 done, 0 failures, 4.2 h elapsed, ETA 5.8 h
+- `2026-12-07 21:27:22` E6_external: 200/378 done, 0 failures, 4.8 h elapsed, ETA 5.1 h
+- `2026-12-07 22:12:49` E6_external: 225/378 done, 0 failures, 5.6 h elapsed, ETA 4.4 h
+- `2026-12-07 23:01:34` E6_external: 250/378 done, 0 failures, 6.4 h elapsed, ETA 3.7 h
+- `2026-12-07 23:45:12` E6_external: 275/378 done, 0 failures, 7.1 h elapsed, ETA 3.0 h
+- `2026-12-08 00:27:18` E6_external: 300/378 done, 0 failures, 7.8 h elapsed, ETA 2.3 h
+- `2026-12-08 01:08:41` E6_external: 325/378 done, 0 failures, 8.5 h elapsed, ETA 1.5 h
+- `2026-12-08 01:55:21` E6_external: 350/378 done, 0 failures, 9.3 h elapsed, ETA 0.8 h
+- `2026-12-08 02:40:10` E6_external: 375/378 done, 0 failures, 10.0 h elapsed, ETA 0.1 h
+- `2026-12-08 02:46:30` Host THP / khugepaged / perf settings restored to original values.
+- `2026-12-08 02:46:30` E6_external: END, 378 runs, 0 failures, 10.1 h
+- `2026-12-08 02:47:40` E6_external: START, 378 runs (26 configs, 5 cases, 3 reps); compaction_proactiveness=0
+- `2026-12-08 03:14:20` E6_external: 25/378 done, 0 failures, 0.4 h elapsed, ETA 9.8 h
+- `2026-12-08 03:14:20` E6_external: 50/378 done, 0 failures, 0.4 h elapsed, ETA 9.1 h
+- `2026-12-08 03:14:20` E6_external: 75/378 done, 0 failures, 0.4 h elapsed, ETA 8.4 h
+- `2026-12-08 03:14:20` E6_external: 100/378 done, 0 failures, 0.4 h elapsed, ETA 7.7 h
+- `2026-12-08 03:14:20` E6_external: 125/378 done, 0 failures, 0.4 h elapsed, ETA 7.0 h
+- `2026-12-08 03:14:20` E6_external: 150/378 done, 0 failures, 0.4 h elapsed, ETA 6.3 h
+- `2026-12-08 03:14:20` E6_external: 175/378 done, 0 failures, 0.4 h elapsed, ETA 5.6 h
+- `2026-12-08 03:14:20` E6_external: 200/378 done, 0 failures, 0.4 h elapsed, ETA 4.9 h
+- `2026-12-08 03:14:20` E6_external: 225/378 done, 0 failures, 0.4 h elapsed, ETA 4.3 h
+- `2026-12-08 03:14:20` E6_external: 250/378 done, 0 failures, 0.4 h elapsed, ETA 3.6 h
+- `2026-12-08 03:14:20` E6_external: 275/378 done, 0 failures, 0.4 h elapsed, ETA 2.9 h
+- `2026-12-08 03:14:20` E6_external: 300/378 done, 0 failures, 0.4 h elapsed, ETA 2.2 h
+- `2026-12-08 03:14:20` E6_external: 325/378 done, 0 failures, 0.4 h elapsed, ETA 1.5 h
+- `2026-12-08 03:14:20` E6_external: 350/378 done, 0 failures, 0.4 h elapsed, ETA 0.8 h
+- `2026-12-08 03:14:20` E6_external: 375/378 done, 0 failures, 0.4 h elapsed, ETA 0.1 h
+- `2026-12-08 03:14:20` Host THP / khugepaged / perf settings restored to original values.
+- `2026-12-08 03:14:20` E6_external: END, 378 runs, 0 failures, 0.4 h
+- `2026-12-08 03:14:27` E6_external: START, 60 runs (4 configs, 5 cases, 3 reps); compaction_proactiveness=0
+- `2026-12-08 04:34:51` E6_external: 25/60 done, 0 failures, 1.3 h elapsed, ETA 1.9 h
+- `2026-12-08 05:36:11` E6_external: frag__interpose_selective_reclaim/gapbs/r1 -> rc=1 1896.2s
+- `2026-12-08 06:37:29` E6_external: frag__interpose_selective_reclaim/gapbs/r2 -> rc=1 1896.2s
+- `2026-12-08 06:51:25` E6_external: 50/60 done, 2 failures, 3.6 h elapsed, ETA 0.7 h
+- `2026-12-08 07:22:39` Host THP / khugepaged / perf settings restored to original values.
+- `2026-12-08 07:22:39` E6_external: END, 60 runs, 2 failures, 4.1 h
+- `2026-12-08 10:03:12` E6_external: START, 60 runs (4 configs, 5 cases, 3 reps); compaction_proactiveness=0
+- `2026-12-08 10:06:14` E6_external: 25/60 done, 0 failures, 0.1 h elapsed, ETA 1.8 h
+- `2026-12-08 10:12:24` E6_external: 50/60 done, 0 failures, 0.2 h elapsed, ETA 0.5 h
+- `2026-12-08 10:12:24` Host THP / khugepaged / perf settings restored to original values.
+- `2026-12-08 10:12:24` E6_external: END, 60 runs, 0 failures, 0.2 h

@@ -1,0 +1,138 @@
+{
+  "exp": "E6_external",
+  "name": "frag__madvise_optin__defer__gapbs__r1",
+  "config": "frag__madvise_optin__defer",
+  "case": "gapbs",
+  "rep": 1,
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+    "/sys/kernel/mm/transparent_hugepage/enabled": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "defer",
+    "/sys/kernel/mm/transparent_hugepage/use_zero_page": "0",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "inherit"
+  },
+  "fragmented": true,
+  "optin": true,
+  "redis_thp_optout": false,
+  "interpose": null,
+  "seconds": 38.2,
+  "fragmenter": {
+    "held_kib": 15618272,
+    "freed_kib": 15618268,
+    "thp_grabbed_kib": 133120,
+    "free_in_2m_blocks_kib_after": 10240
+  },
+  "buddy_before": {
+    "orders": [
+      3895092,
+      1809,
+      1056,
+      963,
+      302,
+      120,
+      51,
+      26,
+      10,
+      1,
+      2
+    ],
+    "free_mib": 15356,
+    "free_in_2m_blocks_mib": 10
+  },
+  "vmstat_delta": {
+    "pgmigrate_success": 507672,
+    "pgmigrate_fail": 66,
+    "compact_migrate_scanned": 996961,
+    "compact_free_scanned": 1696281,
+    "compact_isolated": 1020469,
+    "compact_daemon_wake": 1764,
+    "compact_daemon_migrate_scanned": 996961,
+    "compact_daemon_free_scanned": 1696281,
+    "thp_fault_alloc": 4132,
+    "thp_fault_fallback": 4092,
+    "thp_split_page": 4
+  },
+  "metrics": {
+    "bfs": {
+      "rc": 0,
+      "seconds": 7.088,
+      "max_anon_huge_kib": 929792,
+      "max_rss_kib": 4521676,
+      "perf": {
+        "dTLB-loads:u": 5580773467,
+        "dTLB-load-misses:u": 68274064,
+        "dTLB-stores:u": 594214986,
+        "dTLB-store-misses:u": 2131970,
+        "page-faults:u": 340317
+      },
+      "trial_s": [
+        0.21593,
+        0.20175,
+        0.18686,
+        0.25077,
+        0.18817,
+        0.16452,
+        0.19903,
+        0.17456
+      ],
+      "steady_trial_s": 0.18817,
+      "read_s": 4.8248
+    },
+    "pr": {
+      "rc": 0,
+      "seconds": 24.076,
+      "max_anon_huge_kib": 2639872,
+      "max_rss_kib": 4618048,
+      "perf": {
+        "dTLB-loads:u": 45609371387,
+        "dTLB-load-misses:u": 10910708493,
+        "dTLB-stores:u": 1543780631,
+        "dTLB-store-misses:u": 3663110,
+        "page-faults:u": 115173
+      },
+      "trial_s": [
+        6.85326,
+        4.63767,
+        3.96039,
+        3.97178
+      ],
+      "steady_trial_s": 3.97178,
+      "read_s": 4.15203
+    },
+    "cc": {
+      "rc": 0,
+      "seconds": 7.056,
+      "max_anon_huge_kib": 3461120,
+      "max_rss_kib": 4619320,
+      "perf": {
+        "dTLB-loads:u": 5716882514,
+        "dTLB-load-misses:u": 101965842,
+        "dTLB-stores:u": 556437365,
+        "dTLB-store-misses:u": 968648,
+        "page-faults:u": 123203
+      },
+      "trial_s": [
+        0.35046,
+        0.33599,
+        0.32148,
+        0.31444,
+        0.31363,
+        0.3052
+      ],
+      "steady_trial_s": 0.31444,
+      "read_s": 4.0347
+    },
+    "rc": 0
+  }
+}

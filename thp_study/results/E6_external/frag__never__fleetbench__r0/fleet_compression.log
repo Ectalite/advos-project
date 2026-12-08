@@ -1,0 +1,17 @@
+2026-12-07T19:07:54+00:00
+Running /home/advos2026-1/benchmarks/fleetbench/bazel-bin/fleetbench/compression/compression_benchmark
+Run on (16 X 2199.9 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x16)
+  L1 Instruction 32 KiB (x16)
+  L2 Unified 4096 KiB (x16)
+  L3 Unified 16384 KiB (x1)
+Load Average: 1.58, 2.15, 1.89
+***WARNING*** ASLR is enabled, the results may have unreproducible noise in them.
+--------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                                                      Time             CPU   Iterations UserCounters...
+--------------------------------------------------------------------------------------------------------------------------------
+BM_COMPRESSION_Snappy_COMPRESS_Fleet                                        1.02 ns         1.02 ns   1373472000 avg_compression_ratio=1.8 compression_byte_rate=935.471Mi/s decompression_byte_rate=0/s
+BM_COMPRESSION_Snappy_DECOMPRESS_Fleet                                     0.434 ns        0.434 ns   3218086848 avg_compression_ratio=1.49 compression_byte_rate=0/s decompression_byte_rate=2.1442Gi/s
+BM_COMPRESSION_ZSTD_COMPRESS_Fleet/compression_level:-1/window_log:15       1.69 ns         1.69 ns    830223360 avg_compression_ratio=2.8 compression_byte_rate=565.355Mi/s decompression_byte_rate=0/s
+BM_COMPRESSION_ZSTD_DECOMPRESS_Fleet/compression_level:0/window_log:0      0.672 ns        0.672 ns   2100798400 avg_compression_ratio=2.39 compression_byte_rate=0/s decompression_byte_rate=1.38626Gi/s

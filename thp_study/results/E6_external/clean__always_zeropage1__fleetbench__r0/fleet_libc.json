@@ -1,0 +1,128 @@
+{
+  "context": {
+    "date": "2026-12-07T17:37:10+00:00",
+    "host_name": "advos2026-1-2406-117",
+    "executable": "/home/advos2026-1/benchmarks/fleetbench/bazel-bin/fleetbench/libc/mem_benchmark",
+    "num_cpus": 16,
+    "mhz_per_cpu": 2200,
+    "cpu_scaling_enabled": false,
+    "aslr_enabled": true,
+    "caches": [
+      {
+        "type": "Data",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 1
+      },
+      {
+        "type": "Instruction",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 1
+      },
+      {
+        "type": "Unified",
+        "level": 2,
+        "size": 4194304,
+        "num_sharing": 1
+      },
+      {
+        "type": "Unified",
+        "level": 3,
+        "size": 16777216,
+        "num_sharing": 16
+      }
+    ],
+    "load_avg": [1.66113,1.64014,1.61621],
+    "library_version": "1.9.5",
+    "library_build_type": "release",
+    "json_schema_version": 1
+  },
+  "benchmarks": [
+    {
+      "name": "BM_LIBC_Memcpy_Fleet_Mixed",
+      "family_index": 0,
+      "per_family_instance_index": 0,
+      "run_name": "BM_LIBC_Memcpy_Fleet_Mixed",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 11352803620,
+      "real_time": 1.4151564535757377e-01,
+      "cpu_time": 1.4146013476096753e-01,
+      "time_unit": "ns",
+      "bytes": 1.1352803620000000e+10,
+      "bytes_per_cycle": 3.2133867072145046e+00,
+      "bytes_per_second": 7.0691294172011881e+09
+    },
+    {
+      "name": "BM_LIBC_Memmove_Fleet_Mixed",
+      "family_index": 1,
+      "per_family_instance_index": 0,
+      "run_name": "BM_LIBC_Memmove_Fleet_Mixed",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 6501091460,
+      "real_time": 3.5385326568206354e-01,
+      "cpu_time": 3.5379164485712361e-01,
+      "time_unit": "ns",
+      "bytes": 6.5010914600000000e+09,
+      "bytes_per_cycle": 1.2848412992489946e+00,
+      "bytes_per_second": 2.8265223742178631e+09
+    },
+    {
+      "name": "BM_LIBC_Memcmp_Fleet_Mixed",
+      "family_index": 2,
+      "per_family_instance_index": 0,
+      "run_name": "BM_LIBC_Memcmp_Fleet_Mixed",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 7511344020,
+      "real_time": 3.9488913437441847e-01,
+      "cpu_time": 3.9480720562177063e-01,
+      "time_unit": "ns",
+      "bytes": 7.5113440200000000e+09,
+      "bytes_per_cycle": 1.1513622602854532e+00,
+      "bytes_per_second": 2.5328818364019685e+09
+    },
+    {
+      "name": "BM_LIBC_Bcmp_Fleet_Mixed",
+      "family_index": 3,
+      "per_family_instance_index": 0,
+      "run_name": "BM_LIBC_Bcmp_Fleet_Mixed",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 3811640070,
+      "real_time": 6.3764277317188323e-01,
+      "cpu_time": 6.3756063987437350e-01,
+      "time_unit": "ns",
+      "bytes": 3.8116400700000000e+09,
+      "bytes_per_cycle": 7.1297706949292594e-01,
+      "bytes_per_second": 1.5684782551774879e+09
+    },
+    {
+      "name": "BM_LIBC_Memset_Fleet_Mixed",
+      "family_index": 4,
+      "per_family_instance_index": 0,
+      "run_name": "BM_LIBC_Memset_Fleet_Mixed",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 54353677910,
+      "real_time": 4.8745373971424644e-02,
+      "cpu_time": 4.8736620001801761e-02,
+      "time_unit": "ns",
+      "bytes": 5.4353677910000000e+10,
+      "bytes_per_cycle": 9.3269930624007262e+00,
+      "bytes_per_second": 2.0518452037975361e+10
+    }
+  ]
+}

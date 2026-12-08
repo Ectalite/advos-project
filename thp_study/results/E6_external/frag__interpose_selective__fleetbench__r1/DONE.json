@@ -1,0 +1,585 @@
+{
+  "exp": "E6_external",
+  "name": "frag__interpose_selective__fleetbench__r1",
+  "config": "frag__interpose_selective",
+  "case": "fleetbench",
+  "rep": 1,
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+    "/sys/kernel/mm/transparent_hugepage/enabled": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/use_zero_page": "0",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "inherit"
+  },
+  "fragmented": true,
+  "optin": false,
+  "redis_thp_optout": false,
+  "interpose": "selective",
+  "seconds": 136.6,
+  "fragmenter": {
+    "held_kib": 15605708,
+    "freed_kib": 15605704,
+    "thp_grabbed_kib": 180224,
+    "free_in_2m_blocks_kib_after": 10240
+  },
+  "buddy_before": {
+    "orders": [
+      3898704,
+      1087,
+      799,
+      615,
+      188,
+      93,
+      46,
+      17,
+      10,
+      1,
+      2
+    ],
+    "free_mib": 15333,
+    "free_in_2m_blocks_mib": 10
+  },
+  "vmstat_delta": {
+    "pgmigrate_success": 350062,
+    "pgmigrate_fail": 6,
+    "compact_migrate_scanned": 762123,
+    "compact_free_scanned": 915406,
+    "compact_isolated": 703518,
+    "compact_stall": 1225,
+    "compact_fail": 23,
+    "compact_success": 1202,
+    "thp_fault_alloc": 3626,
+    "thp_collapse_alloc": 1918,
+    "thp_collapse_alloc_failed": 9
+  },
+  "metrics": {
+    "proto": {
+      "rc": 0,
+      "seconds": 3.09,
+      "max_anon_huge_kib": 0,
+      "max_rss_kib": 113168,
+      "perf": {
+        "dTLB-loads:u": 1502875003,
+        "dTLB-load-misses:u": 1779892,
+        "dTLB-stores:u": 969852105,
+        "dTLB-store-misses:u": 722062,
+        "page-faults:u": 22821
+      },
+      "benchmarks": {
+        "BM_PROTO_Arena": {
+          "real_time": 102145620.7547869,
+          "cpu_time": 102128293.07142857,
+          "time_unit": "ns"
+        }
+      }
+    },
+    "swissmap": {
+      "rc": 0,
+      "seconds": 11.065,
+      "max_anon_huge_kib": 446464,
+      "max_rss_kib": 1498240,
+      "perf": {
+        "dTLB-loads:u": 2963101471,
+        "dTLB-load-misses:u": 28573073,
+        "dTLB-stores:u": 1491190578,
+        "dTLB-store-misses:u": 2558104,
+        "page-faults:u": 437895
+      },
+      "benchmarks": {
+        "BM_SWISSMAP_InsertMiss<::absl::flat_hash_set, 64>/set_size:64/density:0": {
+          "real_time": 148.46880850300545,
+          "cpu_time": 148.35795853021176,
+          "time_unit": "ns"
+        }
+      }
+    },
+    "libc": {
+      "rc": 0,
+      "seconds": 66.087,
+      "max_anon_huge_kib": 2482176,
+      "max_rss_kib": 2632904,
+      "perf": {
+        "dTLB-loads:u": 33515000231,
+        "dTLB-load-misses:u": 126649920,
+        "dTLB-stores:u": 18134780870,
+        "dTLB-store-misses:u": 30427959,
+        "page-faults:u": 1010843
+      },
+      "benchmarks": {
+        "BM_LIBC_Memcpy_Fleet_Mixed": {
+          "real_time": 0.15161533439142363,
+          "cpu_time": 0.15160661996899755,
+          "time_unit": "ns"
+        },
+        "BM_LIBC_Memmove_Fleet_Mixed": {
+          "real_time": 0.32912512167249053,
+          "cpu_time": 0.32908833557619244,
+          "time_unit": "ns"
+        },
+        "BM_LIBC_Memcmp_Fleet_Mixed": {
+          "real_time": 0.3729427745395157,
+          "cpu_time": 0.37286478645402266,
+          "time_unit": "ns"
+        },
+        "BM_LIBC_Bcmp_Fleet_Mixed": {
+          "real_time": 0.5896732041365178,
+          "cpu_time": 0.5890758961404251,
+          "time_unit": "ns"
+        },
+        "BM_LIBC_Memset_Fleet_Mixed": {
+          "real_time": 0.04550752661040882,
+          "cpu_time": 0.045429327212937534,
+          "time_unit": "ns"
+        }
+      }
+    },
+    "tcmalloc": {
+      "rc": 0,
+      "seconds": 11.069,
+      "max_anon_huge_kib": 264192,
+      "max_rss_kib": 539520,
+      "perf": {
+        "dTLB-loads:u": 8801045955,
+        "dTLB-load-misses:u": 63847857,
+        "dTLB-stores:u": 3225544907,
+        "dTLB-store-misses:u": 45611423,
+        "page-faults:u": 179135
+      },
+      "benchmarks": {
+        "BM_TCMALLOC_5/real_time/threads:1": {
+          "real_time": 22.48112911661497,
+          "cpu_time": 21.92249988240595,
+          "time_unit": "ns"
+        }
+      }
+    },
+    "compression": {
+      "rc": 0,
+      "seconds": 8.053,
+      "max_anon_huge_kib": 0,
+      "max_rss_kib": 31744,
+      "perf": {
+        "dTLB-loads:u": 14794939272,
+        "dTLB-load-misses:u": 864681,
+        "dTLB-stores:u": 6776727239,
+        "dTLB-store-misses:u": 1672253,
+        "page-faults:u": 13637
+      },
+      "benchmarks": {
+        "BM_COMPRESSION_Snappy_COMPRESS_Fleet": {
+          "real_time": 1.0387126989463258,
+          "cpu_time": 1.0386581518548503,
+          "time_unit": "ns"
+        },
+        "BM_COMPRESSION_Snappy_DECOMPRESS_Fleet": {
+          "real_time": 0.4511705001121323,
+          "cpu_time": 0.45109130810820497,
+          "time_unit": "ns"
+        },
+        "BM_COMPRESSION_ZSTD_COMPRESS_Fleet/compression_level:-1/window_log:15": {
+          "real_time": 1.728054287391488,
+          "cpu_time": 1.727674517998565,
+          "time_unit": "ns"
+        },
+        "BM_COMPRESSION_ZSTD_DECOMPRESS_Fleet/compression_level:0/window_log:0": {
+          "real_time": 0.6798764157056043,
+          "cpu_time": 0.6796964878587739,
+          "time_unit": "ns"
+        }
+      }
+    },
+    "hashing": {
+      "rc": 0,
+      "seconds": 17.035,
+      "max_anon_huge_kib": 0,
+      "max_rss_kib": 63004,
+      "perf": {
+        "dTLB-loads:u": 28651670842,
+        "dTLB-load-misses:u": 126599970,
+        "dTLB-stores:u": 5439461291,
+        "dTLB-store-misses:u": 251132,
+        "page-faults:u": 17289
+      },
+      "benchmarks": {
+        "BM_HASHING_Extendcrc32cinternal_Fleet_Mixed": {
+          "real_time": 0.04651767157820979,
+          "cpu_time": 0.04650399102157854,
+          "time_unit": "ns"
+        },
+        "BM_HASHING_Computecrc32c_Fleet_Mixed": {
+          "real_time": 0.17017479693954488,
+          "cpu_time": 0.1701332162558745,
+          "time_unit": "ns"
+        },
+        "BM_HASHING_Combine_contiguous_Fleet_Mixed": {
+          "real_time": 0.12327782967246943,
+          "cpu_time": 0.12324645736989892,
+          "time_unit": "ns"
+        }
+      }
+    },
+    "stl": {
+      "rc": 0,
+      "seconds": 4.041,
+      "max_anon_huge_kib": 0,
+      "max_rss_kib": 283600,
+      "perf": {
+        "dTLB-loads:u": 3109791741,
+        "dTLB-load-misses:u": 9006777,
+        "dTLB-stores:u": 2222706078,
+        "dTLB-store-misses:u": 1291655,
+        "page-faults:u": 130320
+      },
+      "benchmarks": {
+        "BM_CORD_Fleet": {
+          "real_time": 17329.09927442377,
+          "cpu_time": 17329.045225432357,
+          "time_unit": "ns"
+        }
+      }
+    },
+    "rpc": {
+      "rc": 0,
+      "seconds": 8.055,
+      "max_anon_huge_kib": 4096,
+      "max_rss_kib": 938432,
+      "perf": {
+        "dTLB-loads:u": 8288180369,
+        "dTLB-load-misses:u": 3618057,
+        "dTLB-stores:u": 5790184123,
+        "dTLB-store-misses:u": 1985161,
+        "page-faults:u": 447291
+      },
+      "benchmarks": {
+        "BM_RPC_Fleet/process_time": {
+          "real_time": 74972.39212057296,
+          "cpu_time": 74969.51909740745,
+          "time_unit": "ns"
+        }
+      }
+    },
+    "simd": {
+      "rc": 0,
+      "seconds": 8.056,
+      "max_anon_huge_kib": 0,
+      "max_rss_kib": 158656,
+      "perf": {
+        "dTLB-loads:u": 5169128690,
+        "dTLB-load-misses:u": 41023,
+        "dTLB-stores:u": 813874751,
+        "dTLB-store-misses:u": 763616,
+        "page-faults:u": 64274
+      },
+      "benchmarks": {
+        "BM_SIMD_SerialDistanceComputation/num_blocks:256/enable_avx512:false/flush_cache:false": {
+          "real_time": 10676678.710096464,
+          "cpu_time": 10675395.881889766,
+          "time_unit": "ns"
+        },
+        "BM_SIMD_SerialTopn/num_blocks:256/enable_avx512:false/flush_cache:false": {
+          "real_time": 10333462.76534231,
+          "cpu_time": 10331652.91729323,
+          "time_unit": "ns"
+        },
+        "BM_SIMD_SerialTopnFloat/num_blocks:256/enable_avx512:false/flush_cache:false": {
+          "real_time": 10308272.750289353,
+          "cpu_time": 10307377.637037039,
+          "time_unit": "ns"
+        }
+      }
+    },
+    "rc": 0,
+    "interpose": {
+      "interpose.304734": {
+        "policy": "selective",
+        "forked_child": 0,
+        "min_bytes": 4194304,
+        "created": 1,
+        "created_bytes": 1073741824,
+        "destroyed": 0,
+        "ejected": 0,
+        "live_at_exit": 1,
+        "peak_live": 1,
+        "peak_live_bytes": 1073741824,
+        "pass_cap": 0,
+        "create_failures": 0,
+        "reclaim_containers": 0,
+        "swallowed_sigsegv": 0,
+        "realloc_moves": 0,
+        "reservations_seen": 1,
+        "reservations_adopted": 1,
+        "adopt_failures": 0,
+        "pool_empty": 0,
+        "foreign_malloc": 1,
+        "fault_events": 330,
+        "distinct_pages": 330,
+        "stale_events": 0,
+        "collapse_attempts": 2,
+        "collapse_failures": 2,
+        "promoted_regions": 0,
+        "failed_regions": 1,
+        "collapse_ns": 3535878,
+        "runtime_errno": 0
+      },
+      "interpose.304783": {
+        "policy": "selective",
+        "forked_child": 0,
+        "min_bytes": 4194304,
+        "created": 2,
+        "created_bytes": 2147483648,
+        "destroyed": 0,
+        "ejected": 0,
+        "live_at_exit": 2,
+        "peak_live": 2,
+        "peak_live_bytes": 2147483648,
+        "pass_cap": 0,
+        "create_failures": 0,
+        "reclaim_containers": 0,
+        "swallowed_sigsegv": 0,
+        "realloc_moves": 0,
+        "reservations_seen": 2,
+        "reservations_adopted": 2,
+        "adopt_failures": 0,
+        "pool_empty": 0,
+        "foreign_malloc": 1,
+        "fault_events": 86784,
+        "distinct_pages": 86784,
+        "stale_events": 0,
+        "collapse_attempts": 227,
+        "collapse_failures": 10,
+        "promoted_regions": 217,
+        "failed_regions": 9,
+        "collapse_ns": 389197008,
+        "runtime_errno": 0
+      },
+      "interpose.304834": {
+        "policy": "selective",
+        "forked_child": 0,
+        "min_bytes": 4194304,
+        "created": 4,
+        "created_bytes": 4294967296,
+        "destroyed": 0,
+        "ejected": 0,
+        "live_at_exit": 4,
+        "peak_live": 4,
+        "peak_live_bytes": 4294967296,
+        "pass_cap": 0,
+        "create_failures": 0,
+        "reclaim_containers": 0,
+        "swallowed_sigsegv": 0,
+        "realloc_moves": 0,
+        "reservations_seen": 4,
+        "reservations_adopted": 4,
+        "adopt_failures": 0,
+        "pool_empty": 0,
+        "foreign_malloc": 1,
+        "fault_events": 297753,
+        "distinct_pages": 297753,
+        "stale_events": 0,
+        "collapse_attempts": 1166,
+        "collapse_failures": 4,
+        "promoted_regions": 1162,
+        "failed_regions": 0,
+        "collapse_ns": 1853806850,
+        "runtime_errno": 0
+      },
+      "interpose.304911": {
+        "policy": "selective",
+        "forked_child": 0,
+        "min_bytes": 4194304,
+        "created": 3,
+        "created_bytes": 3221225472,
+        "destroyed": 0,
+        "ejected": 0,
+        "live_at_exit": 3,
+        "peak_live": 3,
+        "peak_live_bytes": 3221225472,
+        "pass_cap": 0,
+        "create_failures": 0,
+        "reclaim_containers": 0,
+        "swallowed_sigsegv": 0,
+        "realloc_moves": 0,
+        "reservations_seen": 3,
+        "reservations_adopted": 3,
+        "adopt_failures": 0,
+        "pool_empty": 0,
+        "foreign_malloc": 1,
+        "fault_events": 23028,
+        "distinct_pages": 23003,
+        "stale_events": 0,
+        "collapse_attempts": 70,
+        "collapse_failures": 4,
+        "promoted_regions": 66,
+        "failed_regions": 0,
+        "collapse_ns": 70412426,
+        "runtime_errno": 0
+      },
+      "interpose.304986": {
+        "policy": "selective",
+        "forked_child": 0,
+        "min_bytes": 4194304,
+        "created": 0,
+        "created_bytes": 0,
+        "destroyed": 0,
+        "ejected": 0,
+        "live_at_exit": 0,
+        "peak_live": 0,
+        "peak_live_bytes": 0,
+        "pass_cap": 0,
+        "create_failures": 0,
+        "reclaim_containers": 0,
+        "swallowed_sigsegv": 0,
+        "realloc_moves": 0,
+        "reservations_seen": 0,
+        "reservations_adopted": 0,
+        "adopt_failures": 0,
+        "pool_empty": 0,
+        "foreign_malloc": 0,
+        "fault_events": 0,
+        "distinct_pages": 0,
+        "stale_events": 0,
+        "collapse_attempts": 0,
+        "collapse_failures": 0,
+        "promoted_regions": 0,
+        "failed_regions": 0,
+        "collapse_ns": 0,
+        "runtime_errno": 0
+      },
+      "interpose.305027": {
+        "policy": "selective",
+        "forked_child": 0,
+        "min_bytes": 4194304,
+        "created": 0,
+        "created_bytes": 0,
+        "destroyed": 0,
+        "ejected": 0,
+        "live_at_exit": 0,
+        "peak_live": 0,
+        "peak_live_bytes": 0,
+        "pass_cap": 0,
+        "create_failures": 0,
+        "reclaim_containers": 0,
+        "swallowed_sigsegv": 0,
+        "realloc_moves": 0,
+        "reservations_seen": 0,
+        "reservations_adopted": 0,
+        "adopt_failures": 0,
+        "pool_empty": 0,
+        "foreign_malloc": 1,
+        "fault_events": 0,
+        "distinct_pages": 0,
+        "stale_events": 0,
+        "collapse_attempts": 0,
+        "collapse_failures": 0,
+        "promoted_regions": 0,
+        "failed_regions": 0,
+        "collapse_ns": 0,
+        "runtime_errno": 0
+      },
+      "interpose.305076": {
+        "policy": "selective",
+        "forked_child": 0,
+        "min_bytes": 4194304,
+        "created": 1,
+        "created_bytes": 1073741824,
+        "destroyed": 0,
+        "ejected": 0,
+        "live_at_exit": 1,
+        "peak_live": 1,
+        "peak_live_bytes": 1073741824,
+        "pass_cap": 0,
+        "create_failures": 0,
+        "reclaim_containers": 0,
+        "swallowed_sigsegv": 0,
+        "realloc_moves": 0,
+        "reservations_seen": 1,
+        "reservations_adopted": 1,
+        "adopt_failures": 0,
+        "pool_empty": 0,
+        "foreign_malloc": 1,
+        "fault_events": 110,
+        "distinct_pages": 110,
+        "stale_events": 0,
+        "collapse_attempts": 0,
+        "collapse_failures": 0,
+        "promoted_regions": 0,
+        "failed_regions": 0,
+        "collapse_ns": 0,
+        "runtime_errno": 0
+      },
+      "interpose.305125": {
+        "policy": "selective",
+        "forked_child": 0,
+        "min_bytes": 4194304,
+        "created": 1,
+        "created_bytes": 1073741824,
+        "destroyed": 0,
+        "ejected": 0,
+        "live_at_exit": 1,
+        "peak_live": 1,
+        "peak_live_bytes": 1073741824,
+        "pass_cap": 0,
+        "create_failures": 0,
+        "reclaim_containers": 0,
+        "swallowed_sigsegv": 0,
+        "realloc_moves": 0,
+        "reservations_seen": 1,
+        "reservations_adopted": 1,
+        "adopt_failures": 0,
+        "pool_empty": 0,
+        "foreign_malloc": 1,
+        "fault_events": 538,
+        "distinct_pages": 538,
+        "stale_events": 0,
+        "collapse_attempts": 0,
+        "collapse_failures": 0,
+        "promoted_regions": 0,
+        "failed_regions": 0,
+        "collapse_ns": 0,
+        "runtime_errno": 0
+      },
+      "interpose.305282": {
+        "policy": "selective",
+        "forked_child": 0,
+        "min_bytes": 4194304,
+        "created": 0,
+        "created_bytes": 0,
+        "destroyed": 0,
+        "ejected": 0,
+        "live_at_exit": 0,
+        "peak_live": 0,
+        "peak_live_bytes": 0,
+        "pass_cap": 0,
+        "create_failures": 0,
+        "reclaim_containers": 0,
+        "swallowed_sigsegv": 0,
+        "realloc_moves": 0,
+        "reservations_seen": 0,
+        "reservations_adopted": 0,
+        "adopt_failures": 0,
+        "pool_empty": 0,
+        "foreign_malloc": 1,
+        "fault_events": 0,
+        "distinct_pages": 0,
+        "stale_events": 0,
+        "collapse_attempts": 0,
+        "collapse_failures": 0,
+        "promoted_regions": 0,
+        "failed_regions": 0,
+        "collapse_ns": 0,
+        "runtime_errno": 0
+      }
+    }
+  }
+}

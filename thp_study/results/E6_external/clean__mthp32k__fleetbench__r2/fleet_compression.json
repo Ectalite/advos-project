@@ -1,0 +1,111 @@
+{
+  "context": {
+    "date": "2026-12-08T00:09:34+00:00",
+    "host_name": "advos2026-1-2406-117",
+    "executable": "/home/advos2026-1/benchmarks/fleetbench/bazel-bin/fleetbench/compression/compression_benchmark",
+    "num_cpus": 16,
+    "mhz_per_cpu": 2200,
+    "cpu_scaling_enabled": false,
+    "aslr_enabled": true,
+    "caches": [
+      {
+        "type": "Data",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 1
+      },
+      {
+        "type": "Instruction",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 1
+      },
+      {
+        "type": "Unified",
+        "level": 2,
+        "size": 4194304,
+        "num_sharing": 1
+      },
+      {
+        "type": "Unified",
+        "level": 3,
+        "size": 16777216,
+        "num_sharing": 16
+      }
+    ],
+    "load_avg": [1.19238,1.82227,1.94238],
+    "library_version": "1.9.5",
+    "library_build_type": "release",
+    "json_schema_version": 1
+  },
+  "benchmarks": [
+    {
+      "name": "BM_COMPRESSION_Snappy_COMPRESS_Fleet",
+      "family_index": 0,
+      "per_family_instance_index": 0,
+      "run_name": "BM_COMPRESSION_Snappy_COMPRESS_Fleet",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 1366243200,
+      "real_time": 1.0266914407010985e+00,
+      "cpu_time": 1.0260721868551661e+00,
+      "time_unit": "ns",
+      "avg_compression_ratio": 1.8000000000000000e+00,
+      "compression_byte_rate": 9.7459029960155594e+08,
+      "decompression_byte_rate": 0.0000000000000000e+00
+    },
+    {
+      "name": "BM_COMPRESSION_Snappy_DECOMPRESS_Fleet",
+      "family_index": 1,
+      "per_family_instance_index": 0,
+      "run_name": "BM_COMPRESSION_Snappy_DECOMPRESS_Fleet",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 3173515008,
+      "real_time": 4.4025835297225402e-01,
+      "cpu_time": 4.4002239802862791e-01,
+      "time_unit": "ns",
+      "avg_compression_ratio": 1.4900000000000000e+00,
+      "compression_byte_rate": 0.0000000000000000e+00,
+      "decompression_byte_rate": 2.2726115863196125e+09
+    },
+    {
+      "name": "BM_COMPRESSION_ZSTD_COMPRESS_Fleet/compression_level:-1/window_log:15",
+      "family_index": 2,
+      "per_family_instance_index": 0,
+      "run_name": "BM_COMPRESSION_ZSTD_COMPRESS_Fleet/compression_level:-1/window_log:15",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 819845568,
+      "real_time": 1.6943345649605490e+00,
+      "cpu_time": 1.6933278170749353e+00,
+      "time_unit": "ns",
+      "avg_compression_ratio": 2.7999999999999998e+00,
+      "compression_byte_rate": 5.9055310490759325e+08,
+      "decompression_byte_rate": 0.0000000000000000e+00
+    },
+    {
+      "name": "BM_COMPRESSION_ZSTD_DECOMPRESS_Fleet/compression_level:0/window_log:0",
+      "family_index": 3,
+      "per_family_instance_index": 0,
+      "run_name": "BM_COMPRESSION_ZSTD_DECOMPRESS_Fleet/compression_level:0/window_log:0",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 2113340480,
+      "real_time": 6.5982208887182547e-01,
+      "cpu_time": 6.5982676629560433e-01,
+      "time_unit": "ns",
+      "avg_compression_ratio": 2.3900000000000001e+00,
+      "compression_byte_rate": 0.0000000000000000e+00,
+      "decompression_byte_rate": 1.5155493094258578e+09
+    }
+  ]
+}

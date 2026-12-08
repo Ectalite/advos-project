@@ -1,0 +1,133 @@
+{
+  "exp": "E6_external",
+  "name": "clean__mthp32k__redis__r2",
+  "config": "clean__mthp32k",
+  "case": "redis",
+  "rep": 2,
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+    "/sys/kernel/mm/transparent_hugepage/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/use_zero_page": "0",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "always",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "never"
+  },
+  "fragmented": false,
+  "optin": false,
+  "redis_thp_optout": false,
+  "interpose": null,
+  "seconds": 106.5,
+  "fragmenter": null,
+  "buddy_before": {
+    "orders": [
+      6159,
+      3319,
+      2768,
+      1903,
+      1103,
+      747,
+      502,
+      339,
+      266,
+      521,
+      7219
+    ],
+    "free_mib": 30794,
+    "free_in_2m_blocks_mib": 29918
+  },
+  "vmstat_delta": {
+    "thp_deferred_split_page": 115919
+  },
+  "metrics": {
+    "rc": 0,
+    "populate_s": 15.517,
+    "tests": {
+      "SET": {
+        "rps": 128287.36,
+        "avg_latency_ms": 0.217,
+        "min_latency_ms": 0.056,
+        "p50_latency_ms": 0.207,
+        "p95_latency_ms": 0.287,
+        "p99_latency_ms": 0.343,
+        "max_latency_ms": 1.271
+      },
+      "GET": {
+        "rps": 114836.93,
+        "avg_latency_ms": 0.234,
+        "min_latency_ms": 0.064,
+        "p50_latency_ms": 0.223,
+        "p95_latency_ms": 0.311,
+        "p99_latency_ms": 0.367,
+        "max_latency_ms": 1.703
+      },
+      "INCR": {
+        "rps": 126582.27,
+        "avg_latency_ms": 0.223,
+        "min_latency_ms": 0.056,
+        "p50_latency_ms": 0.207,
+        "p95_latency_ms": 0.319,
+        "p99_latency_ms": 0.511,
+        "max_latency_ms": 3.231
+      },
+      "LPUSH": {
+        "rps": 123624.68,
+        "avg_latency_ms": 0.235,
+        "min_latency_ms": 0.08,
+        "p50_latency_ms": 0.215,
+        "p95_latency_ms": 0.311,
+        "p99_latency_ms": 0.791,
+        "max_latency_ms": 2.983
+      },
+      "LPOP": {
+        "rps": 127762.87,
+        "avg_latency_ms": 0.215,
+        "min_latency_ms": 0.064,
+        "p50_latency_ms": 0.207,
+        "p95_latency_ms": 0.279,
+        "p99_latency_ms": 0.343,
+        "max_latency_ms": 4.631
+      },
+      "LPUSH (needed to benchmark LRANGE)": {
+        "rps": 127323.66,
+        "avg_latency_ms": 0.217,
+        "min_latency_ms": 0.056,
+        "p50_latency_ms": 0.207,
+        "p95_latency_ms": 0.295,
+        "p99_latency_ms": 0.455,
+        "max_latency_ms": 3.991
+      },
+      "LRANGE_100 (first 100 elements)": {
+        "rps": 36093.27,
+        "avg_latency_ms": 0.486,
+        "min_latency_ms": 0.248,
+        "p50_latency_ms": 0.487,
+        "p95_latency_ms": 0.583,
+        "p99_latency_ms": 0.711,
+        "max_latency_ms": 5.367
+      }
+    },
+    "latest_fork_usec": 48400,
+    "rdb_last_bgsave_status": "ok",
+    "used_memory_rss": 3304714240,
+    "mem_fragmentation_ratio": 1.02,
+    "max_anon_huge_kib": 0,
+    "max_rss_kib": 3262180,
+    "perf": {
+      "dTLB-loads:u": 56331281511,
+      "dTLB-load-misses:u": 93020828,
+      "dTLB-stores:u": 31729081538,
+      "dTLB-store-misses:u": 5232720,
+      "page-faults:u": 196605
+    }
+  }
+}

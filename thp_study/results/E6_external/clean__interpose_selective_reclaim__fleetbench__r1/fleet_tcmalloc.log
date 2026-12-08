@@ -1,0 +1,14 @@
+2026-12-08T05:03:12+00:00
+Running /home/advos2026-1/benchmarks/fleetbench/bazel-bin/fleetbench/tcmalloc/empirical_driver
+Run on (16 X 2199.9 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x16)
+  L1 Instruction 32 KiB (x16)
+  L2 Unified 4096 KiB (x16)
+  L3 Unified 16384 KiB (x1)
+Load Average: 2.39, 3.08, 2.69
+***WARNING*** ASLR is enabled, the results may have unreproducible noise in them.
+--------------------------------------------------------------------------------------------
+Benchmark                                  Time             CPU   Iterations UserCounters...
+--------------------------------------------------------------------------------------------
+BM_TCMALLOC_5/real_time/threads:1       23.1 ns         22.4 ns     58712904 AllocatedBytes=814.65Mi BytesPerAllocation=569.588 MetadataBytes=6.44849Mi RateAllocations=21.6159M/s RateBytes=11.4666Gi/s SpaceReleased=582Mi WasteCentral=24.7327Mi WasteLocal=453.773Ki WastePageheap=189.938Mi WasteTotal=215.113Mi

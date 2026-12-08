@@ -1,0 +1,42 @@
+{
+  "exp": "E5_fragmentation",
+  "name": "clean__matrix__disabled__dense__always__r4",
+  "cond": "clean",
+  "test": "matrix",
+  "policy": "disabled",
+  "pattern": "dense",
+  "defrag": "always",
+  "rep": 4,
+  "regions": 1024,
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000"
+  },
+  "returncode": 0,
+  "seconds": 4.7,
+  "sample_status": {
+    "ok": 1
+  },
+  "fragmenter": null,
+  "buddy_before": {
+    "orders": [
+      5293,
+      5758,
+      4542,
+      3492,
+      2854,
+      2241,
+      1772,
+      1398,
+      994,
+      615,
+      6797
+    ],
+    "free_mib": 31258,
+    "free_in_2m_blocks_mib": 28418
+  },
+  "vmstat_delta": {}
+}

@@ -23,7 +23,8 @@ PLOTS = STUDY / "plots"
 
 # Reference palette, categorical slots 1-4 (fixed order: policy identity, never rank).
 POLICIES = ["disabled", "always", "khugepaged", "selective"]
-POLICY_COLOR = {"disabled": "#257de0", "always": "#f47230", "khugepaged": "#00b894", "selective": "#f2a600"}
+POLICY_COLOR = {"disabled": "#257de0", "always": "#f47230", "khugepaged": "#00b894", "selective": "#f2a600",
+                "selective_reclaim": "#ee7fac"}
 PATTERNS = ["dense", "sparse", "random", "phase"]
 DEFRAGS = ["always", "defer", "defer+madvise", "madvise", "never"]
 TESTS = ["matrix", "chase", "hash"]
@@ -66,6 +67,10 @@ def load() -> pd.DataFrame:
                     "arena_anon_huge_kib": m.get("arena_anon_huge_kib"), "collapse_ns": m.get("collapse_ns", 0),
                     "minor_faults": m.get("minor_faults"),
                     "dtlb_loads": perf.get("dTLB-loads"), "dtlb_misses": perf.get("dTLB-load-misses"),
+                    "swap_kib": m.get("swap_kib", 0), "sampling_faults": m.get("sampling_faults", 0),
+                    "shrunk_pages": m.get("shrunk_pages", 0), "demoted_regions": m.get("demoted_regions", 0),
+                    "repromoted_regions": m.get("repromoted_regions", 0), "reclaim_ns": m.get("reclaim_ns", 0),
+                    "reclaim_epochs": m.get("reclaim_epochs", 0), "promoted_regions": m.get("promoted_regions", 0),
                     "knobs": json.dumps({Path(k).name if "hugepages-" not in k else Path(k).parent.name: v
                                          for k, v in meta["knobs"].items()}),
                 })
@@ -92,10 +97,10 @@ def save(fig, name: str) -> None:
     print("wrote", PLOTS / name)
 
 
-def policy_legend(fig, policies) -> None:
+def policy_legend(fig, policies, y: float = 1.13) -> None:
     handles = [plt.Rectangle((0, 0), 1, 1, color = POLICY_COLOR[p]) for p in policies]
     fig.legend(handles, policies, loc = "upper center", ncol = len(policies),
-               bbox_to_anchor = (0.5, 1.13), title = "THP policy", title_fontsize = 9)
+               bbox_to_anchor = (0.5, y), title = "THP policy", title_fontsize = 9)
 
 
 def grouped_bars(ax, sub: pd.DataFrame, metric: str, groups: list[str], group_col: str,
@@ -388,13 +393,109 @@ def e4(df: pd.DataFrame) -> None:
      .reset_index().to_csv(DATA / "E4_summary.csv", index = False))
 
 
+# ------------------------------------------------------------------ E7 (selective_reclaim)
+E7_POLICIES = ["disabled", "always", "selective", "selective_reclaim"]
+E7_PATTERNS = ["dense", "random", "phase", "partial", "sparse"]
+
+
+def e7(df: pd.DataFrame) -> None:
+    d = df[(df.exp == "E7_reclaim") & (df.status == "ok")]
+    if d.empty:
+        return
+    main_ = d[d.config == "main"]
+    if not main_.empty:
+        fig, axes = plt.subplots(3, 3, figsize = (14, 9), squeeze = False, sharex = True)
+        for j, test in enumerate(TESTS):
+            sub = main_[main_.test == test]
+            grouped_bars(axes[0][j], sub, "rss_kib", E7_PATTERNS, "pattern", E7_POLICIES, 1024)
+            grouped_bars(axes[1][j], sub, "anon_huge_kib", E7_PATTERNS, "pattern", E7_POLICIES, 1024)
+            grouped_bars(axes[2][j], sub, "steady_ns_per_op", E7_PATTERNS, "pattern", E7_POLICIES)
+            axes[0][j].set_title(test)
+        axes[0][0].set_ylabel("resident memory after run (MiB)")
+        axes[1][0].set_ylabel("AnonHugePages (MiB)")
+        axes[2][0].set_ylabel("steady time per op (ns)")
+        fig.suptitle("E7 · reclaim vs baselines · 512 MiB, 2 s steady phase, temporary swap file · median of 5 passes",
+                     y = -0.01, fontsize = 8, color = INK2)
+        fig.tight_layout()
+        policy_legend(fig, E7_POLICIES, 1.05)
+        save(fig, "E7_reclaim_main.png")
+        (main_.groupby(["test", "pattern", "policy"])
+         .agg(rss_mib = ("rss_kib", lambda v: v.median() / 1024), swap_mib = ("swap_kib", lambda v: v.median() / 1024),
+              huge_mib = ("anon_huge_kib", lambda v: v.median() / 1024), steady_ns_per_op = ("steady_ns_per_op", "median"),
+              cold_ms = ("cold_ns", lambda v: v.median() / 1e6), sampling_faults = ("sampling_faults", "median"),
+              shrunk_mib = ("shrunk_pages", lambda v: v.median() * 4 / 1024), demoted = ("demoted_regions", "median"),
+              repromoted = ("repromoted_regions", "median"), reclaim_ms = ("reclaim_ns", lambda v: v.median() / 1e6),
+              passes = ("rss_kib", "size"))
+         .reset_index().to_csv(DATA / "E7_summary.csv", index = False))
+
+    gap = d[d.config == "idle_gap"]
+    if not gap.empty:
+        tests = [t for t in ["chase", "matrix"] if t in set(gap.test)]
+        fig, axes = plt.subplots(2, len(tests), figsize = (5 * len(tests), 6), squeeze = False)
+        pols = ["selective", "selective_reclaim"]
+        for j, test in enumerate(tests):
+            sub = gap[gap.test == test]
+            grouped_bars(axes[0][j], sub, "rss_kib", ["dense", "phase"], "pattern", pols, 1024)
+            grouped_bars(axes[1][j], sub, "steady_ns_per_op", ["dense", "phase"], "pattern", pols)
+            axes[0][j].set_title(f"{test} · 1.5 s idle after population")
+        axes[0][0].set_ylabel("resident memory after run (MiB)")
+        axes[1][0].set_ylabel("steady time per op (ns)")
+        fig.tight_layout()
+        policy_legend(fig, pols, 1.08)
+        save(fig, "E7_idle_gap.png")
+
+    sens = d[d.config.str.startswith("cold_epochs_")]
+    if not sens.empty:
+        sens = sens.assign(cold = sens.config.str.extract(r"(\d+)$")[0].astype(int))
+        fig, axes = plt.subplots(1, 3, figsize = (13, 3.4))
+        pattern_color = {"dense": "#257de0", "phase": "#f47230"}
+        for ax, (metric, label, scale) in zip(axes, [("rss_kib", "resident memory (MiB)", 1024),
+                                                     ("steady_ns_per_op", "steady ns / op", 1),
+                                                     ("demoted_regions", "demotions per run", 1)]):
+            for pattern in ["dense", "phase"]:
+                colds = sorted(sens.cold.unique())
+                stats = [med_err(sens[(sens.pattern == pattern) & (sens.cold == c)][metric] / scale) for c in colds]
+                ax.errorbar(colds, [x[0] for x in stats], yerr = np.array([[x[1] for x in stats], [x[2] for x in stats]]),
+                            color = pattern_color[pattern], lw = 2, marker = "o", ms = 5, capsize = 2, label = pattern)
+            ax.set_xscale("log")
+            ax.set_xticks(colds, [str(c) for c in colds])
+            ax.set_xlabel("reclaim_cold_epochs (× 100 ms)")
+            ax.set_ylabel(label)
+        axes[0].legend(title = "chase pattern")
+        fig.suptitle("E7 · sensitivity to the cold threshold (selective_reclaim) · median of 5 passes", y = 1.03)
+        fig.tight_layout()
+        save(fig, "E7_cold_epochs.png")
+
+    timeline_dir = RESULTS / "E7_reclaim" / "timeline"
+    if timeline_dir.exists():
+        cases = [("phase", 0, "chase · phase"), ("partial", 0, "chase · partial"), ("dense", 1500, "chase · dense, 1.5 s idle gap")]
+        fig, axes = plt.subplots(2, 3, figsize = (14, 6), squeeze = False, sharex = "col")
+        for j, (pattern, wait, title) in enumerate(cases):
+            for policy in ["selective", "selective_reclaim"]:
+                path = timeline_dir / f"chase_{pattern}_wait{wait}_{policy}.csv"
+                if not path.exists():
+                    continue
+                t = pd.read_csv(path)
+                t = t[t.rss_kib > 0]
+                axes[0][j].plot(t.t_ms / 1000, t.rss_kib / 1024, color = POLICY_COLOR[policy], lw = 2, label = policy)
+                axes[1][j].plot(t.t_ms / 1000, t.anon_huge_kib / 1024, color = POLICY_COLOR[policy], lw = 2, label = policy)
+            axes[0][j].set_title(title)
+            axes[1][j].set_xlabel("time since start (s)")
+        axes[0][0].set_ylabel("RSS (MiB)")
+        axes[1][0].set_ylabel("AnonHugePages (MiB)")
+        axes[0][0].legend()
+        fig.suptitle("E7 · memory over time (polled every 20 ms) · 512 MiB arena", y = 1.0)
+        fig.tight_layout()
+        save(fig, "E7_timeline.png")
+
+
 def main() -> None:
     DATA.mkdir(exist_ok = True)
     PLOTS.mkdir(exist_ok = True)
     df = load()
     df.to_csv(DATA / "samples.csv", index = False)
     print(df.groupby(["exp", "status"]).size())
-    for fn in (e1, e2, e3, e4):
+    for fn in (e1, e2, e3, e4, e7):
         fn(df)
 
 

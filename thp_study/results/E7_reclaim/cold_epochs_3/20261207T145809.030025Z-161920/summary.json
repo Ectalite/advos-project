@@ -1,0 +1,113 @@
+{
+  "groups": [
+    {
+      "test": "chase",
+      "pattern": "dense",
+      "policy": "selective_reclaim",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 3618387594,
+          "min": 3467314052,
+          "max": 3863703482,
+          "count": 5
+        },
+        "total_ns": {
+          "median": 3620597023,
+          "min": 3468491852,
+          "max": 3864872551,
+          "count": 5
+        },
+        "cold_ns": {
+          "median": 1583774584,
+          "min": 1435221533,
+          "max": 1843485036,
+          "count": 5
+        },
+        "steady_ns": {
+          "median": 2007624614,
+          "min": 2006185791,
+          "max": 2011618336,
+          "count": 5
+        },
+        "rss_kib": {
+          "median": 527432,
+          "min": 527428,
+          "max": 527492,
+          "count": 5
+        },
+        "anon_huge_kib": {
+          "median": 524288,
+          "min": 512000,
+          "max": 524288,
+          "count": 5
+        },
+        "collapse_ns": {
+          "median": 348532945,
+          "min": 306852337,
+          "max": 393651588,
+          "count": 5
+        }
+      }
+    },
+    {
+      "test": "chase",
+      "pattern": "phase",
+      "policy": "selective_reclaim",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 3658958284,
+          "min": 3566455106,
+          "max": 3913605846,
+          "count": 5
+        },
+        "total_ns": {
+          "median": 3660116406,
+          "min": 3569129232,
+          "max": 3914842414,
+          "count": 5
+        },
+        "cold_ns": {
+          "median": 1643905860,
+          "min": 1552640985,
+          "max": 1903868349,
+          "count": 5
+        },
+        "steady_ns": {
+          "median": 2000000053,
+          "min": 2000000040,
+          "max": 2000000065,
+          "count": 5
+        },
+        "rss_kib": {
+          "median": 7236,
+          "min": 5192,
+          "max": 9288,
+          "count": 5
+        },
+        "anon_huge_kib": {
+          "median": 2048,
+          "min": 0,
+          "max": 2048,
+          "count": 5
+        },
+        "collapse_ns": {
+          "median": 363631019,
+          "min": 352546913,
+          "max": 404920342,
+          "count": 5
+        }
+      }
+    }
+  ],
+  "note": "Active totals exclude the observation wait. Medians are descriptive; inspect coverage, counter availability and raw runs.",
+  "instrumented_build": false,
+  "controlled_host_policies": true,
+  "sample_status_counts": {
+    "ok": 10,
+    "failed": 0,
+    "unavailable": 0,
+    "pending": 0
+  }
+}

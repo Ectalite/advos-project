@@ -1,0 +1,1202 @@
+[1;33m[evaluation] WARN[0m: Managed run changes host THP settings temporarily; other applications are affected
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/partial/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/random/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/partial/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/dense/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/dense/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/dense/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: always/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: disabled/phase/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/partial/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/random/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/sparse/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/random/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/partial/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/random/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: disabled/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/sparse/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective/partial/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: disabled/random/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective_reclaim/sparse/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/dense/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: matrix: selective/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[matrix] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/sparse/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: selective_reclaim/sparse/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: hash: always/phase/container/always/0/0, repetition 5/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[hash] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/phase/container/always/0/0, repetition 2/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective_reclaim/dense/container/always/0/0, repetition 3/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/phase/container/always/0/0, repetition 1/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: selective/phase/container/always/0/0, repetition 4/5, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;34m[evaluation] INFO[0m: Reports: /home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/thp_study/results/E5_reclaim/main/20261207T143846.848559Z-150209

@@ -1,0 +1,70 @@
+{
+  "exp": "E6_external",
+  "name": "frag__never__gups__r0",
+  "config": "frag__never",
+  "case": "gups",
+  "rep": 0,
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+    "/sys/kernel/mm/transparent_hugepage/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/use_zero_page": "0",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "inherit"
+  },
+  "fragmented": true,
+  "optin": false,
+  "redis_thp_optout": false,
+  "interpose": null,
+  "seconds": 96.7,
+  "fragmenter": {
+    "held_kib": 15594024,
+    "freed_kib": 15594024,
+    "thp_grabbed_kib": 292864,
+    "free_in_2m_blocks_kib_after": 10240
+  },
+  "buddy_before": {
+    "orders": [
+      3887424,
+      4341,
+      190,
+      426,
+      307,
+      110,
+      48,
+      27,
+      15,
+      1,
+      2
+    ],
+    "free_mib": 15319,
+    "free_in_2m_blocks_mib": 10
+  },
+  "vmstat_delta": {},
+  "metrics": {
+    "rc": 0,
+    "table_gib": 8,
+    "init_s": 4.569,
+    "update_s": 91.196,
+    "gups": 0.01177,
+    "max_anon_huge_kib": 0,
+    "max_rss_kib": 8389572,
+    "perf": {
+      "dTLB-loads:u": 3220511267,
+      "dTLB-load-misses:u": 1971681805,
+      "dTLB-stores:u": 3220465171,
+      "dTLB-store-misses:u": 173499034,
+      "page-faults:u": 0
+    }
+  }
+}

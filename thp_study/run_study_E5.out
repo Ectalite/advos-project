@@ -1,0 +1,21 @@
+[2026-12-07 14:38:46] Study run started: experiments ['E5']; originals journaled to `host_original.json`
+[2026-12-07 14:38:46] Temporary swap enabled: `/var/tmp/thp-study.swap` (4 GiB)
+[2026-12-07 14:38:46] E5_reclaim/main: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+[2026-12-07 14:54:04] E5_reclaim/main: END rc=0 in 918.2s, samples {'ok': 300}, vmstat {thp_fault_alloc: 38550, thp_collapse_alloc: 33830, thp_split_pmd: 10091}
+[2026-12-07 14:54:04] E5_reclaim/idle_gap: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+[2026-12-07 14:57:31] E5_reclaim/idle_gap: END rc=0 in 206.2s, samples {'ok': 40}, vmstat {thp_fault_alloc: 80, thp_collapse_alloc: 15444, thp_split_pmd: 5303}
+[2026-12-07 14:57:31] E5_reclaim/cold_epochs_1: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+[2026-12-07 14:58:08] E5_reclaim/cold_epochs_1: END rc=0 in 37.8s, samples {'ok': 10}, vmstat {thp_collapse_alloc: 3679, thp_split_pmd: 2362}
+[2026-12-07 14:58:08] E5_reclaim/cold_epochs_3: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+[2026-12-07 14:58:47] E5_reclaim/cold_epochs_3: END rc=0 in 38.2s, samples {'ok': 10}, vmstat {thp_fault_alloc: 40, thp_collapse_alloc: 4189, thp_split_pmd: 2132}
+[2026-12-07 14:58:47] E5_reclaim/cold_epochs_10: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+[2026-12-07 14:59:22] E5_reclaim/cold_epochs_10: END rc=0 in 34.8s, samples {'ok': 10}, vmstat {thp_collapse_alloc: 2604, thp_split_pmd: 1323}
+[2026-12-07 14:59:26] E5_reclaim/timeline/chase_phase_wait0_selective: rc=0, 215 points
+[2026-12-07 14:59:30] E5_reclaim/timeline/chase_partial_wait0_selective: rc=0, 210 points
+[2026-12-07 14:59:36] E5_reclaim/timeline/chase_dense_wait1500_selective: rc=0, 288 points
+[2026-12-07 14:59:41] E5_reclaim/timeline/chase_phase_wait0_selective_reclaim: rc=0, 212 points
+[2026-12-07 14:59:45] E5_reclaim/timeline/chase_partial_wait0_selective_reclaim: rc=0, 199 points
+[2026-12-07 14:59:51] E5_reclaim/timeline/chase_dense_wait1500_selective_reclaim: rc=0, 285 points
+[2026-12-07 14:59:51] Temporary swap removed: `/var/tmp/thp-study.swap`
+[2026-12-07 14:59:51] Host THP / khugepaged / perf settings restored to original values.
+[2026-12-07 14:59:51] Study run finished.

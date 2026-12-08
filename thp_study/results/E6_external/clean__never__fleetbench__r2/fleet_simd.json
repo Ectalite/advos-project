@@ -1,0 +1,91 @@
+{
+  "context": {
+    "date": "2026-12-07T23:51:33+00:00",
+    "host_name": "advos2026-1-2406-117",
+    "executable": "/home/advos2026-1/benchmarks/fleetbench/bazel-bin/fleetbench/simd/simd_benchmark",
+    "num_cpus": 16,
+    "mhz_per_cpu": 2200,
+    "cpu_scaling_enabled": false,
+    "aslr_enabled": true,
+    "caches": [
+      {
+        "type": "Data",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 1
+      },
+      {
+        "type": "Instruction",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 1
+      },
+      {
+        "type": "Unified",
+        "level": 2,
+        "size": 4194304,
+        "num_sharing": 1
+      },
+      {
+        "type": "Unified",
+        "level": 3,
+        "size": 16777216,
+        "num_sharing": 16
+      }
+    ],
+    "load_avg": [1.12549,1.73096,1.79932],
+    "library_version": "1.9.5",
+    "library_build_type": "release",
+    "json_schema_version": 1
+  },
+  "benchmarks": [
+    {
+      "name": "BM_SIMD_SerialDistanceComputation/num_blocks:256/enable_avx512:false/flush_cache:false",
+      "family_index": 0,
+      "per_family_instance_index": 0,
+      "run_name": "BM_SIMD_SerialDistanceComputation/num_blocks:256/enable_avx512:false/flush_cache:false",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 132,
+      "real_time": 1.0406134706554990e+07,
+      "cpu_time": 1.0398664492424242e+07,
+      "time_unit": "ns",
+      "bytes_per_second": 1.2309272993012907e+10,
+      "items_per_second": 9.6166195257913336e+07
+    },
+    {
+      "name": "BM_SIMD_SerialTopn/num_blocks:256/enable_avx512:false/flush_cache:false",
+      "family_index": 1,
+      "per_family_instance_index": 0,
+      "run_name": "BM_SIMD_SerialTopn/num_blocks:256/enable_avx512:false/flush_cache:false",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 136,
+      "real_time": 1.0192387244280647e+07,
+      "cpu_time": 1.0190661933823531e+07,
+      "time_unit": "ns",
+      "bytes_per_second": 1.2560518721081200e+10,
+      "items_per_second": 9.8129052508446872e+07
+    },
+    {
+      "name": "BM_SIMD_SerialTopnFloat/num_blocks:256/enable_avx512:false/flush_cache:false",
+      "family_index": 2,
+      "per_family_instance_index": 0,
+      "run_name": "BM_SIMD_SerialTopnFloat/num_blocks:256/enable_avx512:false/flush_cache:false",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 134,
+      "real_time": 1.0198009547902577e+07,
+      "cpu_time": 1.0196647761194024e+07,
+      "time_unit": "ns",
+      "bytes_per_second": 1.2553145209853874e+10,
+      "items_per_second": 9.8071446951983392e+07
+    }
+  ]
+}

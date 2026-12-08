@@ -1,0 +1,49 @@
+{
+  "exp": "E7_reclaim",
+  "name": "cold_epochs_1",
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000"
+  },
+  "reclaim": {
+    "interval_ms": 100,
+    "cold_epochs": 1,
+    "zero_threshold_pages": 256
+  },
+  "driver_args": [
+    "--regions",
+    "256",
+    "--iterations",
+    "1",
+    "--repetitions",
+    "5",
+    "--min-steady-ms",
+    "2000",
+    "--defrag_schemes",
+    "always",
+    "--use_zero_page",
+    "0",
+    "--policy",
+    "selective_reclaim",
+    "--pattern",
+    "dense",
+    "phase"
+  ],
+  "binaries": [
+    "chase"
+  ],
+  "returncode": 0,
+  "seconds": 37.8,
+  "sample_status": {
+    "ok": 10
+  },
+  "vmstat_thp_delta": {
+    "thp_collapse_alloc": 3679,
+    "thp_split_page": 2362,
+    "thp_split_pmd": 2362,
+    "thp_swpout_fallback": 2362
+  }
+}

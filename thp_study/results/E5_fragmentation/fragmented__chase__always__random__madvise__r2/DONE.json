@@ -1,0 +1,58 @@
+{
+  "exp": "E5_fragmentation",
+  "name": "fragmented__chase__always__random__madvise__r2",
+  "cond": "fragmented",
+  "test": "chase",
+  "policy": "always",
+  "pattern": "random",
+  "defrag": "madvise",
+  "rep": 2,
+  "regions": 1024,
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000"
+  },
+  "returncode": 0,
+  "seconds": 2.1,
+  "sample_status": {
+    "ok": 1
+  },
+  "fragmenter": {
+    "held_kib": 15852336,
+    "freed_kib": 15852336,
+    "thp_grabbed_kib": 256000,
+    "free_in_2m_blocks_kib_after": 10240
+  },
+  "buddy_before": {
+    "orders": [
+      3959704,
+      200,
+      15,
+      540,
+      307,
+      107,
+      21,
+      12,
+      9,
+      1,
+      2
+    ],
+    "free_mib": 15549,
+    "free_in_2m_blocks_mib": 10
+  },
+  "vmstat_delta": {
+    "pgmigrate_success": 284152,
+    "pgmigrate_fail": 70,
+    "compact_migrate_scanned": 655038,
+    "compact_free_scanned": 652553,
+    "compact_isolated": 569612,
+    "compact_stall": 1113,
+    "compact_fail": 135,
+    "compact_success": 978,
+    "thp_fault_alloc": 980,
+    "thp_fault_fallback": 46
+  }
+}

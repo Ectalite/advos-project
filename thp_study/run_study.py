@@ -36,6 +36,8 @@ THP = Path("/sys/kernel/mm/transparent_hugepage")
 KH = THP / "khugepaged"
 PARANOID = Path("/proc/sys/kernel/perf_event_paranoid")
 MTHP_SIZES = [16, 32, 64, 128, 256, 512, 1024, 2048]
+SWAPFILE = Path("/var/tmp/thp-study.swap")   # temporary swap for MADV_PAGEOUT (E7); removed by restore()
+CONFIG_LOCAL = ROOT / "config.local.json"
 
 CPU = "3"          # pin workloads to one core to cut scheduler noise
 REGIONS = "256"    # 256 x 2 MiB = 512 MiB working set (well past the dTLB reach)
@@ -74,6 +76,10 @@ def restore() -> None:
     if not JOURNAL.exists():
         return
     original = json.loads(JOURNAL.read_text())
+    swap_off()
+    backup = original.pop("config_local_backup", None)
+    if backup is not None:
+        CONFIG_LOCAL.write_text(backup)
     for path, value in original.items():
         try:
             write(Path(path), value)
@@ -82,6 +88,35 @@ def restore() -> None:
             return
     JOURNAL.unlink()
     log("Host THP / khugepaged / perf settings restored to original values.")
+
+
+def swap_on(size_gib: int = 4) -> None:
+    """Temporary swap file so MADV_PAGEOUT can free anonymous memory (zram is not built for this kernel)."""
+    if str(SWAPFILE) in Path("/proc/swaps").read_text():
+        return
+    for command in (["fallocate", "-l", f"{size_gib}G", str(SWAPFILE)], ["chmod", "600", str(SWAPFILE)],
+                    ["mkswap", str(SWAPFILE)], ["swapon", "--priority", "100", str(SWAPFILE)]):
+        subprocess.run(["sudo", "-n", *command], check = True, stdout = subprocess.DEVNULL)
+    log(f"Temporary swap enabled: `{SWAPFILE}` ({size_gib} GiB)")
+
+
+def swap_off() -> None:
+    if str(SWAPFILE) in Path("/proc/swaps").read_text():
+        subprocess.run(["sudo", "-n", "swapoff", str(SWAPFILE)], check = True)
+    if SWAPFILE.exists():
+        subprocess.run(["sudo", "-n", "rm", "-f", str(SWAPFILE)], check = True)
+        log(f"Temporary swap removed: `{SWAPFILE}`")
+
+
+def set_reclaim_config(**values: int) -> None:
+    """Edit reclaim_* keys in config.local.json; the original text is journaled for restore()."""
+    journal = json.loads(JOURNAL.read_text())
+    if "config_local_backup" not in journal:
+        journal["config_local_backup"] = CONFIG_LOCAL.read_text()
+        JOURNAL.write_text(json.dumps(journal, indent = 2))
+    config = json.loads(journal["config_local_backup"])
+    config["policy"].update({f"reclaim_{k}": v for k, v in values.items()})
+    CONFIG_LOCAL.write_text(json.dumps(config, indent = 2) + "\n")
 
 
 def vmstat_thp() -> dict[str, int]:
@@ -101,7 +136,7 @@ def log(message: str) -> None:
 
 # ---------------------------------------------------------------- one config
 def run_config(exp: str, name: str, knobs: dict[Path, str], driver_args: list[str],
-               binaries: list[str]) -> None:
+               binaries: list[str], reclaim: dict | None = None) -> None:
     out = RESULTS / exp / name
     done = out / "DONE.json"
     if done.exists():
@@ -110,6 +145,8 @@ def run_config(exp: str, name: str, knobs: dict[Path, str], driver_args: list[st
     out.mkdir(parents = True, exist_ok = True)
     for path, value in knobs.items():
         write(path, value)
+    if reclaim is not None:
+        set_reclaim_config(**reclaim)
     before = vmstat_thp()
     knob_text = ", ".join(f"{p.relative_to('/sys/kernel/mm') if str(p).startswith('/sys') else p}={v}"
                           for p, v in knobs.items()) or "driver-managed only"
@@ -127,7 +164,7 @@ def run_config(exp: str, name: str, knobs: dict[Path, str], driver_args: list[st
         manifest = json.loads(manifests[-1].read_text())
         for sample in manifest["samples"]:
             status[sample["status"]] = status.get(sample["status"], 0) + 1
-    record = {"exp": exp, "name": name, "knobs": {str(p): v for p, v in knobs.items()},
+    record = {"exp": exp, "name": name, "knobs": {str(p): v for p, v in knobs.items()}, "reclaim": reclaim,
               "driver_args": driver_args, "binaries": binaries, "returncode": code,
               "seconds": round(time.monotonic() - started, 1), "sample_status": status,
               "vmstat_thp_delta": delta}
@@ -195,7 +232,67 @@ def e4() -> None:
                    ["matrix", "chase", "hash"])
 
 
-EXPERIMENTS = {"E1": e1, "E2": e2, "E3": e3, "E4": e4}
+RECLAIM_DEFAULT = {"interval_ms": 100, "cold_epochs": 3, "zero_threshold_pages": 256}
+
+
+def timeline(name: str, test: str, policy: str, pattern: str, wait_ms: int, steady_ms: int) -> None:
+    """Run one binary directly and poll its RSS / AnonHugePages / VmSwap every 20 ms."""
+    out = RESULTS / "E7_reclaim" / "timeline"
+    out.mkdir(parents = True, exist_ok = True)
+    target = out / f"{name}.csv"
+    if target.exists():
+        return
+    result = out / f"{name}.json"
+    result.unlink(missing_ok = True)
+    command = ["taskset", "-c", CPU, str(BIN / test), "--results", str(result), "--policy", policy,
+               "--pattern", pattern, "--regions", REGIONS, "--iterations", "1", "--threads", "1",
+               "--wait-ms", str(wait_ms), "--seed", "477", "--min-steady-ms", str(steady_ms)]
+    child = subprocess.Popen(command, cwd = ROOT, stdout = subprocess.DEVNULL, stderr = subprocess.DEVNULL)
+    rows = ["t_ms,rss_kib,anon_huge_kib,swap_kib"]
+    start = time.monotonic()
+    while child.poll() is None:
+        values = {"Rss": 0, "AnonHugePages": 0, "Swap": 0}
+        try:
+            for line in Path(f"/proc/{child.pid}/smaps_rollup").read_text().splitlines():
+                key = line.split(":")[0]
+                if key in values:
+                    values[key] = int(line.split()[1])
+        except (OSError, ValueError, IndexError):
+            pass
+        rows.append(f"{(time.monotonic() - start) * 1000:.0f},{values['Rss']},{values['AnonHugePages']},{values['Swap']}")
+        time.sleep(0.02)
+    target.write_text("\n".join(rows) + "\n")
+    log(f"E7_reclaim/timeline/{name}: rc={child.returncode}, {len(rows) - 1} points")
+
+
+def e7() -> None:
+    """selective_reclaim vs baselines, with temporary swap so MADV_PAGEOUT really frees memory."""
+    swap_on()
+    common = ["--regions", REGIONS, "--iterations", "1", "--repetitions", str(REPS), "--min-steady-ms", "2000",
+              "--defrag_schemes", "always", "--use_zero_page", "0"]
+    # Main comparison: steady workload, no idle gap.
+    run_config("E7_reclaim", "main", dict(KH_DEFAULT),
+               [*common, "--policy", "disabled", "always", "selective", "selective_reclaim",
+                "--pattern", "dense", "random", "phase", "partial", "sparse"],
+               ["matrix", "chase", "hash"], reclaim = RECLAIM_DEFAULT)
+    # Idle gap after population: everything goes cold, then the hot set must come back.
+    run_config("E7_reclaim", "idle_gap", dict(KH_DEFAULT),
+               [*common, "--wait-ms", "1500", "--policy", "selective", "selective_reclaim",
+                "--pattern", "dense", "phase"], ["chase", "matrix"], reclaim = RECLAIM_DEFAULT)
+    # Sensitivity to the cold threshold.
+    for cold in (1, 3, 10):
+        run_config("E7_reclaim", f"cold_epochs_{cold}", dict(KH_DEFAULT),
+                   [*common, "--policy", "selective_reclaim", "--pattern", "dense", "phase"], ["chase"],
+                   reclaim = {**RECLAIM_DEFAULT, "cold_epochs": cold})
+    set_reclaim_config(**RECLAIM_DEFAULT)
+    # Memory timelines (host enabled=madvise is enough for both selective policies).
+    write(THP / "enabled", "madvise")
+    for policy in ("selective", "selective_reclaim"):
+        for pattern, wait in (("phase", 0), ("partial", 0), ("dense", 1500)):
+            timeline(f"chase_{pattern}_wait{wait}_{policy}", "chase", policy, pattern, wait, 3000)
+
+
+EXPERIMENTS = {"E1": e1, "E2": e2, "E3": e3, "E4": e4, "E7": e7}
 
 
 def main() -> int:

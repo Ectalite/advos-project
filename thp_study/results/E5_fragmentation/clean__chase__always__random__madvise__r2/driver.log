@@ -1,0 +1,6 @@
+[1;33m[evaluation] WARN[0m: Managed run changes host THP settings temporarily; other applications are affected
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: chase: always/random/container/madvise/0/0, repetition 1/1, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[chase] OK[0m: Sample complete
+[1;34m[evaluation] INFO[0m: Reports: /home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/thp_study/results/E5_fragmentation/clean__chase__always__random__madvise__r2/20261207T121217.713040Z-133520

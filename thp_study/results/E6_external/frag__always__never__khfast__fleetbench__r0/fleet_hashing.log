@@ -1,0 +1,16 @@
+2026-12-07T19:02:58+00:00
+Running /home/advos2026-1/benchmarks/fleetbench/bazel-bin/fleetbench/hashing/hashing_benchmark
+Run on (16 X 2199.9 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x16)
+  L1 Instruction 32 KiB (x16)
+  L2 Unified 4096 KiB (x16)
+  L3 Unified 16384 KiB (x1)
+Load Average: 1.10, 1.45, 1.58
+***WARNING*** ASLR is enabled, the results may have unreproducible noise in them.
+------------------------------------------------------------------------------------------------------
+Benchmark                                            Time             CPU   Iterations UserCounters...
+------------------------------------------------------------------------------------------------------
+BM_HASHING_Extendcrc32cinternal_Fleet_Mixed      0.040 ns        0.040 ns   34535005960 bytes_per_cycle=11.2558/s bytes_per_second=23.061Gi/s
+BM_HASHING_Computecrc32c_Fleet_Mixed             0.133 ns        0.133 ns   10502653300 bytes_per_cycle=3.40653/s bytes_per_second=6.97935Gi/s
+BM_HASHING_Combine_contiguous_Fleet_Mixed        0.095 ns        0.095 ns   14772776400 bytes_per_cycle=4.79744/s bytes_per_second=9.82908Gi/s

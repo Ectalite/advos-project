@@ -1,0 +1,63 @@
+{
+  "groups": [
+    {
+      "test": "matrix",
+      "pattern": "random",
+      "policy": "selective",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 11016362887,
+          "min": 11016362887,
+          "max": 11016362887,
+          "count": 1
+        },
+        "total_ns": {
+          "median": 11019974679,
+          "min": 11019974679,
+          "max": 11019974679,
+          "count": 1
+        },
+        "cold_ns": {
+          "median": 6388960325,
+          "min": 6388960325,
+          "max": 6388960325,
+          "count": 1
+        },
+        "steady_ns": {
+          "median": 4559474943,
+          "min": 4559474943,
+          "max": 4559474943,
+          "count": 1
+        },
+        "rss_kib": {
+          "median": 2103452,
+          "min": 2103452,
+          "max": 2103452,
+          "count": 1
+        },
+        "anon_huge_kib": {
+          "median": 2097152,
+          "min": 2097152,
+          "max": 2097152,
+          "count": 1
+        },
+        "collapse_ns": {
+          "median": 2822750498,
+          "min": 2822750498,
+          "max": 2822750498,
+          "count": 1
+        }
+      }
+    }
+  ],
+  "note": "Active totals exclude the observation wait. Medians are descriptive; inspect coverage, counter availability and raw runs.",
+  "instrumented_build": false,
+  "controlled_host_policies": true,
+  "sample_status_counts": {
+    "ok": 1,
+    "failed": 0,
+    "unavailable": 0,
+    "pending": 0
+  }
+}

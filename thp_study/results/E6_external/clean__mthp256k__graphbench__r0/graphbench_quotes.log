@@ -1,0 +1,11 @@
+/home/advos2026-1/gb-env/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[INFO] Loading cached processed data: gb-data/bluesky/bluesky_quotes/processed/bluesky_quotes_train.pt
+[INFO] Loading cached processed data: gb-data/bluesky/bluesky_quotes/processed/bluesky_quotes_val.pt
+[INFO] Loading cached processed data: gb-data/bluesky/bluesky_quotes/processed/bluesky_quotes_test.pt
+dataset bluesky_quotes: 1 graphs, 289136 nodes, 0 with synthetic features, load 1.3s
+epoch 0 4.221s
+epoch 1 3.887s
+epoch 2 3.847s
+epoch 3 3.921s
+maxrss_MiB 8086

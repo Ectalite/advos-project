@@ -1,30 +1,51 @@
 == Benchmark Results
 
-This section summarises the first THP study (`thp_study/`, run on 2026-12-07). The raw data is in `thp_study/data/samples.csv`, and the detailed report is in `thp_study/REPORT.md`.
+This section summarises the THP study (`thp_study_new/`, run on 2026-12-07). The raw data is in `thp_study_new/data/samples.csv`, and the detailed report is in `thp_study_new/REPORT.md`.
 
 === Setup and scope
 
 - *Host:* Intel Xeon Platinum 8276L (Cascade Lake, 16 vCPU), 31 GiB RAM, no swap, Linux 6.8.0. The default huge page size is 2 MiB.
-- *Workloads:* the project's own C kernels. The study did *not* run the benchmarks chosen in the previous section.
-  - `matrix`: a sequential scan.
-  - `chase`: pointer chasing.
-  - `hash`: hash table lookups. Its code reads a slot before writing it.
-  - `allocation`: many small `malloc`/`free` calls, using glibc.
-- *Access patterns,* on a 512 MiB working set (256 regions of 2 MiB):
+- *Two kinds of workloads:*
+  - *E1–E5 and E7:* the project's own C kernels.
+    - `matrix`: a sequential scan.
+    - `chase`: pointer chasing.
+    - `hash`: hash table lookups. Its code reads a slot before writing it.
+    - `allocation`: many small `malloc`/`free` calls, using glibc.
+  - *E6:* the five external benchmarks chosen in the previous section (GUPS, GAPBS, Redis, Fleetbench and a GraphBench model), run unmodified.
+- *Access patterns for the kernels,* on a 512 MiB working set (256 regions of 2 MiB):
   - `dense`: every page is touched.
   - `random`: every page is touched, in random order.
   - `sparse`: only 4 pages per 2 MiB region are touched.
   - `phase`: every page is filled once, then only 4 pages per region are reused.
+  - `partial` (E7 only): the first half of every region is used.
 - *Policies compared:*
   - `disabled`: 4 KiB pages only.
   - `always`: huge pages are allocated when a page is first touched.
   - `khugepaged`: the kernel's background thread merges small pages into huge pages later.
-  - `selective`: our first prototype. It intercepts page faults with `userfaultfd` and calls `MADV_COLLAPSE` on dense regions.
-- *Method:* 3,553 samples, all successful. Each sample is a fresh process pinned to one CPU. Each configuration was run 5 times in shuffled order, and we report the median.
-- *Experiments:* E1 sweeps all settings. E2 varies the working-set size. E3 tunes `khugepaged`. E4 tests multi-size THP (mTHP).
+  - `selective`: our prototype. It intercepts page faults with `userfaultfd` and calls `MADV_COLLAPSE` on dense regions.
+  - `selective_reclaim` (new): `selective`, plus a thread that gives back unused huge pages (E7).
+- *Method:*
+  - *Kernels:* 4,363 samples, all successful. Each sample is a fresh process pinned to one CPU. Each configuration was run 5 times (3 for E3) in shuffled order, and we report the median.
+  - *External benchmarks:* 438 runs, all successful, with 3 repetitions per configuration.
+
+#figure(
+  table(
+    columns: 3,
+    align: (center, left, right),
+    table.header([*Exp.*], [*What varies*], [*Samples*]),
+    [E1], [all settings: policy × pattern × `defrag` × `use_zero_page`], [2,500],
+    [E2], [working-set size, 32 MiB to 2 GiB], [360],
+    [E3], [`khugepaged` settings], [288],
+    [E4], [multi-size THP (mTHP), 16 KiB to 2 MiB], [405],
+    [E5], [`defrag` on clean vs fragmented memory], [440],
+    [E6], [external benchmarks under every THP configuration], [438 runs],
+    [E7], [reclaiming unused huge pages (`selective_reclaim`)], [370],
+  ),
+  caption: [Experiments of the study.],
+)
 
 #block(inset: 8pt, stroke: 0.5pt, radius: 4pt)[
-  *Important.* These kernels are simplified versions of real access patterns. `chase` behaves like GUPS or btree lookups, `hash` like Redis key lookups, `matrix` like a STREAM-style scan, and `allocation` like Fleetbench's allocator tests. The results explain _mechanisms_. They do not yet show the effect on real applications: that still requires the runs on Redis, Fleetbench, GraphBench, GAPBS and GUPS.
+  *How to read this section.* The kernels (E1–E5, E7) are simplified access patterns. They explain _mechanisms_: `chase` behaves like GUPS or btree lookups, `hash` like Redis key lookups, `matrix` like a STREAM-style scan, and `allocation` like Fleetbench's allocator tests. E6 shows the effect on _real applications_, and our conclusions about which policy to build rely on it first.
 ]
 
 === `enabled`: large gains on dense data, large losses on sparse data
@@ -44,14 +65,14 @@ This section summarises the first THP study (`thp_study/`, run on 2026-12-07). T
   caption: [E1, 512 MiB, `defrag=always`, `use_zero_page=0`, median of 5 runs.],
 )
 
-#figure(image("thp_study/plots/E1_steady_per_op_by_policy.png", width: 90%), caption: [Steady-state time per operation for each policy (E1).])
+#figure(image("thp_study_new/plots/E1_steady_per_op_by_policy.png", width: 90%), caption: [Steady-state time per operation for each policy (E1).])
 
 *Remarks.*
-- *The gain follows the dTLB miss rate.* Workloads that wait on memory latency (`chase`, `hash`) gain about 30–43%. The sequential `matrix` gains only 7–13%, because the hardware prefetcher already hides most of the address-translation cost. We expect GUPS and GAPBS to behave like `chase`, and STREAM like `matrix`.
+- *The gain follows the dTLB miss rate.* Workloads that wait on memory latency (`chase`, `hash`) gain about 30–43%. The sequential `matrix` gains only 7–13%, because the hardware prefetcher already hides most of the address-translation cost. E6 confirms this on real programs: GUPS and PageRank gain the most.
 - *Filling memory is 36–48% cheaper* with huge pages: one page fault per 2 MiB instead of 512. This matters for short-lived processes and for workloads that allocate often.
-- *Sparse data is the worst case.* Under `always`, each region where only 4 pages are touched still gets a whole 2 MiB page. On `chase · sparse`, memory use (RSS) grows from 5.8 to 514 MiB (88×), and the total runtime from 3.3 to 199 ms (60×). Almost all of that time is spent zeroing huge pages. This is the cost Redis users avoid by disabling THP.
+- *Sparse data is the worst case.* Under `always`, each region where only 4 pages are touched still gets a whole 2 MiB page. On `chase · sparse`, memory use (RSS) grows from 5.8 to 514 MiB (88×), and the total runtime from 3.3 to 199 ms (60×). Almost all of that time is spent zeroing huge pages.
 
-#figure(image("thp_study/plots/E1_memory_footprint.png", width: 85%), caption: [Memory use (RSS) per policy and pattern: the sparse pattern under `always` uses 88× more memory.])
+#figure(image("thp_study_new/plots/E1_memory_footprint.png", width: 85%), caption: [Memory use (RSS) per policy and pattern: the sparse pattern under `always` uses 88× more memory.])
 
 === Working-set size (E2)
 
@@ -60,18 +81,17 @@ This section summarises the first THP study (`thp_study/`, run on 2026-12-07). T
     columns: 5,
     align: center,
     table.header([*Working set*], [*32 MiB*], [*128 MiB*], [*512 MiB*], [*2 GiB*]),
-    [`disabled` (ns/op)], [55.2], [99.7], [111.0], [124.2],
-    [`always` (ns/op)],   [31.5], [82.7], [96.2],  [100.9],
-    [Gain],               [−43%], [−17%], [−13%],  [−19%],
+    [`disabled` (ns/op)], [55.2], [99.7], [111.0], [120.5],
+    [`always` (ns/op)],   [31.5], [82.7], [96.2],  [102.8],
+    [Gain],               [−43%], [−17%], [−13%],  [−15%],
   ),
-  caption: [E2, `chase · dense`, steady-state time per operation.],
+  caption: [E2, `chase · dense`, steady-state time per operation. The 2 GiB point is from the re-run.],
 )
 
 *Remarks.*
 - *The gain is largest at 32 MiB*, where the data almost fits in the 38.5 MB L3 cache. There, page-table walks are the main cost left, so removing them saves the most.
-- *At 2 GiB the gain is still 19%.* With 2 MiB pages, 2 GiB needs 1,024 TLB entries, which should still fit in Cascade Lake's second-level TLB (1,536 entries, shared by 4 KiB and 2 MiB pages). So the smaller gain is probably due to DRAM latency rather than running out of TLB entries. This is our interpretation and has not been measured.
-- *Huge page allocations can fail even on a nearly empty machine.* At 2 GiB, the kernel fell back to 4 KiB pages 723 times (`thp_fault_fallback`). Running GAPBS at large `-g` values should show this more clearly.
-- *The working-set size is a parameter our policy must handle.* The benefit does not shrink steadily: here it is −43% at 32 MiB, −13% at 512 MiB and −19% at 2 GiB. This is why GAPBS, whose size we can set freely, is a useful reference workload.
+- *At 2 GiB the gain is still 15%.* With 2 MiB pages, 2 GiB needs 1,024 TLB entries, which should still fit in Cascade Lake's second-level TLB (1,536 entries, shared by 4 KiB and 2 MiB pages). So the smaller gain is probably due to DRAM latency rather than running out of TLB entries. This is our interpretation and has not been measured.
+- *Other processes on the machine affect the result.* The first 2 GiB run happened while another process briefly used 23 GiB on the host. That run had 723 fallbacks to 4 KiB pages, 2,096 failed merges, and up to 12.5% less huge page coverage for `selective`. In the re-run, every huge page allocation succeeded. A policy must therefore expect huge page allocations to fail sometimes, even on a machine that is usually idle.
 
 === `use_zero_page` and code that reads before it writes
 
@@ -82,16 +102,39 @@ This section summarises the first THP study (`thp_study/`, run on 2026-12-07). T
 - *With `use_zero_page=0`,* a read fault allocates a real huge page.
 - *`matrix` and `chase`* write first, so they are not affected (±4%).
 
-*Remark.* A small detail of the application code (read first or write first) changes the result completely. Redis (looking up a key before setting it) and hash tables in general can be read-first, so when interpreting the real workloads we must check how they first touch their memory.
+*Remark.* A small detail of the application code (read first or write first) changes the result completely. In E6, however, `use_zero_page=1` changed nothing measurable (GUPS 1.57 against 1.44, everything else within ±5%), because none of the real programs reads large untouched areas first. The effect is real but rare.
 
-=== `defrag`: no effect so far
+=== `defrag` on clean and fragmented memory (E1, E5)
 
-#figure(image("thp_study/plots/E1_defrag_effect_heatmap.png", width: 80%), caption: [Runtime for each `defrag` mode relative to `defrag=always` (E1).])
+*On clean memory (E1),* all five `defrag` modes are within ±5% of `defrag=always`, which is inside the run-to-run noise (3–6%). With 26 GiB free, huge page allocations never needed compaction.
 
-- *All five modes* are within ±5% of `defrag=always`. The run-to-run noise is 3–6%.
-- *The machine had 26 GiB free,* so huge page allocations never needed compaction, and `defrag` never had anything to decide.
-- *This does not show that `defrag` is unimportant.* It shows that this test could not measure it.
-- *E5 (re-running under fragmented memory)* is ready (`run_fragmented.py`, `fragmenter.c`), but no results are in the folder yet. It also turns off the kernel's proactive compaction (`compaction_proactiveness`), which would otherwise rebuild free 2 MiB blocks within seconds and hide the effect.
+*On fragmented memory (E5),* a helper program first fills all free RAM with 4 KiB pages and frees every other one. About 15.5 GiB is then free, but at most 10 MiB of it is in blocks of 2 MiB or more, so a huge page can only be obtained by *compaction* (moving pages to rebuild a free 2 MiB block). The kernel's background compaction was turned off; otherwise it rebuilds about 1.4 GiB of free 2 MiB blocks within 10 s and hides the effect.
+
+#figure(
+  table(
+    columns: 5,
+    align: (left, center, center, center, center),
+    table.header([*`defrag`*], [*Huge page coverage*], [*Compaction stalls*], [*chase dense: filling / steady*], [*chase random: steady*]),
+    [clean memory (any mode)], [99.9%], [0],     [1.31 µs / 103 ns], [110 ns],
+    [`always`],                [95.6%], [1,115], [2.50 µs / 104 ns], [108 ns],
+    [`madvise`],               [95.3%], [1,114], [2.51 µs / 106 ns], [108 ns],
+    [`defer+madvise`],         [95.8%], [1,107], [2.49 µs / 104 ns], [108 ns],
+    [`defer`],                 [0.4%],  [0],     [2.23 µs / 113 ns], [135 ns],
+    [`never`],                 [0.0%],  [0],     [2.08 µs / 111 ns], [139 ns],
+    [4 KiB pages (`disabled`)],[0%],    [0],     [2.07 µs / 115 ns], [138 ns],
+  ),
+  caption: [E5, `always` policy, 2 GiB working set, fragmented memory unless stated, median of 5 runs.],
+)
+
+#figure(image("thp_study_new/plots/E5_defrag_fragmented.png", width: 90%), caption: [E5: effect of `defrag` on clean and fragmented memory.])
+
+*Remarks.*
+- *On fragmented memory, `defrag` decides whether huge pages exist at all.* The three modes that compact immediately (`always`, `madvise`, `defer+madvise`) keep about 95% coverage and the full steady-state gain. They pay with about 1,100 compaction stalls per 2 GiB, which makes filling memory 70–90% more expensive than on clean memory, and about 20% more expensive than with 4 KiB pages.
+- *`defer` behaves like `never`.* It only wakes the background compaction thread, which we had turned off. It would help only long-running processes on a machine where background compaction is on.
+- *The cost of losing huge pages is clear on random access:* `chase · random` is 29% slower with `never` than with compaction (139 against 108 ns).
+- *`selective` ignores `defrag`,* because `MADV_COLLAPSE` always compacts immediately. It keeps about 94% coverage in every mode, but its weakness on random data gets worse (`chase` 270 → 285 ns).
+- *Fragmentation also has an effect unrelated to the TLB.* With huge pages off, `matrix · dense` is still 8% slower on fragmented memory (608 → 656 ns), with almost no TLB misses. The scattered physical pages are the likely cause.
+- *Caveat:* this fragmentation is synthetic and fully movable. On a real machine, some kernel memory cannot be moved, so compaction can be harder.
 
 === `khugepaged` settings (E3)
 
@@ -110,52 +153,154 @@ This section summarises the first THP study (`thp_study/`, run on 2026-12-07). T
 )
 
 *Remarks.*
-- *With the default settings, `khugepaged` does nothing* for processes that run less than about 10 s. This is why the `khugepaged` policy gave the same results as `disabled` in E1. Benchmarks that run for minutes (Redis, GAPBS) can show a different picture than our short kernels.
+- *With the default settings, `khugepaged` does nothing* for processes that run less than about 10 s. This is why the `khugepaged` policy gave the same results as `disabled` in E1. In E6 on fragmented memory, the "fast" setting recovered part of the GUPS gain (1.24×), so faster scanning is also useful there.
 - *`max_ptes_none` decides whether sparse regions get merged.* At 511 (the default), a region with only 4 touched pages is still merged into a huge page, so memory use grows. At ≤ 256, sparse regions are skipped, and dense regions still get all their benefit. In practice it acts as a density threshold, which is the basic rule our policy needs.
 - *Merging sparse regions made `chase` slower* (50 → 91 ns/op), even though dTLB misses went down. The same thing happens with mTHP (next subsection). So "fewer TLB misses" does not always mean "faster".
 
 === Multi-size THP (mTHP, E4)
 
-#figure(image("thp_study/plots/E4_mthp_sizes.png", width: 90%), caption: [Effect of each mTHP size from 16 KiB to 2 MiB (E4).])
+#figure(image("thp_study_new/plots/E4_mthp_sizes.png", width: 90%), caption: [Effect of each mTHP size from 16 KiB to 2 MiB (E4).])
 
 *Remarks.*
 - *On x86, sizes below 2 MiB mostly make page faults cheaper.* Filling memory for `chase · dense` costs 2.1 µs per page at 4 KiB and 1.3 µs at 32 KiB. But steady-state time barely changes (116 → 108 ns/op), and the dTLB miss rate stays at 11% for every size below 2 MiB. Only at 2 MiB does a page skip one level of the page table, and the time drops to 95 ns/op.
+- *E6 confirms this on real programs:* mTHP sizes give at most a few percent, except GraphSAGE (−6 to −21%). PageRank even gets 10–16% *slower* with 16–256 KiB pages.
 - *This can be different on ARM.* ARM can map a block of contiguous pages (for example 64 KiB) with one TLB entry, so mTHP may reduce TLB misses there. If we use AWS Graviton, E4 should be repeated on it.
 - *On sparse data, memory use grows with the page size:* 5.8 → 18 → 34 → 66 → 130 → 258 → 514 MiB.
 - *Sparse `chase` gets slower from 64 KiB upwards* (35 → ≈100 ns/op). A possible explanation: inside a large page, the touched pages sit at the same aligned offsets, so they compete for the same cache sets. This could be confirmed with `perf` cache-miss counters.
 - *`hash` is unchanged from 16 KiB to 1 MiB,* because mTHP pages are allocated only on write faults. At 2 MiB it becomes 23% faster (67.6 → 52.4 ns/op).
 
-=== The `selective` prototype
+=== The `selective` prototype on the kernels
 
 - *It handles sparse data correctly:* memory use stays at 6 MiB, while `always` and `khugepaged` (with `max_ptes_none=511`) use 514 MiB.
 - *On dense data it is as fast as `always`* (chase 127 vs 128 ms, hash 71 vs 70 ms).
 - *Filling memory is 4.5–7.7× more expensive:* about 10–15 µs per 4 KiB page, against 1.3–2.4 µs for the kernel's own page faults. Each first touch goes through the `userfaultfd` handler, followed by a synchronous `MADV_COLLAPSE`. On the `phase` pattern, the total runtime is 1.3 s, against 0.19 s for `always`.
 - *On random data it is slower than both baselines* (chase 287 ms vs 211 for `disabled` and 119 for `always`). In E1, there were 2,166 failed merges over 65 samples.
-- *Merge success varies between runs.* The E2 2 GiB run was repeated. In the first run, huge pages covered only about 94% of `selective · random`, compared with 100% in the repeat. Measuring the coverage (`AnonHugePages`) in every run is therefore necessary.
 
-*Remark.* The rule for deciding which regions to merge works. The way it is done, with a user-space fault handler and a synchronous merge, costs too much.
+*Remark.* The rule for deciding which regions to merge works. The way it is done, with a user-space fault handler and a synchronous merge, costs too much. E6 shows how much this matters for real programs.
 
 === Allocator churn
 
-`allocation` (many small glibc `malloc`/`free` calls) is within 1% under every setting, and `AnonHugePages` stays at 0 even with `enabled=always`. glibc serves these small requests from heap areas that are never aligned to 2 MiB, so the kernel never gets a chance to use a huge page. This confirms why Fleetbench must be run with TCMalloc, which groups its memory into huge pages itself. Here we did not run a TCMalloc comparison, because the library was not available.
+`allocation` (many small glibc `malloc`/`free` calls) is within 1% under every setting, and `AnonHugePages` stays at 0 even with `enabled=always`. glibc serves these small requests from heap areas that are never aligned to 2 MiB, so the kernel never gets a chance to use a huge page. Fleetbench, which uses TCMalloc, does gain 10% in E6.
 
-=== Memory that is no longer used
+=== Reclaiming unused huge pages: `selective_reclaim` (E7)
 
-With the `phase` pattern, a process fills 512 MiB and then uses only 4 pages per region. Under every policy, the full 514 MiB stays allocated: nothing splits the unused huge pages or gives them back. The kernel option for this (`shrink_underused`) does not exist on Linux 6.8. A complete policy should also split and reclaim huge pages that are no longer used, not only decide when to create them.
+The `phase` result showed that memory filled once and then left unused is never given back. E7 shows that this is really two different problems:
+
+- *Cold data:* in `phase`, 512 MiB is written and then mostly unused. This is not specific to huge pages: with 4 KiB pages, the process also keeps 514.8 MiB. The only way to free it is to move the data to swap, because the data is still valid.
+- *Zero-filled parts of a huge page:* with `partial`, half of each 2 MiB page is never used. This *is* a huge-page problem, because 4 KiB pages would never have allocated those parts. They can be released directly.
+
+*How `selective_reclaim` works:*
+- *Detecting accesses:* every 100 ms, a thread removes access to each merged 2 MiB region for one round (`PROT_NONE`). The first access raises a signal, whose handler records it and restores access. This works without root.
+- *Releasing zero parts:* if at least 256 of a region's 4 KiB pages contain only zeros, they are released (`MADV_DONTNEED`), and the region is no longer merged.
+- *Moving cold data out:* a region not accessed for 10 rounds (1 s) is paged out to swap (`MADV_PAGEOUT`).
+- *Merging again:* a region that becomes busy again for the same number of rounds is merged back (`MADV_COLLAPSE`).
+- *Correctness:* a test with 8 threads racing on the same memory ran more than 45 times under an aggressive setting, with 0 failures.
+
+#figure(
+  table(
+    columns: 3,
+    align: (left, center, center),
+    table.header([*Workload*], [*RSS, `selective` → `selective_reclaim`*], [*Steady ns/op: `selective` → `selective_reclaim` (`disabled`)*]),
+    [chase · phase],   [515 → 5.1 MiB], [8.9 → 9.9 (8.8)],
+    [hash · phase],    [515 → 5.1 MiB], [23.6 → 25.9 (23.5)],
+    [matrix · phase],  [515 → 5.1 MiB], [530 → 600 (526)],
+    [chase · partial], [515 → 259 MiB], [86.9 → 99.8 (107.6)],
+    [hash · partial],  [515 → 259 MiB], [52.7 → 58.5 (63.2)],
+    [matrix · partial],[515 → 259 MiB], [609 → 611 (626)],
+  ),
+  caption: [E7, 512 MiB, with a temporary 4 GiB swap file, median of 5 runs, cold threshold of 3 rounds.],
+)
+
+#figure(image("thp_study_new/plots/E7_reclaim_main.png", width: 90%), caption: [E7: memory use and steady-state time with and without reclaim.])
+
+#figure(
+  table(
+    columns: 3,
+    align: center,
+    table.header([*Cold threshold*], [*chase dense: pages moved out / ns/op*], [*chase phase RSS*]),
+    [1 round (100 ms)],  [212 / 122.8], [5.1 MiB],
+    [3 rounds (300 ms)], [166 / 112.8], [7.1 MiB],
+    [10 rounds (1 s)],   [0 / 95.1 (`selective`: 92.0)], [5.1 MiB],
+  ),
+  caption: [E7: effect of the cold threshold.],
+)
+
+*Remarks.*
+- *Memory use drops by 99% on `phase` and by 50% on `partial`,* for 1–16% more steady-state time on those patterns. On `partial`, memory use falls to exactly the 4 KiB level (259 against 258 MiB).
+- *The cold threshold is the main trade-off.* With a short threshold, regions that are simply waiting while the rest of memory is filled look cold. They are moved to swap and merged again later, which costs 20–30% on dense data. At 1 s this almost disappears (within 3%). A better rule would be to stop ageing regions while memory is still being filled, so no long threshold is needed.
+- *Moving cold data out needs swap.* Without swap, it only splits the huge page and frees nothing. Releasing zero parts needs no swap.
+- *Detecting accesses from user space has a hidden cost.* While a region has no access rights, a system call that writes into it (for example `read()` from a file) fails instead of raising the signal. E6 hit this bug for real (see below). Detecting accesses in the kernel would avoid it; Linux's DAMON subsystem, which already tracks memory accesses for reclaim, would be a natural basis.
+
+=== External benchmarks (E6)
+
+The five benchmarks ran unmodified, with the same harness as the kernels.
+
+- *GUPS:* the vMitosis version, 8 GiB table, $2^(30)$ updates.
+- *GAPBS:* BFS, PageRank (PR) and connected components (CC) on a saved Kronecker graph with $2^(25)$ vertices and 524 million edges, 8 threads.
+- *Redis:* 4 million keys of 512 bytes, measured with `redis-benchmark` (GET, SET, LPUSH, LRANGE), then a background save (`BGSAVE`), which forks the server.
+- *Fleetbench:* the default benchmarks of its 9 suites.
+- *GraphBench:* a GraphSAGE model trained on the `bluesky_quotes` dataset and on 20,000 algorithmic-reasoning graphs.
+
+The configurations covered clean and fragmented memory, every `enabled` and `defrag` mode, each mTHP size, and "opt-in": environment variables that make glibc, jemalloc and PyTorch request huge pages themselves. Our handler was applied to these programs through a library loaded before them (`LD_PRELOAD`), which turns every allocation of at least 4 MiB into a `selective` container.
+
+#figure(
+  text(size: 9pt, table(
+    columns: 6,
+    align: (left, center, center, center, center, center),
+    table.header([*Configuration*], [*GUPS (rate)*], [*GAPBS BFS / CC / PR*], [*Redis SET rps / LPUSH p99 / fork*], [*Fleetbench*], [*GraphSAGE quotes / alg.*]),
+    [clean, `always`],                  [*1.44*], [0.93 / 0.82 / *0.65*], [1.03 / *1.90* / *0.17*], [*0.90*], [*0.69* / 0.99],
+    [clean, `madvise`, no opt-in],      [1.00],   [1.00 / 1.01 / 1.02],   [1.00 / 0.99 / 1.05],     [0.99],   [1.02 / 0.99],
+    [clean, `madvise` + opt-in],        [1.49],   [0.93 / 0.80 / 0.68],   [1.04 / 1.75 / 0.16],     [0.99],   [0.66 / 0.96],
+    [clean, mTHP 16 KiB–1 MiB],         [0.95–1.05], [≈0.97 / ≈0.98 / 0.97–1.16], [≈1],           [0.97–0.99], [0.79–0.94 / ≈1],
+    [fragmented, `always`],             [1.01],   [1.03 / 0.81 / 0.62],   [1.03 / 1.07 / 1.22],     [0.91],   [*1.57* / 1.01],
+    [fragmented, `madvise` + opt-in],   [1.30],   [0.92 / 0.79 / 0.65],   [1.04 / 1.83 / 0.19],     [1.01],   [0.68 / 0.95],
+    [fragmented, `never`],              [0.90],   [1.02 / 1.01 / 1.18],   [1.03 / 0.46 / 1.24],     [1.02],   [1.01 / 1.09],
+    [clean, `selective` (preload)],     [*1.62*], [3.18 / 1.60 / 0.72],   [1.00 / 2.63 / 0.18],     [0.93],   [8.4 / *29*],
+    [clean, `selective_reclaim` (preload)], [1.12], [3.18 / 1.58 / 0.69], [0.99 / 2.39 / 0.21],     [0.95],   [10.0 / *36*],
+  )),
+  caption: [E6: median of 3 runs divided by clean memory with `never`. For times (GAPBS, p99, fork, Fleetbench, GraphSAGE) lower is better; for rates (GUPS, rps) higher is better.],
+)
+
+*Remarks.*
+- *Huge pages help all five benchmarks on clean memory.* With `always`: GUPS +44%, PageRank −35%, GraphSAGE −31%, Fleetbench −10% (hash tables −23%), and Redis GET throughput +8%. The ranking matches the kernels: random access over a large memory area gains the most.
+- *Redis shows both sides of the trade-off.*
+  - The fork for the background save is 6× faster (37 → 6.2 ms), because there are 512× fewer page-table entries to copy. This goes against the usual advice that huge pages are bad for Redis.
+  - But the LPUSH p99 latency almost doubles (0.80 → 1.52 ms). After the fork, the first write to a shared huge page copies all 2 MiB of it.
+  - Redis's own default (turning huge pages off for itself) removes both the cost and the fork gain.
+  - A policy for Redis would need to stop merging just before a fork and merge again after it, or at least treat the fork as a special event.
+- *`madvise` without opt-in is the same as `never`.* None of the five programs asks for huge pages by itself. With opt-in, the glibc, jemalloc and PyTorch programs get the full gain. Fleetbench does not, because its TCMalloc is linked into the binary and ignores those variables.
+- *On fragmented memory, asking for huge pages matters more than `enabled=always`.*
+  - For regions that did not ask for huge pages, the kernel only tries compaction lightly, even with `defrag=always`.
+  - `always` without opt-in obtained only 222–352 MiB of huge pages, and GUPS lost its whole gain (1.01).
+  - GraphSAGE was even *57% slower than `never`*: it paid for compaction stalls and got almost no huge pages in return. This is the worst result in the study.
+  - `madvise` with opt-in kept almost everything (GUPS 1.30, GraphSAGE 0.68).
+  - So a targeted policy that only asks for huge pages where they pay off is better than a system-wide `always`.
+- *Our handler gives the best GUPS (1.62×)* and is close to `always` on PageRank and Redis throughput. It merges all 4,096 regions of the GUPS table.
+- *But it is very expensive for programs that keep allocating large blocks.* Every new block of at least 4 MiB becomes a container whose first touches go through `userfaultfd`:
+  - BFS is 3.2× slower and CC 1.6× slower: they allocate new arrays for every trial.
+  - GraphSAGE creates 5,150 containers per run and becomes 8–36× slower.
+  - Redis LPUSH p99 is 2.4–2.6× worse.
+  - This is the filling cost seen on the kernels, multiplied by the number of allocations. Handling faults in user space is acceptable for a few long-lived regions, not for every allocation.
+- *`selective_reclaim` loses most of the GUPS gain* (1.12 against 1.62). The access-detection faults of its reclaim thread are the likely cause, although they were not measured separately.
+- *Running the handler inside unmodified programs revealed two bugs, now fixed.*
+  - *Lost reads:* in 2 GAPBS runs, a file read into a region without access rights failed silently, and the graph was loaded with 0 edges.
+  - *Endless loop:* the crash that followed turned into an endless loop of page faults, because a wrapper also intercepted the handler's own signal reset.
+  - *Status:* both are fixed, and the affected runs were repeated with correct results. The kernel-only experiments could not have found these bugs, which shows the value of testing on real programs.
 
 === Takeaways for our policy
 
++ *Target huge pages; do not enable them everywhere.* On fragmented memory, asking for huge pages per region (`MADV_HUGEPAGE` with `defrag=madvise`) kept the gains, while system-wide `always` lost them and could even be 57% slower than `never`.
 + *Create huge pages based on density.* The rule "touched pages ≥ 50% of the region" (`max_ptes_none` ≤ 256) kept all the gains on dense data and avoided all the memory waste on sparse data.
-+ *Act early.* By default, `khugepaged` reacts in about 10 s, which is too late for short processes. Huge pages allocated at fault time also make filling memory 36–48% cheaper.
-+ *Avoid a slow mechanism.* Handling faults in user space costs 4.5–7.7× more when filling memory. A kernel-side counter or an asynchronous merge would remove most of that cost.
-+ *Handle random access separately.* Merges failed most often in this case.
-+ *Also split and reclaim huge pages that are no longer used* (the `phase` pattern).
-+ *Account for how the code first touches memory.* Reading before writing interacts with `use_zero_page` and with mTHP.
-+ *Measure `defrag` under fragmented memory* (E5) before deciding anything about compaction.
++ *Act early, but not in user space.* By default, `khugepaged` reacts in about 10 s, which is too late for short processes. Handling faults in user space is too slow for programs that allocate often (up to 36× slower). Promotion should happen in the kernel, or only for a few large, long-lived regions.
++ *Handle random access separately.* Merges failed most often there, and fragmentation made it worse.
++ *Give back unused memory.* Releasing zero parts of huge pages works without swap and brings memory use back to the 4 KiB level. Moving cold data out needs swap and a threshold of about 1 s. Accesses should be detected in the kernel (for example with DAMON), not by removing access rights from user space.
++ *Treat `fork()` specially.* Huge pages make the fork 6× faster, but double the tail latency of writes just after it.
++ *Keep 2 MiB as the main size on x86.* Smaller mTHP sizes mainly reduce page-fault cost, and can even slow some programs down.
 
 === Next steps
 
-- Run E5 and add its results here.
-- Run the real workloads (Redis, Fleetbench with TCMalloc, GraphBench) and the reference workloads (GAPBS, GUPS) with the same settings.
-- Measure the latency percentiles of Redis during `fork()`. None of the current kernels uses `fork()`, so `max_ptes_shared` and the copy-on-write cost are still untested.
-- Repeat E4 (mTHP) on ARM, to see whether contiguous mappings change the result.
+- Measure the access-detection cost of `selective_reclaim` separately (GUPS 1.62 → 1.12).
+- Test a fork-aware rule on Redis, and look at `max_ptes_shared`, which none of the experiments exercised.
+- Repeat E4 and E6 on ARM (Graviton), to see whether contiguous mappings change the mTHP result.
+- Repeat E5 with background compaction on, and with fragmentation that cannot be fully undone, to be closer to a real machine.
+- Run more than 3 repetitions for E6: differences below about 5% are within noise there.
