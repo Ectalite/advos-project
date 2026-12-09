@@ -4,3 +4,8 @@
 [INFO] Loading cached processed data: gb-data/bluesky/bluesky_quotes/processed/bluesky_quotes_val.pt
 [INFO] Loading cached processed data: gb-data/bluesky/bluesky_quotes/processed/bluesky_quotes_test.pt
 dataset bluesky_quotes: 1 graphs, 289136 nodes, 0 with synthetic features, load 1.5s
+epoch 0 4.741s
+epoch 1 4.674s
+epoch 2 4.564s
+epoch 3 4.582s
+maxrss_MiB 8084

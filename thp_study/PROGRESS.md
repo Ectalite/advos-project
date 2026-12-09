@@ -345,3 +345,8 @@
 - `2026-12-09 00:17:18` Host THP / khugepaged / perf settings restored to original values.
 - `2026-12-09 00:17:18` E11_external: END, 36 runs, 0 failures, 0.9 h
 - `2026-12-09 09:33:08` E8perf_clean: START, 75 runs (10 configs, 5 cases, 3 reps, filtered); compaction_proactiveness=0
+- `2026-12-09 10:14:39` E8perf_clean: 25/75 done, 0 failures, 0.7 h elapsed, ETA 1.4 h
+- `2026-12-09 10:56:10` E8perf_clean: 50/75 done, 0 failures, 1.4 h elapsed, ETA 0.7 h
+- `2026-12-09 11:37:39` E8perf_clean: 75/75 done, 0 failures, 2.1 h elapsed, ETA 0.0 h
+- `2026-12-09 11:37:39` Host THP / khugepaged / perf settings restored to original values.
+- `2026-12-09 11:37:39` E8perf_clean: END, 75 runs, 0 failures, 2.1 h

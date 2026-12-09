@@ -165,6 +165,10 @@ THREADS617_CONFIGS = [
     for name, enabled, interpose in (("never", "never", None), ("always", "always", None),
                                      ("interpose_selective", "madvise", "selective"))
 ]
+# K73 (mainline 7.3, no bpf_fault): the clean-memory kernel baselines + the userfaultfd handler, to compare
+# with the same configurations on 6.17 (E8perf_clean, which also has perf counters).
+K73_CONFIGS = [c for c in BPF617_CONFIGS
+               if c["name"] in ("clean__never", "clean__always", "clean__madvise_optin", "clean__interpose_selective")]
 E6_SET = os.environ.get("E6_SET", "kernel")
 if E6_SET == "bpf617":
     CONFIGS = BPF617_CONFIGS
@@ -174,6 +178,8 @@ elif E6_SET == "alloc617":
     CONFIGS = ALLOC617_CONFIGS
 elif E6_SET == "threads617":
     CONFIGS = THREADS617_CONFIGS
+elif E6_SET == "k73":
+    CONFIGS = K73_CONFIGS
 elif E6_SET == "interpose":
     CONFIGS = INTERPOSE_CONFIGS
 elif E6_SET == "all":

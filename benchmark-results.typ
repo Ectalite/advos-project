@@ -16,7 +16,7 @@ The study is split into eleven experiments, E1 to E11. Each one changes one grou
 
 / E7 — Reclaim: tests the new `selective_reclaim` policy, which gives back huge pages that are no longer used. It adds a `partial` pattern (half of each region used), uses a temporary swap file, and varies how long a region must stay unused before it is reclaimed. It answers: _can memory that was merged into huge pages, then left unused, be returned without losing the gain?_
 
-/ E8 — bpf_fault backend: runs the external benchmarks with a second version of our handler, which counts first touches in a BPF program inside the kernel instead of in a `userfaultfd` thread. Before that, E1–E4 and the E6 baselines were repeated on 6.17 (named K617) to measure the effect of the kernel change alone. It answers: _how much of the handler's cost comes from handling faults in user space?_
+/ E8 — bpf_fault backend: runs the external benchmarks with a second version of our handler, which counts first touches in a BPF program inside the kernel instead of in a `userfaultfd` thread. Its clean-memory configurations were run a second time with hardware counters (E8perf). Before that, E1–E4 and the E6 baselines were repeated on 6.17 (named K617) to measure the effect of the kernel change alone. It answers: _how much of the handler's cost comes from handling faults in user space?_
 
 / E9 — Handler without its policy: repeats E8's handler runs with the density threshold set to 1 page, so every region is merged on its first fault. It answers: _what does the density rule cost, and what does it buy?_
 
@@ -36,7 +36,7 @@ The study is split into eleven experiments, E1 to E11. Each one changes one grou
     [E5], [`defrag` on clean vs fragmented memory], [440],
     [E6], [external benchmarks under every THP configuration], [438 runs],
     [E7], [reclaiming unused huge pages (`selective_reclaim`)], [370],
-    [E8], [handler in the kernel (bpf_fault, Linux 6.17)], [150 runs],
+    [E8], [handler in the kernel (bpf_fault, Linux 6.17)], [150 + 75 runs],
     [E9], [handler without its density rule], [60 runs],
     [E10], [glibc vs TCMalloc], [48 runs + 40],
     [E11], [1 to 8 threads], [36 runs + 144],
@@ -72,7 +72,7 @@ This section summarises the THP study (`thp_study/`, run on 2026-12-07 and 2026-
   - `selective_reclaim` (new): `selective`, plus a thread that gives back unused huge pages (E7).
 - *Method:*
   - *Kernels:* 4,363 samples, all successful. Each sample is a fresh process pinned to one CPU. Each configuration was run 5 times (3 for E3) in shuffled order, and we report the median.
-  - *External benchmarks:* 438 runs in E6 and 294 in E8–E11, all successful, with 3 repetitions per configuration.
+  - *External benchmarks:* 438 runs in E6 and 369 in E8–E11, all successful, with 3 repetitions per configuration.
   - *Comparisons stay within one kernel:* E8–E11 are compared only with each other, never with E1–E7.
 - *Experiments:* E1–E11, described in the previous section.
 
@@ -353,7 +353,7 @@ bpf_fault is a patched Linux 6.17, so we first checked how much the kernel chang
 Three problems found during the installation affect the results:
 - *`MADV_COLLAPSE` returns `EAGAIN` on 6.17* while a region is still being written. Both handlers now wait 1 ms and retry, so `selective` in E8 differs slightly from E6.
 - *Fleetbench deadlocked under bpf:* the BPF program was loaded inside TCMalloc while TCMalloc held a lock. The library now loads it at start-up.
-- *No hardware counters in E8–E11:* Ubuntu's `perf` refuses to run on a custom kernel. The harness is now fixed, but these runs have no TLB data.
+- *No hardware counters in the first E8–E11 runs:* Ubuntu's `perf` refuses to run on a custom kernel. After fixing the harness, the clean-memory configurations of E8 were run again (75 runs, "E8perf") to get the TLB data below.
 
 #figure(
   text(size: 9pt, table(
@@ -377,6 +377,35 @@ Three problems found during the installation affect the results:
 - *Coverage is the same where data lives long* (GUPS, GAPBS, Fleetbench). On GraphSAGE the bpf version promotes fewer regions (21,000 against 47,000; 4.2 against 7.6 GiB): first touches are now so fast that many short-lived blocks are freed before their promotion is processed.
 - *On fragmented memory the bpf version loses more huge pages* (GUPS 6.2 against 7.7 GiB, 988 against 254 failed regions). Faults now arrive faster than the promotion thread can compact memory. This is a hypothesis: the queue length was not recorded.
 - *Neither version beats `madvise` with opt-in,* which matches or beats them everywhere at no cost. The handler is only worth its cost where the application cannot or does not ask for huge pages itself, and where sparse data must be avoided.
+
+*TLB misses and page faults (E8perf).* Same counters as in E6, summed over the benchmark's processes, median of 3 runs, clean memory, Linux 6.17.
+
+#figure(
+  text(size: 9pt, table(
+    columns: 6,
+    align: (left, center, center, center, center, center),
+    table.header([*Benchmark*], [*`never`*], [*`always`*], [*`madvise` + opt-in*], [*`selective` (userfaultfd)*], [*`selective` (bpf)*]),
+    table.cell(colspan: 6, align: left)[_dTLB miss rate (%), then misses relative to `never`_],
+    [GUPS],       [32.5], [21.7 · 0.66],        [22.2 · 0.68],        [22.4 · 0.68],        [*20.8* · 0.69],
+    [GAPBS],      [27.0], [3.9 · 0.12],         [*0.6 · 0.02*],       [2.3 · 0.11],         [2.2 · 0.09],
+    [Redis],      [0.091],[0.047 · 0.50],       [*0.046 · 0.50*],     [0.111 · *1.29*],     [0.056 · 0.64],
+    [Fleetbench], [0.44], [*0.11 · 0.23*],      [0.44 · 1.01],        [0.31 · 0.71],        [0.28 · 0.64],
+    [GraphSAGE],  [0.14], [*0.045 · 0.28*],     [0.056 · 0.35],       [0.70 · *8.5*],       [0.15 · 1.30],
+    table.cell(colspan: 6, align: left)[_page faults relative to `never`_],
+    [GAPBS],      [1], [0.006], [*0.004*], [1.00], [0.96],
+    [Redis],      [1], [*0.035*], [0.047], [0.75], [0.54],
+    [Fleetbench], [1], [*0.008*], [1.00], [0.56], [0.60],
+    [GraphSAGE],  [1], [0.048], [*0.029*], [1.30], [1.30],
+  )),
+  caption: [E8perf (Linux 6.17, clean memory). GUPS's page faults are not counted: its table is filled before `perf` attaches. Fleetbench's TCMalloc ignores the opt-in variables, so its opt-in column equals `never`.],
+)
+
+*Remarks.*
+- *Both versions of the handler give the same TLB reduction as `always` where data lives long.* On GUPS, every configuration with huge pages has 31–34% fewer misses. On GAPBS, `always` and both handlers remove about 90% of them. GUPS still misses on 21–22% of its accesses even with huge pages: its 8 GiB table is larger than what the second-level TLB can map with 2 MiB pages (1,536 entries, 3 GiB).
+- *The extra TLB misses of E6 come from the user-space handler.* On Redis, the `userfaultfd` version has 29% *more* misses than `never`, while the bpf version has 36% fewer. On GraphSAGE the `userfaultfd` version has 8.5× more misses and 65% more memory accesses, against 1.30× and 23% for bpf. This confirms the hypothesis of E6: the counters include the handler's own threads, and their work disappears when the fault is handled in the kernel.
+- *Neither handler reduces the number of page faults* (0.54–1.30× of `never`), while `always` divides it by 20–170. bpf_fault still installs 4 KiB pages until a region is promoted, so every first touch before the threshold remains a fault. Only the cost of each fault drops.
+- *On GAPBS, opt-in has 6× fewer misses than `always`* (0.6% against 3.9%), with the same amount of huge pages. We have no explanation for this yet.
+- *Caveat:* on 6.17 the events were recorded without the user-space-only modifier that E6 used, so these counts probably also include kernel-mode accesses. Compare them only with each other, not with E6. The re-run also gives new timings: `always`, opt-in and bpf agree with E8 within about 10%, but the `userfaultfd` version was slower this time (BFS 3.09× instead of 2.03×, GraphSAGE 32× instead of 18×), which shows how variable its cost is.
 
 === The handler without its policy (E9)
 
@@ -507,7 +536,8 @@ The project's goal is a policy that performs within 5% of `always` while using f
 === Next steps
 
 - Measure the access-detection cost of `selective_reclaim` separately (GUPS 1.62 → 1.12).
-- Re-run E8–E11 with the fixed `perf`, to get TLB counters on 6.17.
+- Re-run E9–E11 with the fixed `perf` and the user-space-only modifier, to get TLB counters comparable with E6.
+- Explain why opt-in gives GAPBS 6× fewer TLB misses than `always` (E8perf).
 - Make the E1/E2 driver wait until promotion has finished before measuring the steady state, and sweep the density thresholds (only 384/256 and 1/1 were measured).
 - Find out why PageRank slows down with TCMalloc and `selective` (E10).
 - Test a fork-aware rule on Redis, and look at `max_ptes_shared`, which none of the experiments exercised.

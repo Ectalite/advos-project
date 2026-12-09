@@ -27,6 +27,7 @@ BASE = os.environ.get("E6_BASE", "clean__never")
 REF = os.environ.get("E6_REF")
 REF_CONFIGS = [c for c in os.environ.get("E6_REF_CONFIGS", "").split(",") if c]
 KERNELS = "?"
+PERF_SCOPES: set[str] = set()   # "user space" (events named *:u) and/or "user + kernel"
 
 
 def metrics_of(case: str, m: dict) -> dict[str, float]:
@@ -76,13 +77,21 @@ def metrics_of(case: str, m: dict) -> dict[str, float]:
 
 def system_metrics(m: dict, case: str) -> dict[str, float]:
     """TLB / fault / memory metrics, summed (counters) or maxed (RSS) over the case's measured processes.
-    perf stat counts user space (`:u`) for the whole process (setup included); GUPS reports 0 page faults
+    perf stat counts the whole process (user space only when the events carry `:u`, as on 6.8) (setup included); GUPS reports 0 page faults
     (its table is populated before perf attaches), so its fault count is left out."""
     parts = [m] + [v for v in m.values() if isinstance(v, dict)]
     perfs = [p["perf"] for p in parts if isinstance(p.get("perf"), dict) and p["perf"]]
     out = {}
     if perfs:
-        total = lambda key: sum(p.get(key, 0) or 0 for p in perfs)
+        for p in perfs:
+            if "dTLB-loads:u" in p:
+                PERF_SCOPES.add("user space")
+            elif "dTLB-loads" in p:
+                PERF_SCOPES.add("user + kernel (perf did not restrict the events to user space)")
+        # perf names the events "dTLB-loads:u" when it restricts them to user space (E6 on 6.8) and
+        # "dTLB-loads" otherwise (6.8 perf binary on 6.17, E8perf): accept both spellings.
+        total = lambda key: sum((p.get(key) if p.get(key) is not None else p.get(key.removesuffix(":u"), 0)) or 0
+                                for p in perfs)
         loads, stores = total("dTLB-loads:u"), total("dTLB-stores:u")
         misses = total("dTLB-load-misses:u") + total("dTLB-store-misses:u")
         if loads + stores:
@@ -179,7 +188,8 @@ def main() -> int:
     sysm = med[med.metric.str.startswith("sys_")]
     if not sysm.empty:
         lines += ["## TLB, page faults and memory per case", "",
-                  "`dTLB miss %` = (load + store misses) / (loads + stores), user space, whole process; "
+                  "`dTLB miss %` = (load + store misses) / (loads + stores), "
+                  f"{' and '.join(sorted(PERF_SCOPES)) or 'user space'}, whole process; "
                   f"`dTLB misses` and `page faults` are ratios vs {BASE} (< 1: fewer); `RSS MiB` = median peak "
                   "resident set of the largest measured process; `huge MiB` = median peak AnonHugePages. "
                   "Summed over the case's processes (gapbs bfs/pr/cc, fleetbench suites, graphbench models).", ""]

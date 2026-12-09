@@ -50,7 +50,7 @@ Noise reference: a same-kernel (6.8) re-run of E2 regions_1024 is in [data/E2_re
 
 ## B. External benchmarks (E6 on 6.8 vs E8 on 6.17)
 
-speedup = performance on 6.17 relative to 6.8 (> 1: 6.17 better), geometric mean over the case's metrics. E6 has 3 repetitions per cell, E8 3 as well.
+speedup = performance on 6.17 relative to 6.8 (> 1: 6.17 better), geometric mean over the case's metrics. 3 repetitions per cell on both kernels.
 
 | config | fleetbench | gapbs | graphbench | gups | redis |
 |---|---|---|---|---|---|
@@ -77,3 +77,48 @@ Huge-page coverage (median MiB, 6.8 → 6.17):
 | frag__never | 194 → 194 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
 
 Note: E8's `interpose_selective` uses the interposer built with the 6.17 `MADV_COLLAPSE` EAGAIN backoff (BPF_FAULT_INSTALL_NOTES.md §7); E6's did not have it.
+
+TLB / faults / RSS (median, 6.8 → 6.17; whole-process perf counters):
+
+| config | case | metric | 6.8 | 6.17 | ratio |
+|---|---|---|---|---|---|
+| clean__always | fleetbench | sys_rss_MiB | 2578 | 2578 | 1.00 |
+| clean__interpose_selective | fleetbench | sys_rss_MiB | 2572 | 2591 | 1.01 |
+| clean__madvise_optin | fleetbench | sys_rss_MiB | 2589 | 2589 | 1.00 |
+| clean__never | fleetbench | sys_rss_MiB | 2589 | 2589 | 1.00 |
+| frag__always__always | fleetbench | sys_rss_MiB | 2577 | 2578 | 1.00 |
+| frag__interpose_selective | fleetbench | sys_rss_MiB | 2572 | 2590 | 1.01 |
+| frag__madvise_optin__madvise | fleetbench | sys_rss_MiB | 2589 | 2589 | 1.00 |
+| frag__never | fleetbench | sys_rss_MiB | 2589 | 2589 | 1.00 |
+| clean__always | gapbs | sys_rss_MiB | 4511 | 4511 | 1.00 |
+| clean__interpose_selective | gapbs | sys_rss_MiB | 4512 | 4512 | 1.00 |
+| clean__madvise_optin | gapbs | sys_rss_MiB | 4511 | 4511 | 1.00 |
+| clean__never | gapbs | sys_rss_MiB | 4511 | 4511 | 1.00 |
+| frag__always__always | gapbs | sys_rss_MiB | 4511 | 4511 | 1.00 |
+| frag__interpose_selective | gapbs | sys_rss_MiB | 4512 | 4512 | 1.00 |
+| frag__madvise_optin__madvise | gapbs | sys_rss_MiB | 4511 | 4511 | 1.00 |
+| frag__never | gapbs | sys_rss_MiB | 4511 | 4511 | 1.00 |
+| clean__always | graphbench | sys_rss_MiB | 7765 | 7768 | 1.00 |
+| clean__interpose_selective | graphbench | sys_rss_MiB | 8055 | 8076 | 1.00 |
+| clean__madvise_optin | graphbench | sys_rss_MiB | 7756 | 7759 | 1.00 |
+| clean__never | graphbench | sys_rss_MiB | 7752 | 7755 | 1.00 |
+| frag__always__always | graphbench | sys_rss_MiB | 7751 | 7850 | 1.01 |
+| frag__interpose_selective | graphbench | sys_rss_MiB | 8046 | 7958 | 0.99 |
+| frag__madvise_optin__madvise | graphbench | sys_rss_MiB | 7778 | 7759 | 1.00 |
+| frag__never | graphbench | sys_rss_MiB | 7752 | 5698 | 0.74 |
+| clean__always | gups | sys_rss_MiB | 8193 | 8193 | 1.00 |
+| clean__interpose_selective | gups | sys_rss_MiB | 8195 | 8195 | 1.00 |
+| clean__madvise_optin | gups | sys_rss_MiB | 8193 | 8193 | 1.00 |
+| clean__never | gups | sys_rss_MiB | 8193 | 8193 | 1.00 |
+| frag__always__always | gups | sys_rss_MiB | 8193 | 8193 | 1.00 |
+| frag__interpose_selective | gups | sys_rss_MiB | 8195 | 8195 | 1.00 |
+| frag__madvise_optin__madvise | gups | sys_rss_MiB | 8193 | 8193 | 1.00 |
+| frag__never | gups | sys_rss_MiB | 8193 | 8193 | 1.00 |
+| clean__always | redis | sys_rss_MiB | 3202 | 3201 | 1.00 |
+| clean__interpose_selective | redis | sys_rss_MiB | 3188 | 3189 | 1.00 |
+| clean__madvise_optin | redis | sys_rss_MiB | 3202 | 3201 | 1.00 |
+| clean__never | redis | sys_rss_MiB | 3183 | 3183 | 1.00 |
+| frag__always__always | redis | sys_rss_MiB | 3185 | 3195 | 1.00 |
+| frag__interpose_selective | redis | sys_rss_MiB | 3158 | 3188 | 1.01 |
+| frag__madvise_optin__madvise | redis | sys_rss_MiB | 3198 | 3199 | 1.00 |
+| frag__never | redis | sys_rss_MiB | 3183 | 3183 | 1.00 |

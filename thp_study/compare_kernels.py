@@ -8,7 +8,8 @@
 
 Every cell (one configuration of one workload) is reduced to the median over repetitions on each
 kernel; ratio = 6.17 / 6.8. "speedup" is oriented so that > 1 means 6.17 is faster / better.
-Outputs: data/K617_workloads.csv, data/K617_external.csv, KERNEL_617_COMPARISON.md.
+Outputs: data/K617_workloads.csv, data/K617_external.csv, KERNEL_617_COMPARISON.md
+(other tags: data/<TAG>_vs_<REF>_*.csv, KERNEL_<TAG>_vs_<REF>_COMPARISON.md).
 Usage: ../.venv-thp/bin/python thp_study/compare_kernels.py [tag]   (tag default k617)
 """
 from __future__ import annotations
@@ -24,9 +25,19 @@ STUDY = Path(__file__).resolve().parent
 sys.path.insert(0, str(STUDY))
 import analyze  # noqa: E402  (sample loader of the original study)
 
-TAG = sys.argv[1] if len(sys.argv) > 1 else "k617"
+# Usage: compare_kernels.py [tag [label [ref_tag ref_label [ext_new ext_ref]]]]
+#   default: k617 "6.17" vs the untagged original runs "6.8", externals E8 vs E6.
+#   7.3 vs 6.17: compare_kernels.py k73 7.3 k617 6.17 K73ext E8perf
+ARGS = sys.argv[1:]
+TAG = ARGS[0] if len(ARGS) > 0 else "k617"
+NEW = ARGS[1] if len(ARGS) > 1 else "6.17"
+REF_TAG = ARGS[2] if len(ARGS) > 2 else ""            # "" = the original (untagged) runs
+OLD = ARGS[3] if len(ARGS) > 3 else "6.8"
+EXT_NEW = ARGS[4] if len(ARGS) > 4 else "E8"            # data/<EXT_NEW>_runs.csv (summarize_e6.py TAG)
+EXT_OLD = ARGS[5] if len(ARGS) > 5 else "E6"
 DATA = STUDY / "data"
-OUT_MD = STUDY / "KERNEL_617_COMPARISON.md"
+STEM = "K617" if TAG == "k617" and not REF_TAG else f"{TAG.upper()}_vs_{(REF_TAG or 'k68').upper()}"
+OUT_MD = STUDY / ("KERNEL_617_COMPARISON.md" if STEM == "K617" else f"KERNEL_{STEM}_COMPARISON.md")
 KEY = ["config", "test", "policy", "pattern", "defrag", "use_zero_page", "allocator", "regions"]
 THRESH = 0.10          # a cell "changed" when the median moved by more than 10 %
 
@@ -44,9 +55,14 @@ def fmt(x: float, digits: int = 3) -> str:
 def workloads(lines: list[str]) -> None:
     df = analyze.load()
     df = df[df.status == "ok"].copy()
-    df["kernel"] = np.where(df.exp.str.endswith(f"_{TAG}"), "6.17", "6.8")
+    is_new = df.exp.str.endswith(f"_{TAG}")
+    is_ref = df.exp.str.endswith(f"_{REF_TAG}") if REF_TAG else ~df.exp.str.contains(r"_k\d|_rerun", regex = True)
+    df = df[is_new | is_ref].copy()
+    df["kernel"] = np.where(df.exp.str.endswith(f"_{TAG}"), NEW, OLD)
     df["base_exp"] = df.exp.str.removesuffix(f"_{TAG}")
-    retagged = sorted(df.loc[df.kernel == "6.17", "base_exp"].unique())
+    if REF_TAG:
+        df["base_exp"] = df.base_exp.str.removesuffix(f"_{REF_TAG}")
+    retagged = sorted(df.loc[df.kernel == NEW, "base_exp"].unique())
     lines += ["## A. Project workloads (E1-E4, `build/evaluation/release`)", ""]
     if not retagged:
         lines += [f"No `*_{TAG}` results yet.", ""]
@@ -57,33 +73,33 @@ def workloads(lines: list[str]) -> None:
     wide = med.pivot_table(index = ["base_exp", *KEY], columns = "kernel", values = metrics, dropna = False)
     wide.columns = [f"{m}@{k}" for m, k in wide.columns]
     wide = wide.reset_index()
-    wide = wide.dropna(subset = ["steady_ns_per_op@6.8", "steady_ns_per_op@6.17"])
+    wide = wide.dropna(subset = [f"steady_ns_per_op@{OLD}", f"steady_ns_per_op@{NEW}"])
     for m in ("steady_ns_per_op", "cold_ns_per_page"):
-        wide[f"{m}_ratio"] = wide[f"{m}@6.17"] / wide[f"{m}@6.8"]
-    wide["huge_MiB@6.8"] = wide["anon_huge_kib@6.8"] / 1024
-    wide["huge_MiB@6.17"] = wide["anon_huge_kib@6.17"] / 1024
-    wide.to_csv(DATA / f"{TAG.upper()}_workloads.csv", index = False)
+        wide[f"{m}_ratio"] = wide[f"{m}@{NEW}"] / wide[f"{m}@{OLD}"]
+    wide[f"huge_MiB@{OLD}"] = wide[f"anon_huge_kib@{OLD}"] / 1024
+    wide[f"huge_MiB@{NEW}"] = wide[f"anon_huge_kib@{NEW}"] / 1024
+    wide.to_csv(DATA / f"{STEM}_workloads.csv", index = False)
 
-    lines += ["Ratio = 6.17 / 6.8 of the median (lower is better for both metrics). "
+    lines += [f"Ratio = {NEW} / {OLD} of the median (lower is better for both metrics). "
               f"\"changed\" = cells whose median moved by more than {THRESH:.0%}.", "",
               "| experiment | policy (E4: mTHP size) | cells | steady time ratio (geomean) | steady changed (faster / slower) "
-              "| population time ratio (geomean) | population changed (faster / slower) | huge MiB 6.8 → 6.17 (median) |",
+              f"| population time ratio (geomean) | population changed (faster / slower) | huge MiB {OLD} → {NEW} (median) |",
               "|---|---|---|---|---|---|---|---|"]
     wide["group"] = np.where(wide.base_exp == "E4_mthp", wide.config, wide.policy)
     for (exp, policy), g in wide.groupby(["base_exp", "group"]):
         s, c = g["steady_ns_per_op_ratio"], g["cold_ns_per_page_ratio"]
         lines.append(f"| {exp} | {policy} | {len(g)} | {fmt(geomean(s))} | {(s < 1 - THRESH).sum()} / {(s > 1 + THRESH).sum()} "
                      f"| {fmt(geomean(c))} | {(c < 1 - THRESH).sum()} / {(c > 1 + THRESH).sum()} "
-                     f"| {g['huge_MiB@6.8'].median():.0f} → {g['huge_MiB@6.17'].median():.0f} |")
+                     f"| {g[f'huge_MiB@{OLD}'].median():.0f} → {g[f'huge_MiB@{NEW}'].median():.0f} |")
     lines.append("")
     top = wide.reindex(wide["steady_ns_per_op_ratio"].sub(1).abs().sort_values(ascending = False).index).head(12)
     lines += ["Largest steady-time changes:", "",
-              "| experiment | config | test | policy | pattern | defrag | zero page | steady ns/op 6.8 → 6.17 | ratio | huge MiB 6.8 → 6.17 |",
+              f"| experiment | config | test | policy | pattern | defrag | zero page | steady ns/op {OLD} → {NEW} | ratio | huge MiB {OLD} → {NEW} |",
               "|---|---|---|---|---|---|---|---|---|---|"]
     for _, r in top.iterrows():
         lines.append(f"| {r.base_exp} | {r.config} | {r.test} | {r.policy} | {r.pattern} | {r.defrag} | {r.use_zero_page} "
-                     f"| {r['steady_ns_per_op@6.8']:.2f} → {r['steady_ns_per_op@6.17']:.2f} | {fmt(r['steady_ns_per_op_ratio'], 2)} "
-                     f"| {r['huge_MiB@6.8']:.0f} → {r['huge_MiB@6.17']:.0f} |")
+                     f"| {r[f'steady_ns_per_op@{OLD}']:.2f} → {r[f'steady_ns_per_op@{NEW}']:.2f} | {fmt(r['steady_ns_per_op_ratio'], 2)} "
+                     f"| {r[f'huge_MiB@{OLD}']:.0f} → {r[f'huge_MiB@{NEW}']:.0f} |")
     lines.append("")
     # Same-kernel noise: E4 re-run on 6.8 a day later (STUDY_KERNEL_TAG=rerun68).
     full = analyze.load()
@@ -106,29 +122,29 @@ def workloads(lines: list[str]) -> None:
 
 # ------------------------------------------------------------------ B. external benchmarks
 def external(lines: list[str]) -> None:
-    lines += ["## B. External benchmarks (E6 on 6.8 vs E8 on 6.17)", ""]
-    old, new = DATA / "E6_runs.csv", DATA / "E8_runs.csv"
+    lines += [f"## B. External benchmarks ({EXT_OLD} on {OLD} vs {EXT_NEW} on {NEW})", ""]
+    old, new = DATA / f"{EXT_OLD}_runs.csv", DATA / f"{EXT_NEW}_runs.csv"
     if not new.exists():
-        lines += ["E8 has not been summarized yet (`data/E8_runs.csv` missing).", ""]
+        lines += [f"{EXT_NEW} has not been summarized yet (`data/{EXT_NEW}_runs.csv` missing).", ""]
         return
     a, b = pd.read_csv(old), pd.read_csv(new)
     a, b = a[a.ok == True], b[b.ok == True]  # noqa: E712
     common = sorted(set(a.config) & set(b.config))
     rows = []
-    for kernel, d in (("6.8", a), ("6.17", b)):
+    for kernel, d in ((OLD, a), (NEW, b)):
         d = d[d.config.isin(common) & ~d.metric.str.startswith("interpose_")]
         m = d.groupby(["config", "case", "metric"]).value.median().rename(kernel)
         rows.append(m)
     wide = pd.concat(rows, axis = 1).dropna().reset_index()
     higher = (wide.metric.str.endswith("_rps") | wide.metric.str.endswith("_GUPS"))
-    wide["ratio"] = wide["6.17"] / wide["6.8"]
+    wide["ratio"] = wide[NEW] / wide[OLD]
     wide["speedup"] = np.where(higher, wide.ratio, 1 / wide.ratio)
     not_perf = wide.metric.isin(["huge_MiB", "redis_rss_MiB"]) | wide.metric.str.startswith("sys_")   # coverage / TLB / memory, not performance
     wide.loc[not_perf, "speedup"] = np.nan
-    wide.to_csv(DATA / f"{TAG.upper()}_external.csv", index = False)
+    wide.to_csv(DATA / f"{STEM}_external.csv", index = False)
     perf = wide[~not_perf]
-    lines += ["speedup = performance on 6.17 relative to 6.8 (> 1: 6.17 better), geometric mean over the case's "
-              "metrics. E6 has 3 repetitions per cell, E8 3 as well.", ""]
+    lines += [f"speedup = performance on {NEW} relative to {OLD} (> 1: {NEW} better), geometric mean over the case's "
+              f"metrics. 3 repetitions per cell on both kernels.", ""]
     cases = sorted(perf.case.unique())
     lines += ["| config | " + " | ".join(cases) + " |", "|---|" + "---|" * len(cases)]
     for config in common:
@@ -140,23 +156,36 @@ def external(lines: list[str]) -> None:
     lines.append("")
     huge = wide[wide.metric == "huge_MiB"]
     if len(huge):
-        lines += ["Huge-page coverage (median MiB, 6.8 → 6.17):", "",
+        lines += [f"Huge-page coverage (median MiB, {OLD} → {NEW}):", "",
                   "| config | " + " | ".join(cases) + " |", "|---|" + "---|" * len(cases)]
         for config in common:
             cells = []
             for case in cases:
                 g = huge[(huge.config == config) & (huge.case == case)]
-                cells.append(f"{g['6.8'].iloc[0]:.0f} → {g['6.17'].iloc[0]:.0f}" if len(g) else "–")
+                cells.append(f"{g[OLD].iloc[0]:.0f} → {g[NEW].iloc[0]:.0f}" if len(g) else "–")
             lines.append(f"| {config} | " + " | ".join(cells) + " |")
         lines.append("")
-    lines += ["Note: E8's `interpose_selective` uses the interposer built with the 6.17 `MADV_COLLAPSE` EAGAIN "
-              "backoff (BPF_FAULT_INSTALL_NOTES.md §7); E6's did not have it.", ""]
+    if EXT_OLD == "E6":
+        lines += ["Note: E8's `interpose_selective` uses the interposer built with the 6.17 `MADV_COLLAPSE` EAGAIN "
+                  "backoff (BPF_FAULT_INSTALL_NOTES.md §7); E6's did not have it.", ""]
+    sysm = wide[wide.metric.str.startswith("sys_")]
+    if len(sysm):
+        lines += [f"TLB / faults / RSS (median, {OLD} → {NEW}; whole-process perf counters):", "",
+                  "| config | case | metric | " + OLD + " | " + NEW + " | ratio |", "|---|---|---|---|---|---|"]
+        for _, r in sysm.sort_values(["case", "config", "metric"]).iterrows():
+            lines.append(f"| {r.config} | {r.case} | {r.metric} | {r[OLD]:.4g} | {r[NEW]:.4g} | {fmt(r.ratio, 2)} |")
+        lines.append("")
 
 
 def main() -> int:
-    lines = ["# Kernel 6.8 vs 6.17 (bpf_fault): do the results change?", "",
-             "Generated by [compare_kernels.py](compare_kernels.py). 6.8 = original runs "
-             "(6.8.0-149-generic); 6.17 = `6.17.0-bpf-fault+`, same machine, same binaries and settings.", ""]
+    if TAG == "k617":
+        lines = ["# Kernel 6.8 vs 6.17 (bpf_fault): do the results change?", "",
+                 "Generated by [compare_kernels.py](compare_kernels.py). 6.8 = original runs "
+                 "(6.8.0-149-generic); 6.17 = `6.17.0-bpf-fault+`, same machine, same binaries and settings.", ""]
+    else:
+        lines = [f"# Kernel {OLD} vs {NEW}: do the results change?", "",
+                 f"Generated by `compare_kernels.py {' '.join(ARGS)}`. {OLD} = runs tagged `{REF_TAG or '(untagged)'}`, "
+                 f"{NEW} = runs tagged `{TAG}`; same machine, same binaries and settings.", ""]
     workloads(lines)
     external(lines)
     OUT_MD.write_text("\n".join(lines))

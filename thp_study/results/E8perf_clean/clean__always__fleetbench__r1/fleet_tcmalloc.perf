@@ -1,0 +1,7 @@
+# started on Wed Dec  9 10:28:49 2026
+
+9219408262,,dTLB-loads,8161761521,100.00,,
+19990715,,dTLB-load-misses,8161729790,100.00,0.22,of all dTLB cache accesses
+3377071879,,dTLB-stores,8161706134,100.00,,
+15927212,,dTLB-store-misses,8161676814,100.00,,
+1776,,page-faults,8161644215,100.00,,

@@ -1,0 +1,16 @@
+280840:C 09 Dec 2026 10:53:27.699 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+280840:C 09 Dec 2026 10:53:27.699 # Redis version=7.0.15, bits=64, commit=00000000, modified=0, pid=280840, just started
+280840:C 09 Dec 2026 10:53:27.699 # Configuration loaded
+280840:M 09 Dec 2026 10:53:27.699 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+280840:M 09 Dec 2026 10:53:27.699 * monotonic clock: POSIX clock_gettime
+280840:M 09 Dec 2026 10:53:27.700 * Running mode=standalone, port=6399.
+280840:M 09 Dec 2026 10:53:27.700 # Server initialized
+280840:M 09 Dec 2026 10:53:27.700 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+280840:M 09 Dec 2026 10:53:27.700 # WARNING You have Transparent Huge Pages (THP) support enabled in your kernel. This will create latency and memory usage issues with Redis. To fix this issue run the command 'echo madvise > /sys/kernel/mm/transparent_hugepage/enabled' as root, and add it to your /etc/rc.local in order to retain the setting after a reboot. Redis must be restarted after THP is disabled (set to 'madvise' or 'never').
+280840:M 09 Dec 2026 10:53:27.700 * Ready to accept connections
+280840:M 09 Dec 2026 10:54:53.423 * Background saving started by pid 281122
+281122:C 09 Dec 2026 10:55:05.410 * DB saved on disk
+281122:C 09 Dec 2026 10:55:05.424 * Fork CoW for RDB: current 4 MB, peak 4 MB, average 2 MB
+280840:M 09 Dec 2026 10:55:05.444 * Background saving terminated with success
+280840:M 09 Dec 2026 10:55:05.591 # User requested shutdown...
+280840:M 09 Dec 2026 10:55:05.591 # Redis is now ready to exit, bye bye...

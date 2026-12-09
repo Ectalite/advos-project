@@ -1,0 +1,67 @@
+{
+  "context": {
+    "date": "2026-12-09T10:28:49+00:00",
+    "host_name": "advos2026-1-2406-117",
+    "executable": "/home/advos2026-1/benchmarks/fleetbench/bazel-bin/fleetbench/tcmalloc/empirical_driver",
+    "num_cpus": 16,
+    "mhz_per_cpu": 2200,
+    "cpu_scaling_enabled": false,
+    "aslr_enabled": true,
+    "caches": [
+      {
+        "type": "Data",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 1
+      },
+      {
+        "type": "Instruction",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 1
+      },
+      {
+        "type": "Unified",
+        "level": 2,
+        "size": 4194304,
+        "num_sharing": 1
+      },
+      {
+        "type": "Unified",
+        "level": 3,
+        "size": 16777216,
+        "num_sharing": 16
+      }
+    ],
+    "load_avg": [1.48975,1.93213,1.99219],
+    "library_version": "1.9.5",
+    "library_build_type": "release",
+    "json_schema_version": 1
+  },
+  "benchmarks": [
+    {
+      "name": "BM_TCMALLOC_5/real_time/threads:1",
+      "family_index": 0,
+      "per_family_instance_index": 0,
+      "run_name": "BM_TCMALLOC_5/real_time/threads:1",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 73934768,
+      "real_time": 1.9421035052368705e+01,
+      "cpu_time": 1.9416596681550480e+01,
+      "time_unit": "ns",
+      "AllocatedBytes": 8.5385440800000000e+08,
+      "BytesPerAllocation": 5.6958761528811453e+02,
+      "MetadataBytes": 7.6373020000000000e+06,
+      "RateAllocations": 2.5745280756239459e+07,
+      "RateBytes": 1.4664193070869419e+10,
+      "SpaceReleased": 1.6378757120000000e+09,
+      "WasteCentral": 2.5829374000000000e+07,
+      "WasteLocal": 2.7410400000000000e+05,
+      "WastePageheap": 2.4596480000000000e+08,
+      "WasteTotal": 2.7206827800000000e+08
+    }
+  ]
+}
