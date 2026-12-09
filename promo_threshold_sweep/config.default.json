@@ -1,0 +1,21 @@
+{
+  "source_root": "../LINUXOS-THP-CS477Proj",
+  "environment": "observe",
+  "enable_userfaultfd": false,
+  "cpu": null,
+  "regions": 64,
+  "iterations": 20,
+  "repetitions": 5,
+  "seed": 477,
+  "timeout_seconds": 120,
+  "wait_ms": 0,
+  "collapse_retries": 3,
+  "workloads": ["chase", "matrix"],
+  "patterns": ["dense", "sparse", "random", "phase", "contiguous", "scattered"],
+  "partial_pages": [64, 128, 256, 384],
+  "thresholds": [64, 128, 256, 384, 512],
+  "trigger_modes": ["density", "run", "both"],
+  "timings": ["overlap", "settled"],
+  "reference_policies": ["disabled", "always", "khugepaged"],
+  "reference_thresholds": [[384, 256], [1, 1]]
+}

@@ -1,0 +1,2 @@
+# for plotting
+matplotlib>=3.6

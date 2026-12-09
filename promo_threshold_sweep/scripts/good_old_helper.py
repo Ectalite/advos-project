@@ -25,7 +25,10 @@ def load_configuration() -> dict:
     for name in ("config.default.json", "config.local.json"):
         path = package_root / name
         if path.exists():
-            config.update(json.loads(path.read_text()))
+            values = json.loads(path.read_text())
+            if not isinstance(values, dict):
+                raise ValueError(f"Expected a JSON object in {path}")
+            config.update(values)
     return config
 
 # Good old pretty printing

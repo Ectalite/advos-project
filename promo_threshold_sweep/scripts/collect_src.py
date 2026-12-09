@@ -17,20 +17,16 @@ import json
 from pathlib import Path
 import shlex
 import subprocess
-from .good_old_helper import load_configuration, log
+from .good_old_helper import load_configuration, log, package_root
 
 # [CONFIGURATION] =======================
-# package root, parent of this script's parent directory
-# i.e. This file at: ./promo_threshold_sweep/scripts/collect_src.py
-# package root at: ./promo_threshold_sweep
-from .good_old_helper import package_root
 # source files to collect
 source_files = ("commons.c", "commons.h", "cjson.c", "cjson.h",
                 "thp_container.c", "thp_container.h",
                 "thp_handler.c", "thp_handler.h",
                 "evaluation/evaluation.c", "evaluation/evaluation.h")
-exp_source_files = ("sweep.c")
-patch_files = ("handler-triggers.patch")  # done in this order
+exp_source_files = ("sweep.c",)
+patch_files = ("handler-triggers.patch",)  # done in this order
 # current module name, used by pretty print (log())
 module_name = "SOURCE_COLLECTOR"
 # [CONFIGURATION] ENDs ==================
@@ -51,8 +47,7 @@ def main() -> int:
     source = Path(package_root / load_configuration()["source_root"]).resolve()
     # submodule check
     if not (source / "src/thp_handler.c").is_file():
-        log(module_name, "ERROR", f"Initialise the THP submodule first: {source}")
-        raise Exception("STOP")
+        raise RuntimeError(f"Initialise the THP submodule first: {source}")
 
     # build target paths / paths; source paths
     build = package_root / "build"  # build output dir
@@ -83,6 +78,7 @@ def main() -> int:
        json.loads(stamp.read_text()) == record and \
        all((staged / name).is_file() for name in sources):
         log(module_name, "WARN", f"Previously collected build source exists, if necessary, delete {build} and try again")
+        log(module_name, "INFO", "Script DONE")
         return 0
 
     # COPY OVER ALL source files
@@ -96,7 +92,7 @@ def main() -> int:
     #       a/src/thp_handler.c -> thp_handler.c
     # NOTE: Patch rejects are fatal, so 'check' is true
     #       If check is True and the exit code was non-zero, it raises a CalledProcessError
-    for _ , path in patches.items:
+    for _, path in patches.items():
         subprocess.run(["patch", "--batch", "--forward", "--fuzz=0", "--reject-file=-",
                         "-p2", "-i", str(path)], cwd = staged, check = True)
 

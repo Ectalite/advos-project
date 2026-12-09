@@ -1,0 +1,16 @@
+# current directory ONLY
+
+# C build artifacts
+/build/
+
+# default config file
+/config.local.json
+
+# else
+/.vscode/
+__pycache__/
+*.py[cod]
+*.o
+*.d
+*.a
+*.so
