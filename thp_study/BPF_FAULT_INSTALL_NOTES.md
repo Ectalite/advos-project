@@ -91,6 +91,19 @@ The program compiled, but the 6.17 verifier rejected it twice; each was found on
    `MADV_HUGEPAGE` and `MADV_NOHUGEPAGE` VMAs, and a resizing `mremap` must stay within one VMA. Fix: on
    EFAULT after an eject, the interposer applies `MADV_HUGEPAGE` to the whole range (the VMAs merge) and
    retries once (counter `mremap_merges`). It fired in 7 of 8 bpf test runs and never under selective.
+3. **fleetbench deadlocked under bpf (found during E8 on bare metal, not in the VM tests).** The BPF object was
+   loaded lazily, on the first container creation. Under tcmalloc that first creation happens inside
+   tcmalloc's `mprotect()` of a reserved range (reservation adoption) while tcmalloc holds its page-heap
+   lock; libbpf's ELF parsing then calls `calloc`, which re-enters tcmalloc and waits on that lock forever
+   (all threads in `futex`, 0 % CPU, until the runner's 30-min timeout). The userfaultfd backend does not
+   allocate on that path, so selective was never affected. Fix: the interposer's constructor loads the
+   program before `main()` (`thp_bpf_preload()`), when no program lock can be held; the lazy load stays as a
+   fallback. Deployed at 17:20 on 2026-12-08; the bpf fleetbench runs before that (`clean` and `frag`, r0)
+   were re-run with the fixed library and succeeded (e.g. 13 of 13 reservations adopted, 1,460 regions promoted).
+4. **Ubuntu's `perf` refuses to run on this kernel** ("perf not found for kernel 6.17.0-bpf"): `/usr/bin/perf` is a
+   wrapper that looks for `/usr/lib/linux-tools/$(uname -r)/perf`. The 6.8 binary counts the generic dTLB and
+   page-fault events correctly on 6.17; `run_external.py` now falls back to it (override with `THP_PERF`).
+   E8–E11 ran before this fix and have no `perf` data.
 
 ## 8. Build-system pitfall
 

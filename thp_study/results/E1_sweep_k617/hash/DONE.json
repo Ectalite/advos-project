@@ -1,0 +1,39 @@
+{
+  "exp": "E1_sweep_k617",
+  "name": "hash",
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000"
+  },
+  "reclaim": null,
+  "driver_args": [
+    "--regions",
+    "256",
+    "--iterations",
+    "10",
+    "--repetitions",
+    "5",
+    "--use_zero_page",
+    "1",
+    "0"
+  ],
+  "binaries": [
+    "hash"
+  ],
+  "returncode": 0,
+  "seconds": 849.5,
+  "sample_status": {
+    "ok": 800
+  },
+  "kernel": "6.17.0-bpf-fault+",
+  "vmstat_thp_delta": {
+    "thp_fault_alloc": 53586,
+    "thp_collapse_alloc": 38652,
+    "thp_deferred_split_page": 117,
+    "thp_split_pmd": 223,
+    "thp_scan_exceed_share_pte": 36
+  }
+}

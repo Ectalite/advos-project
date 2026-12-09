@@ -1,0 +1,14 @@
+2026-12-08T19:23:40+00:00
+Running /home/advos2026-1/benchmarks/fleetbench/bazel-bin/fleetbench/proto/proto_benchmark
+Run on (16 X 2199.9 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x16)
+  L1 Instruction 32 KiB (x16)
+  L2 Unified 4096 KiB (x16)
+  L3 Unified 16384 KiB (x1)
+Load Average: 3.60, 2.45, 2.23
+***WARNING*** ASLR is enabled, the results may have unreproducible noise in them.
+---------------------------------------------------------
+Benchmark               Time             CPU   Iterations
+---------------------------------------------------------
+BM_PROTO_Arena  103874097 ns    103872798 ns           13

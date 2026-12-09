@@ -1,0 +1,10 @@
+[2026-12-08 22:33:13] Study run started: experiments ['E10', 'E11']; originals journaled to `host_original.json`
+[2026-12-08 22:33:13] E10_alloc/regions_256: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+[2026-12-08 22:33:20] E10_alloc/regions_256: END rc=0 in 6.6s, samples {'ok': 20}, vmstat {thp_fault_alloc: 676, thp_collapse_alloc: 4}
+[2026-12-08 22:33:20] E10_alloc/regions_1024: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+[2026-12-08 22:33:47] E10_alloc/regions_1024: END rc=0 in 26.8s, samples {'ok': 20}, vmstat {thp_fault_alloc: 2643}
+[2026-12-08 22:35:19] E11_threads: rep 1/3 done (48 rows) -> thp_study/results/E11_threads/pop_bench.csv
+[2026-12-08 22:36:50] E11_threads: rep 2/3 done (96 rows) -> thp_study/results/E11_threads/pop_bench.csv
+[2026-12-08 22:38:22] E11_threads: rep 3/3 done (144 rows) -> thp_study/results/E11_threads/pop_bench.csv
+[2026-12-08 22:38:22] Host THP / khugepaged / perf settings restored to original values.
+[2026-12-08 22:38:22] Study run finished.

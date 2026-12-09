@@ -1,0 +1,8 @@
+{
+"schema_version":1,"test":"chase","pattern":"random","policy":0,"regions":64,"base_page_bytes":4096,"region_bytes":2097152,"iterations":10,"seed":480,"populated_pages":32768,"reused_pages":32768,
+"setup_ns":369248,"cold_ns":68883604,"wait_ns":75270,"steady_ns":34034015,"drain_ns":34,"total_ns":105125127,"operations":327680,"checksum":5368545280,
+"threads":8,"density_threshold_pages":384,"run_threshold_pages":256,"collapse_retries":1,
+"cold_rss_kib":133044,"cold_anon_huge_kib":0,"rss_kib":133172,"anon_huge_kib":0,"peak_rss_kib":133064,"arena_memory_errno":0,"arena_rss_kib":131072,"arena_anon_huge_kib":0,"minor_faults":32838,"major_faults":0,
+"perf_scope":"steady_main_thread_user","perf":[{"event":"dTLB-loads","errno":0,"raw":2949268,"time_enabled":34097483,"time_running":34097483},{"event":"dTLB-load-misses","errno":0,"raw":327916,"time_enabled":34088606,"time_running":34088606}],
+"swap_kib":0,"min_steady_ms":0,"reclaim_epochs":0,"sampling_faults":0,"shrink_waits":0,"zero_scans":0,"shrunk_regions":0,"shrunk_pages":0,"demoted_regions":0,"repromoted_regions":0,"skipped_epochs":0,"reclaim_failures":0,"reclaim_ns":0,
+"fault_events":0,"distinct_pages":0,"stale_events":0,"collapse_attempts":0,"collapse_failures":0,"collapse_ns":0,"promoted_regions":0,"failed_regions":0,"runtime_errno":0,"region_stats":[],"complete":true}

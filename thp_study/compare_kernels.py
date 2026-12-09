@@ -123,7 +123,7 @@ def external(lines: list[str]) -> None:
     higher = (wide.metric.str.endswith("_rps") | wide.metric.str.endswith("_GUPS"))
     wide["ratio"] = wide["6.17"] / wide["6.8"]
     wide["speedup"] = np.where(higher, wide.ratio, 1 / wide.ratio)
-    not_perf = wide.metric.isin(["huge_MiB", "redis_rss_MiB"])   # coverage / memory, not performance
+    not_perf = wide.metric.isin(["huge_MiB", "redis_rss_MiB"]) | wide.metric.str.startswith("sys_")   # coverage / TLB / memory, not performance
     wide.loc[not_perf, "speedup"] = np.nan
     wide.to_csv(DATA / f"{TAG.upper()}_external.csv", index = False)
     perf = wide[~not_perf]

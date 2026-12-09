@@ -59,6 +59,11 @@ EXP = os.environ.get("E6_EXP", "E6_external")   # E8_bpf_fault: the 6.17 bpf_fau
 UFFD = Path("/proc/sys/vm/unprivileged_userfaultfd")
 INTERPOSE_LIB = rs.ROOT / "build/interpose/libthp_interpose.so"
 INTERPOSE_LIB_BPF = rs.ROOT / "build/interpose/libthp_interpose_bpf.so"   # src/interpose/bpf (bpf_fault kernel only)
+# Google TCMalloc as a shared library for LD_PRELOAD (E10): built from fleetbench's pinned tcmalloc,
+# `bazel build -c opt --symlink_prefix=/ //thp_tcmalloc_so:libtcmalloc.so` in ~/benchmarks/fleetbench, copied
+# here. --symlink_prefix=/ matters: fleetbench is built with its clang config, and a plain `-c opt` build
+# repoints fleetbench's bazel-bin symlink to k8-opt, where the fleetbench binaries do not exist.
+TCMALLOC_LIB = Path.home() / "benchmarks/tcmalloc/libtcmalloc.so"
 OUT = rs.RESULTS / EXP
 B = Path.home() / "benchmarks"
 CPU = "3"
@@ -68,19 +73,36 @@ REPS = int(os.environ.get("E6_REPS", "3"))
 MTHP = [16, 32, 64, 128, 256, 512, 1024]
 FAST_KH = {rs.KH / "scan_sleep_millisecs": "100", rs.KH / "pages_to_scan": "65536"}
 PERF_EVENTS = "dTLB-loads,dTLB-load-misses,dTLB-stores,dTLB-store-misses,page-faults"
+
+
+def _perf_bin() -> str:
+    """Ubuntu's /usr/bin/perf is a wrapper that refuses to run on a kernel without its own linux-tools
+    package (e.g. 6.17.0-bpf-fault+), so E8-E11 recorded no perf data. Any installed linux-tools perf
+    works for these generic events on a newer kernel: use the newest one. THP_PERF overrides."""
+    if os.environ.get("THP_PERF"):
+        return os.environ["THP_PERF"]
+    if subprocess.run(["perf", "--version"], capture_output = True).returncode == 0:
+        return "perf"
+    found = sorted(Path("/usr/lib/linux-tools").glob("*/perf"))
+    return str(found[-1]) if found else "perf"
+
+
+PERF_BIN = _perf_bin()
 GUPS_GIB, GAPBS_SCALE, REDIS_KEYS, GB_ALGOREAS_GRAPHS = 8, 25, 4_000_000, 20000
 
 
 # ------------------------------------------------------------------ configurations
 def config(name, enabled, defrag = "madvise", frag = False, optin = False, zero = "0",
-           mthp = None, kh = None, redis_thp_optout = False, cases = None, interpose = None):
+           mthp = None, kh = None, redis_thp_optout = False, cases = None, interpose = None, env = None,
+           allocator = None, gapbs_threads = None):
     knobs = {**rs.KH_DEFAULT, **(kh or {}), rs.THP / "enabled": enabled, rs.THP / "defrag": defrag,
              rs.THP / "use_zero_page": zero}
     for size in rs.MTHP_SIZES:
         knobs[rs.THP / f"hugepages-{size}kB/enabled"] = (
             "always" if size == mthp else "never" if mthp or size != 2048 else "inherit")
     return {"name": name, "knobs": knobs, "fragmented": frag, "optin": optin,
-            "redis_thp_optout": redis_thp_optout, "cases": cases, "interpose": interpose}
+            "redis_thp_optout": redis_thp_optout, "cases": cases, "interpose": interpose, "env": env or {},
+            "allocator": allocator, "gapbs_threads": gapbs_threads}
 
 
 DEFRAGS = ["always", "defer", "defer+madvise", "madvise", "never"]
@@ -117,9 +139,41 @@ BPF617_CONFIGS = [
     *[config(f"{mem}__interpose_{policy}", "madvise", frag = mem == "frag", interpose = policy, cases = INTERPOSE_CASES)
       for mem in ("clean", "frag") for policy in ("selective", "bpf")],
 ]
+# E9 (6.17): the same handlers with the policy removed: thresholds of 1 page, so every 2 MiB region is
+# promoted (MADV_COLLAPSE) at its first fault. Same tracking + promotion machinery as E8's selective / bpf,
+# no selection -> E8 vs E9 isolates the value of the policy; E9 vs kernel `always` the cost of the handler.
+EAGER = {"THP_DENSITY_THRESHOLD_PAGES": "1", "THP_RUN_THRESHOLD_PAGES": "1"}
+EAGER617_CONFIGS = [
+    config(f"{mem}__interpose_{policy}_eager", "madvise", frag = mem == "frag", interpose = policy,
+           cases = INTERPOSE_CASES, env = EAGER)
+    for mem in ("clean", "frag") for policy in ("selective", "bpf")
+]
+# E10 (allocators): glibc malloc vs Google TCMalloc (LD_PRELOAD) under identical THP settings - never,
+# always, madvise without opt-in (does the allocator ask for huge pages itself?) and the interposer's
+# selective handler - on the two malloc-driven C/C++ cases (GUPS dynamic build, GAPBS). Clean memory.
+ALLOC617_CONFIGS = [
+    config(f"clean__{alloc}__{name}", enabled, cases = ["gups", "gapbs"], interpose = interpose,
+           allocator = None if alloc == "glibc" else alloc)
+    for alloc in ("glibc", "tcmalloc")
+    for name, enabled, interpose in (("never", "never", None), ("always", "always", None),
+                                     ("madvise", "madvise", None), ("interpose_selective", "madvise", "selective"))
+]
+# E11 (threads): GAPBS with 1 / 2 / 4 / 8 OpenMP threads under never, always and the selective handler.
+THREADS617_CONFIGS = [
+    config(f"clean__t{threads}__{name}", enabled, cases = ["gapbs"], interpose = interpose, gapbs_threads = threads)
+    for threads in (1, 2, 4, 8)
+    for name, enabled, interpose in (("never", "never", None), ("always", "always", None),
+                                     ("interpose_selective", "madvise", "selective"))
+]
 E6_SET = os.environ.get("E6_SET", "kernel")
 if E6_SET == "bpf617":
     CONFIGS = BPF617_CONFIGS
+elif E6_SET == "eager617":
+    CONFIGS = EAGER617_CONFIGS
+elif E6_SET == "alloc617":
+    CONFIGS = ALLOC617_CONFIGS
+elif E6_SET == "threads617":
+    CONFIGS = THREADS617_CONFIGS
 elif E6_SET == "interpose":
     CONFIGS = INTERPOSE_CONFIGS
 elif E6_SET == "all":
@@ -159,7 +213,7 @@ class HugeSampler(threading.Thread):
 
 def perf_attach(pid: int, out: Path) -> subprocess.Popen:
     """perf stat -p exits by itself when the target exits."""
-    return subprocess.Popen(["perf", "stat", "-x,", "-e", PERF_EVENTS, "-p", str(pid), "-o", str(out)],
+    return subprocess.Popen([PERF_BIN, "stat", "-x,", "-e", PERF_EVENTS, "-p", str(pid), "-o", str(out)],
                             stdout = subprocess.DEVNULL, stderr = subprocess.DEVNULL)
 
 
@@ -206,6 +260,9 @@ def base_env(cfg, out) -> dict:
         env["LD_PRELOAD"] = str(INTERPOSE_LIB_BPF if cfg["interpose"] == "bpf" else INTERPOSE_LIB)
         env["THP_INTERPOSE_POLICY"] = cfg["interpose"]
         env["THP_INTERPOSE_STATS"] = str(out / "interpose")   # one <out>/interpose.<pid> per process
+    env.update(cfg.get("env") or {})                           # per-config overrides (E9: handler thresholds)
+    if cfg.get("allocator") == "tcmalloc":                     # E10: TCMalloc first, the interposer (if any) after:
+        env["LD_PRELOAD"] = " ".join(filter(None, [str(TCMALLOC_LIB), env.get("LD_PRELOAD")]))   # it adopts tcmalloc's reservations
     if cfg["optin"]:
         env["GLIBC_TUNABLES"] = "glibc.malloc.hugetlb=1"   # glibc malloc madvises its heap/mmaps
         env["MALLOC_CONF"] = "thp:always"                   # jemalloc (redis)
@@ -224,7 +281,7 @@ def case_gups(cfg, out: Path) -> dict:
     env = base_env(cfg, out)
     log = (out / "gups.log").open("w")
     t0 = time.monotonic()
-    proc = subprocess.Popen([*pin(CPU), str(B / "vmitosis-workloads/bin" / ("bench_gups_st_dyn" if cfg.get("interpose") else "bench_gups_st")), str(GUPS_GIB)],
+    proc = subprocess.Popen([*pin(CPU), str(B / "vmitosis-workloads/bin" / ("bench_gups_st_dyn" if cfg.get("interpose") or cfg.get("allocator") else "bench_gups_st")), str(GUPS_GIB)],
                             stdout = log, stderr = subprocess.STDOUT, env = env)
     sampler = HugeSampler(proc.pid)
     sampler.start()
@@ -258,9 +315,11 @@ def gapbs_graph() -> Path:
 
 def case_gapbs(cfg, out: Path) -> dict:
     graph, result = gapbs_graph(), {}
-    env = {**base_env(cfg, out), "OMP_NUM_THREADS": "8", "OMP_PROC_BIND": "true"}
+    threads = cfg.get("gapbs_threads") or 8                     # E11: thread-count sweep
+    cpus = CPUS_MT if threads == 8 else f"4-{3 + threads}"
+    env = {**base_env(cfg, out), "OMP_NUM_THREADS": str(threads), "OMP_PROC_BIND": "true"}
     for kernel, trials in (("bfs", 8), ("pr", 4), ("cc", 6)):
-        r = run_process([*pin(CPUS_MT), str(B / "gapbs" / kernel), "-f", str(graph), "-n", str(trials)],
+        r = run_process([*pin(cpus), str(B / "gapbs" / kernel), "-f", str(graph), "-n", str(trials)],
                         out, f"gapbs_{kernel}", env, 1800)
         text = (out / f"gapbs_{kernel}.log").read_text()
         times = [float(x) for x in re.findall(r"Trial Time:\s+([0-9.]+)", text)]
@@ -430,6 +489,7 @@ def run_one(cfg, case, rep) -> str:
         "exp": EXP, "kernel": os.uname().release, "name": name, "config": cfg["name"], "case": case, "rep": rep,
         "knobs": {str(p): v for p, v in cfg["knobs"].items()}, "fragmented": cfg["fragmented"],
         "optin": cfg["optin"], "redis_thp_optout": cfg["redis_thp_optout"], "interpose": cfg.get("interpose"),
+        "allocator": cfg.get("allocator") or "default", "gapbs_threads": cfg.get("gapbs_threads"),
         "seconds": seconds,
         "fragmenter": frag, "buddy_before": buddy_before, "vmstat_delta": delta, "metrics": metrics,
     }, indent = 2, default = str))
@@ -456,6 +516,8 @@ def main() -> int:
                 if "bpf-fault" not in os.uname().release:
                     raise RuntimeError(f"bpf configurations need the bpf_fault kernel, running {os.uname().release}")
             rs.write(UFFD, "1")
+        if any(c.get("allocator") == "tcmalloc" for c in CONFIGS) and not TCMALLOC_LIB.exists():
+            raise RuntimeError(f"{TCMALLOC_LIB} missing (see TCMALLOC_LIB)")
         gapbs_graph()
         for index, (cfg, case, rep) in enumerate(items, 1):
             t0 = time.monotonic()

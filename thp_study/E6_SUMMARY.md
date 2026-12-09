@@ -175,6 +175,181 @@ median peak AnonHugePages. Time-like metrics: < 1 is faster. `_rps` / `GUPS`: > 
 | frag__madvise_optin__never         |         0.991 |     1.003 |  0.985 |   1.071 | 1.037 |  1.06  | 0.995 |      1.055 |      1.07  | 1.015 |
 | frag__never                        |         1.006 |     1.011 |  0.976 |   1.029 | 1.02  |  1.074 | 0.993 |      1.042 |      1.066 | 1.015 |
 
+## TLB, page faults and memory per case
+
+`dTLB miss %` = (load + store misses) / (loads + stores), user space, whole process; `dTLB misses` and `page faults` are ratios vs clean__never (< 1: fewer); `RSS MiB` = median peak resident set of the largest measured process; `huge MiB` = median peak AnonHugePages. Summed over the case's processes (gapbs bfs/pr/cc, fleetbench suites, graphbench models).
+
+### gups
+
+| config                             |   dTLB miss % |   dTLB misses (ratio) |   RSS MiB |   huge MiB |
+|:-----------------------------------|--------------:|----------------------:|----------:|-----------:|
+| clean__never                       |        33.306 |                 1     |   8192.93 |          0 |
+| clean__always                      |        29.135 |                 0.875 |   8192.94 |       8190 |
+| clean__always_zeropage1            |        27.084 |                 0.813 |   8192.93 |       8190 |
+| clean__interpose_selective         |        25.947 |                 0.779 |   8195.12 |       8192 |
+| clean__interpose_selective_reclaim |        25.196 |                 0.823 |   8195.13 |       8192 |
+| clean__madvise                     |        33.306 |                 1     |   8192.94 |          0 |
+| clean__madvise_optin               |        28.13  |                 0.844 |   8192.91 |       8190 |
+| clean__mthp1024k                   |        33.305 |                 1     |   8192.93 |          0 |
+| clean__mthp128k                    |        33.306 |                 1     |   8192.94 |          0 |
+| clean__mthp16k                     |        33.304 |                 1     |   8192.96 |          0 |
+| clean__mthp256k                    |        33.305 |                 1     |   8192.93 |          0 |
+| clean__mthp32k                     |        33.306 |                 1     |   8192.98 |          0 |
+| clean__mthp512k                    |        33.305 |                 1     |   8192.93 |          0 |
+| clean__mthp64k                     |        33.305 |                 1     |   8193    |          0 |
+| frag__always__always               |        33.252 |                 0.998 |   8192.94 |        222 |
+| frag__always__defer                |        33.305 |                 1     |   8192.6  |          8 |
+| frag__always__defer+madvise        |        33.253 |                 0.999 |   8192.56 |        106 |
+| frag__always__defer__khfast        |        30.416 |                 0.913 |   8192.59 |       5148 |
+| frag__always__madvise              |        33.306 |                 1     |   8192.94 |          0 |
+| frag__always__never                |        33.306 |                 1     |   8192.94 |          0 |
+| frag__always__never__khfast        |        32.195 |                 0.967 |   8192.94 |       1876 |
+| frag__interpose_selective          |        26.806 |                 0.805 |   8195.12 |       6298 |
+| frag__interpose_selective_reclaim  |        24.099 |                 0.778 |   8195.12 |       6980 |
+| frag__madvise_optin__always        |        28.536 |                 0.857 |   8192.91 |       6426 |
+| frag__madvise_optin__defer         |        33.306 |                 1     |   8192.59 |          6 |
+| frag__madvise_optin__defer+madvise |        30.386 |                 0.913 |   8192.91 |       5000 |
+| frag__madvise_optin__madvise       |        29.869 |                 0.897 |   8192.91 |       5130 |
+| frag__madvise_optin__never         |        33.305 |                 1     |   8192.91 |          0 |
+| frag__never                        |        33.306 |                 1.001 |   8192.94 |          0 |
+
+### gapbs
+
+| config                             |   dTLB miss % |   dTLB misses (ratio) |   page faults (ratio) |   RSS MiB |   huge MiB |
+|:-----------------------------------|--------------:|----------------------:|----------------------:|----------:|-----------:|
+| clean__never                       |        31.578 |                 1     |                 1     |   4511.1  |          0 |
+| clean__always                      |        16.646 |                 0.527 |                 0.012 |   4511.08 |       4500 |
+| clean__always_zeropage1            |        22.656 |                 0.717 |                 0.016 |   4511.09 |       4500 |
+| clean__interpose_selective         |        12.871 |                 0.412 |                 0.994 |   4512.06 |       4504 |
+| clean__interpose_selective_reclaim |         4.49  |                 0.144 |                 1.019 |   4512.15 |       4504 |
+| clean__madvise                     |        31.594 |                 1     |                 1     |   4511.07 |          0 |
+| clean__madvise_optin               |        21.448 |                 0.679 |                 0.009 |   4511.12 |       4500 |
+| clean__mthp1024k                   |        31.571 |                 1     |                 0.012 |   4511.09 |          0 |
+| clean__mthp128k                    |        31.593 |                 1     |                 0.032 |   4511.16 |          0 |
+| clean__mthp16k                     |        31.587 |                 1     |                 0.25  |   4511.12 |          0 |
+| clean__mthp256k                    |        31.588 |                 1     |                 0.018 |   4511.13 |          0 |
+| clean__mthp32k                     |        31.59  |                 1     |                 0.125 |   4511.15 |          0 |
+| clean__mthp512k                    |        31.579 |                 1     |                 0.012 |   4511.13 |          0 |
+| clean__mthp64k                     |        31.583 |                 1     |                 0.063 |   4511.16 |          0 |
+| frag__always__always               |        11.567 |                 0.366 |                 0.221 |   4511.09 |        352 |
+| frag__always__defer                |        22.657 |                 0.718 |                 0.474 |   4510.21 |        194 |
+| frag__always__defer+madvise        |        24.466 |                 0.775 |                 0.606 |   4509.68 |       2840 |
+| frag__always__defer__khfast        |        22.102 |                 0.7   |                 0.531 |   4509.81 |        258 |
+| frag__always__madvise              |        31.583 |                 1     |                 1     |   4511.1  |          0 |
+| frag__always__never                |        31.551 |                 0.999 |                 0.995 |   4511.1  |          2 |
+| frag__always__never__khfast        |        31.54  |                 0.999 |                 0.969 |   4511.13 |         16 |
+| frag__interpose_selective          |         7.632 |                 0.244 |                 0.996 |   4512.1  |       4370 |
+| frag__interpose_selective_reclaim  |         6.331 |                 0.203 |                 1.02  |   4512.16 |       4006 |
+| frag__madvise_optin__always        |        13.282 |                 0.421 |                 0.009 |   4511.12 |       4500 |
+| frag__madvise_optin__defer         |        31.544 |                 0.999 |                 0.939 |   4509.53 |         64 |
+| frag__madvise_optin__defer+madvise |        14.789 |                 0.468 |                 0.106 |   4511.12 |       4124 |
+| frag__madvise_optin__madvise       |        17.505 |                 0.554 |                 0.125 |   4511.13 |       3866 |
+| frag__madvise_optin__never         |        31.587 |                 1     |                 0.999 |   4511.09 |          0 |
+| frag__never                        |        31.594 |                 1     |                 1     |   4511.12 |          0 |
+
+### redis
+
+| config                             |   dTLB miss % |   dTLB misses (ratio) |   page faults (ratio) |   RSS MiB |   huge MiB |
+|:-----------------------------------|--------------:|----------------------:|----------------------:|----------:|-----------:|
+| clean__never                       |         0.105 |                 1     |                 1     |   3182.84 |          0 |
+| clean__always                      |         0.073 |                 0.704 |                 0.039 |   3202.17 |       3148 |
+| clean__always_redis_default_optout |         0.107 |                 1.024 |                 1.01  |   3184.87 |          6 |
+| clean__always_zeropage1            |         0.07  |                 0.668 |                 0.087 |   3192.27 |       3030 |
+| clean__interpose_selective         |         0.106 |                 1.097 |                 0.576 |   3187.98 |       3120 |
+| clean__interpose_selective_reclaim |         0.103 |                 1.063 |                 0.611 |   3179.8  |       3038 |
+| clean__madvise                     |         0.109 |                 1.042 |                 1.008 |   3182.48 |          0 |
+| clean__madvise_optin               |         0.061 |                 0.583 |                 0.028 |   3202.24 |       3152 |
+| clean__mthp1024k                   |         0.101 |                 0.97  |                 0.089 |   3188.71 |          0 |
+| clean__mthp128k                    |         0.112 |                 1.071 |                 0.113 |   3185.42 |          0 |
+| clean__mthp16k                     |         0.111 |                 1.055 |                 0.31  |   3185.21 |          0 |
+| clean__mthp256k                    |         0.104 |                 1.007 |                 0.099 |   3186.23 |          0 |
+| clean__mthp32k                     |         0.111 |                 1.062 |                 0.199 |   3185.72 |          0 |
+| clean__mthp512k                    |         0.109 |                 1.062 |                 0.092 |   3186.86 |          0 |
+| clean__mthp64k                     |         0.102 |                 0.985 |                 0.142 |   3185.7  |          0 |
+| frag__always__always               |         0.103 |                 0.987 |                 0.925 |   3185    |        230 |
+| frag__always__defer                |         0.117 |                 1.117 |                 1.007 |   3176.82 |         14 |
+| frag__always__defer+madvise        |         0.107 |                 1.023 |                 0.988 |   3182.39 |         70 |
+| frag__always__defer__khfast        |         0.096 |                 0.923 |                 0.975 |   3179.02 |       3150 |
+| frag__always__madvise              |         0.11  |                 1.052 |                 0.991 |   3182.62 |          4 |
+| frag__always__never                |         0.115 |                 1.098 |                 0.989 |   3182.8  |          2 |
+| frag__always__never__khfast        |         0.107 |                 1.023 |                 0.998 |   3182.63 |          2 |
+| frag__interpose_selective          |         0.102 |                 1.053 |                 0.614 |   3157.82 |       2956 |
+| frag__interpose_selective_reclaim  |         0.101 |                 1.043 |                 0.641 |   3179.68 |       2874 |
+| frag__madvise_optin__always        |         0.068 |                 0.655 |                 0.079 |   3198.89 |       2998 |
+| frag__madvise_optin__defer         |         0.106 |                 1.012 |                 0.994 |   3176.72 |         44 |
+| frag__madvise_optin__defer+madvise |         0.07  |                 0.667 |                 0.489 |   3192.25 |       1840 |
+| frag__madvise_optin__madvise       |         0.074 |                 0.706 |                 0.061 |   3198.42 |       3104 |
+| frag__madvise_optin__never         |         0.103 |                 0.99  |                 0.981 |   3182.57 |          8 |
+| frag__never                        |         0.115 |                 1.103 |                 0.991 |   3183.2  |          0 |
+
+### graphbench
+
+| config                             |   dTLB miss % |   dTLB misses (ratio) |   page faults (ratio) |   RSS MiB |   huge MiB |
+|:-----------------------------------|--------------:|----------------------:|----------------------:|----------:|-----------:|
+| clean__never                       |         0.155 |                 1     |                 1     |   7751.82 |          0 |
+| clean__always                      |         0.054 |                 0.35  |                 0.048 |   7764.67 |       7250 |
+| clean__always_zeropage1            |         0.059 |                 0.381 |                 0.048 |   7764.12 |       7246 |
+| clean__interpose_selective         |         0.222 |                 1.581 |                 1.308 |   8054.53 |       6438 |
+| clean__interpose_selective_reclaim |         0.247 |                 1.768 |                 1.308 |   8078.74 |       6250 |
+| clean__madvise                     |         0.151 |                 0.971 |                 1     |   7751.85 |          0 |
+| clean__madvise_optin               |         0.075 |                 0.481 |                 0.03  |   7755.62 |       7424 |
+| clean__mthp1024k                   |         0.065 |                 0.422 |                 0.047 |   3640.72 |          0 |
+| clean__mthp128k                    |         0.069 |                 0.446 |                 0.051 |   7755.83 |          0 |
+| clean__mthp16k                     |         0.106 |                 0.68  |                 0.253 |   7752.65 |          0 |
+| clean__mthp256k                    |         0.066 |                 0.428 |                 0.04  |   7944.7  |          0 |
+| clean__mthp32k                     |         0.087 |                 0.562 |                 0.13  |   8082.04 |          0 |
+| clean__mthp512k                    |         0.066 |                 0.426 |                 0.038 |   7758.19 |          0 |
+| clean__mthp64k                     |         0.075 |                 0.486 |                 0.073 |   7755.89 |          0 |
+| frag__always__always               |         0.152 |                 0.98  |                 1     |   7751.4  |         94 |
+| frag__always__defer                |         0.154 |                 0.991 |                 1.004 |   7764.53 |         68 |
+| frag__always__defer+madvise        |         0.154 |                 0.996 |                 1.003 |   7655.44 |        302 |
+| frag__always__defer__khfast        |         0.134 |                 0.863 |                 0.963 |   7655.67 |       3280 |
+| frag__always__madvise              |         0.155 |                 1.002 |                 1     |   3639.8  |          2 |
+| frag__always__never                |         0.154 |                 0.994 |                 1     |   7751.45 |          2 |
+| frag__always__never__khfast        |         0.157 |                 1.012 |                 1     |   7751.68 |          0 |
+| frag__interpose_selective          |         0.226 |                 1.605 |                 1.308 |   8046.14 |       5568 |
+| frag__interpose_selective_reclaim  |         0.248 |                 1.78  |                 1.309 |   8075.87 |       6092 |
+| frag__madvise_optin__always        |         0.078 |                 0.5   |                 0.06  |   8038.61 |       7472 |
+| frag__madvise_optin__defer         |         0.162 |                 1.043 |                 0.997 |   7752.21 |        250 |
+| frag__madvise_optin__defer+madvise |         0.077 |                 0.497 |                 0.044 |   7956.67 |       7410 |
+| frag__madvise_optin__madvise       |         0.074 |                 0.48  |                 0.032 |   7777.58 |       7336 |
+| frag__madvise_optin__never         |         0.165 |                 1.064 |                 1     |   7752.04 |          2 |
+| frag__never                        |         0.153 |                 0.987 |                 1     |   7751.53 |          0 |
+
+### fleetbench
+
+| config                             |   dTLB miss % |   dTLB misses (ratio) |   page faults (ratio) |   RSS MiB |   huge MiB |
+|:-----------------------------------|--------------:|----------------------:|----------------------:|----------:|-----------:|
+| clean__never                       |         0.465 |                 1     |                 1     |   2589.09 |        194 |
+| clean__always                      |         0.191 |                 0.417 |                 0.008 |   2577.95 |       2568 |
+| clean__always_zeropage1            |         0.118 |                 0.257 |                 0.008 |   2578.03 |       2568 |
+| clean__interpose_selective         |         0.337 |                 0.744 |                 0.555 |   2572.25 |       2462 |
+| clean__interpose_selective_reclaim |         0.316 |                 0.679 |                 0.56  |   2572.05 |       2462 |
+| clean__madvise                     |         0.456 |                 0.993 |                 1     |   2588.53 |        194 |
+| clean__madvise_optin               |         0.465 |                 0.991 |                 0.997 |   2588.72 |        194 |
+| clean__mthp1024k                   |         0.447 |                 0.965 |                 0.009 |   2575.17 |        204 |
+| clean__mthp128k                    |         0.446 |                 0.971 |                 0.035 |   2569.18 |        198 |
+| clean__mthp16k                     |         0.457 |                 0.985 |                 0.253 |   2567.97 |        196 |
+| clean__mthp256k                    |         0.446 |                 0.97  |                 0.02  |   2570.42 |        198 |
+| clean__mthp32k                     |         0.462 |                 0.979 |                 0.128 |   2568.43 |        196 |
+| clean__mthp512k                    |         0.459 |                 0.981 |                 0.012 |   2572.2  |        198 |
+| clean__mthp64k                     |         0.457 |                 0.984 |                 0.066 |   2568.88 |        198 |
+| frag__always__always               |         0.263 |                 0.576 |                 0.268 |   2577.05 |       1890 |
+| frag__always__defer                |         0.403 |                 0.873 |                 0.84  |   2578.03 |        370 |
+| frag__always__defer+madvise        |         0.369 |                 0.805 |                 0.792 |   2594.7  |        380 |
+| frag__always__defer__khfast        |         0.355 |                 0.771 |                 0.768 |   2593.16 |       1350 |
+| frag__always__madvise              |         0.405 |                 0.885 |                 0.866 |   2592.76 |        262 |
+| frag__always__never                |         0.365 |                 0.798 |                 0.881 |   2595.13 |        256 |
+| frag__always__never__khfast        |         0.34  |                 0.746 |                 0.775 |   2591.21 |        908 |
+| frag__interpose_selective          |         0.303 |                 0.651 |                 0.57  |   2572    |       2336 |
+| frag__interpose_selective_reclaim  |         0.313 |                 0.667 |                 0.535 |   2572.16 |       2462 |
+| frag__madvise_optin__always        |         0.466 |                 0.992 |                 0.995 |   2589.04 |        194 |
+| frag__madvise_optin__defer         |         0.475 |                 1.01  |                 0.988 |   2568.2  |        196 |
+| frag__madvise_optin__defer+madvise |         0.471 |                 1.002 |                 0.995 |   2589.43 |        194 |
+| frag__madvise_optin__madvise       |         0.467 |                 0.992 |                 0.997 |   2588.97 |        194 |
+| frag__madvise_optin__never         |         0.476 |                 1.015 |                 0.995 |   2588.73 |        194 |
+| frag__never                        |         0.476 |                 1.007 |                 0.999 |   2588.6  |        194 |
+
 ## Interposer counters (absolute medians per run, summed over the case's processes)
 
 | case       | config                             |   bpf_published |   collapse_backoffs |   create_failures |   created |   failed_regions |   mremap_merges |   peak_live_MiB |   promoted_regions |

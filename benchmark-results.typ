@@ -1,6 +1,6 @@
 == Experiments
 
-The study is split into seven experiments, E1 to E7. Each one changes one group of THP settings and keeps everything else fixed, so that every effect can be traced to a single cause. E1–E5 and E7 use the project's own C kernels (`matrix`, `chase`, `hash`, `allocation`) on a 512 MiB working set, unless stated otherwise. E6 uses the external benchmarks.
+The study is split into eleven experiments, E1 to E11. Each one changes one group of THP settings and keeps everything else fixed, so that every effect can be traced to a single cause. E1–E5 and E7 use the project's own C kernels (`matrix`, `chase`, `hash`, `allocation`) on a 512 MiB working set, unless stated otherwise. E6 uses the external benchmarks. E1–E7 ran on the distribution kernel (Linux 6.8). E8–E11 ran on a patched Linux 6.17 that provides bpf_fault, a way to handle page faults with a BPF program inside the kernel; they study our handler itself.
 
 / E1 — Full sweep: the baseline experiment. It runs every combination of policy (`disabled`, `always`, `khugepaged`, `selective`), access pattern (`dense`, `sparse`, `random`, `phase`), `defrag` mode (5) and `use_zero_page` (0 or 1) on the `matrix`, `chase` and `hash` kernels, plus the `allocation` kernel. It answers: _when do huge pages help, and when do they hurt?_
 
@@ -16,6 +16,14 @@ The study is split into seven experiments, E1 to E7. Each one changes one group 
 
 / E7 — Reclaim: tests the new `selective_reclaim` policy, which gives back huge pages that are no longer used. It adds a `partial` pattern (half of each region used), uses a temporary swap file, and varies how long a region must stay unused before it is reclaimed. It answers: _can memory that was merged into huge pages, then left unused, be returned without losing the gain?_
 
+/ E8 — bpf_fault backend: runs the external benchmarks with a second version of our handler, which counts first touches in a BPF program inside the kernel instead of in a `userfaultfd` thread. Before that, E1–E4 and the E6 baselines were repeated on 6.17 (named K617) to measure the effect of the kernel change alone. It answers: _how much of the handler's cost comes from handling faults in user space?_
+
+/ E9 — Handler without its policy: repeats E8's handler runs with the density threshold set to 1 page, so every region is merged on its first fault. It answers: _what does the density rule cost, and what does it buy?_
+
+/ E10 — Allocator: compares glibc with TCMalloc, on the `allocation` kernel and on GUPS and GAPBS. It answers: _does the memory allocator decide whether a program can get huge pages?_
+
+/ E11 — Threads: fills 1 GiB with 1, 2, 4 and 8 threads using a small test program (`pop_bench`), and runs GAPBS with 1–8 threads. It also measures how long promotion continues after the memory is filled. It answers: _does our handler scale with the number of threads?_
+
 #figure(
   table(
     columns: 3,
@@ -28,17 +36,21 @@ The study is split into seven experiments, E1 to E7. Each one changes one group 
     [E5], [`defrag` on clean vs fragmented memory], [440],
     [E6], [external benchmarks under every THP configuration], [438 runs],
     [E7], [reclaiming unused huge pages (`selective_reclaim`)], [370],
+    [E8], [handler in the kernel (bpf_fault, Linux 6.17)], [150 runs],
+    [E9], [handler without its density rule], [60 runs],
+    [E10], [glibc vs TCMalloc], [48 runs + 40],
+    [E11], [1 to 8 threads], [36 runs + 144],
   ),
-  caption: [Experiments of the study.],
+  caption: [Experiments of the study. E1–E7 ran on Linux 6.8, E8–E11 on Linux 6.17 with bpf_fault. "Runs" are external-benchmark runs; the other numbers are kernel or `pop_bench` samples.],
 )
 
 == Benchmark Results
 
-This section summarises the THP study (`thp_study/`, run on 2026-12-07). The raw data is in `thp_study/data/samples.csv`, and the detailed report is in `thp_study/REPORT.md`.
+This section summarises the THP study (`thp_study/`, run on 2026-12-07 and 2026-12-08). The raw data is in `thp_study/data/samples.csv`, and the detailed report is in `thp_study/REPORT.md`.
 
 === Setup and scope
 
-- *Host:* Intel Xeon Platinum 8276L (Cascade Lake, 16 vCPU), 31 GiB RAM, no swap, Linux 6.8.0. The default huge page size is 2 MiB.
+- *Host:* Intel Xeon Platinum 8276L (Cascade Lake, 16 vCPU), 31 GiB RAM, no swap. E1–E7 ran on Linux 6.8.0, E8–E11 on `6.17.0-bpf-fault+`. The default huge page size is 2 MiB.
 - *Two kinds of workloads:*
   - *E1–E5 and E7:* the project's own C kernels.
     - `matrix`: a sequential scan.
@@ -60,8 +72,9 @@ This section summarises the THP study (`thp_study/`, run on 2026-12-07). The raw
   - `selective_reclaim` (new): `selective`, plus a thread that gives back unused huge pages (E7).
 - *Method:*
   - *Kernels:* 4,363 samples, all successful. Each sample is a fresh process pinned to one CPU. Each configuration was run 5 times (3 for E3) in shuffled order, and we report the median.
-  - *External benchmarks:* 438 runs, all successful, with 3 repetitions per configuration.
-- *Experiments:* E1–E7, described in the previous section.
+  - *External benchmarks:* 438 runs in E6 and 294 in E8–E11, all successful, with 3 repetitions per configuration.
+  - *Comparisons stay within one kernel:* E8–E11 are compared only with each other, never with E1–E7.
+- *Experiments:* E1–E11, described in the previous section.
 
 #block(inset: 8pt, stroke: 0.5pt, radius: 4pt)[
   *How to read this section.* The kernels (E1–E5, E7) are simplified access patterns. They explain _mechanisms_: `chase` behaves like GUPS or btree lookups, `hash` like Redis key lookups, `matrix` like a STREAM-style scan, and `allocation` like Fleetbench's allocator tests. E6 shows the effect on _real applications_, and our conclusions about which policy to build rely on it first.
@@ -193,13 +206,13 @@ This section summarises the THP study (`thp_study/`, run on 2026-12-07). The raw
 - *It handles sparse data correctly:* memory use stays at 6 MiB, while `always` and `khugepaged` (with `max_ptes_none=511`) use 514 MiB.
 - *On dense data it is as fast as `always`* (chase 127 vs 128 ms, hash 71 vs 70 ms).
 - *Filling memory is 4.5–7.7× more expensive:* about 10–15 µs per 4 KiB page, against 1.3–2.4 µs for the kernel's own page faults. Each first touch goes through the `userfaultfd` handler, followed by a synchronous `MADV_COLLAPSE`. On the `phase` pattern, the total runtime is 1.3 s, against 0.19 s for `always`.
-- *On random data it is slower than both baselines* (chase 287 ms vs 211 for `disabled` and 119 for `always`). In E1, there were 2,166 failed merges over 65 samples.
+- *On random data it is slower than both baselines* (chase 287 ms vs 211 for `disabled` and 119 for `always`). In E1, there were 2,166 failed merges over 65 samples. E11 explains this: with random access, regions reach the density threshold only near the end of filling, so merges continue for about 0.6 s into the measured phase. Once they are done, `selective` is as fast as `always`.
 
 *Remark.* The rule for deciding which regions to merge works. The way it is done, with a user-space fault handler and a synchronous merge, costs too much. E6 shows how much this matters for real programs.
 
 === Allocator churn
 
-`allocation` (many small glibc `malloc`/`free` calls) is within 1% under every setting, and `AnonHugePages` stays at 0 even with `enabled=always`. glibc serves these small requests from heap areas that are never aligned to 2 MiB, so the kernel never gets a chance to use a huge page. Fleetbench, which uses TCMalloc, does gain 10% in E6.
+`allocation` (many small glibc `malloc`/`free` calls) is within 1% under every setting, and `AnonHugePages` stays at 0 even with `enabled=always`. glibc serves these small requests from heap areas that are never aligned to 2 MiB, so the kernel never gets a chance to use a huge page. Fleetbench, which uses TCMalloc, does gain 10% in E6, and E10 confirms that the allocator is the reason.
 
 === Reclaiming unused huge pages: `selective_reclaim` (E7)
 
@@ -307,19 +320,196 @@ The configurations covered clean and fragmented memory, every `enabled` and `def
   - *Endless loop:* the crash that followed turned into an endless loop of page faults, because a wrapper also intercepted the handler's own signal reset.
   - *Status:* both are fixed, and the affected runs were repeated with correct results. The kernel-only experiments could not have found these bugs, which shows the value of testing on real programs.
 
+*TLB misses, page faults and memory (E6).* The runs also recorded hardware counters for the whole process (all threads, user space).
+
+#figure(
+  text(size: 9pt, table(
+    columns: 5,
+    align: (left, center, center, center, center),
+    table.header([*Benchmark*], [*dTLB miss %: `never` / `always` / `selective`*], [*dTLB misses `always` / `selective`*], [*Page faults `always` / `selective`*], [*RSS MiB `never` → `selective`*]),
+    [GUPS],       [33.3 / 29.1 / *25.9*], [0.88 / *0.78*], [n/a],              [8193 → 8195],
+    [GAPBS],      [31.6 / 16.6 / *12.9*], [0.53 / *0.41*], [*0.012* / 0.99],   [4511 → 4512],
+    [Redis],      [0.11 / 0.07 / 0.11],   [*0.70* / 1.10], [*0.039* / 0.58],   [3183 → 3188],
+    [Fleetbench], [0.47 / *0.19* / 0.34], [*0.42* / 0.74], [*0.008* / 0.56],   [2589 → 2572],
+    [GraphSAGE],  [0.16 / *0.05* / 0.22], [*0.35* / 1.58], [*0.048* / 1.31],   [7752 → *8055*],
+  )),
+  caption: [E6, clean memory, medians. Miss and fault counts are relative to `never`.],
+)
+
+- *Where huge pages cover long-lived data (GUPS, GAPBS), `selective` has the fewest TLB misses of all configurations.*
+- *`selective` does not reduce the number of page faults* (0.6–1.3× of `never`), while `always` divides it by 20–125. Until a region reaches the density threshold, every 4 KiB first touch is a separate fault through the handler.
+- *On Redis and GraphSAGE, TLB misses go up despite the huge pages.* The counters include the handler's own threads, and both programs create and free many containers. This is a hypothesis; the threads were not counted separately.
+- *The handler's memory overhead is at most 0.1%,* except GraphSAGE (+300 MiB, +4%), because the containers of freed blocks are rounded up to 2 MiB.
+
+=== Kernel 6.17 and the bpf_fault backend (E8)
+
+The results above show that the handler's cost is the `userfaultfd` round trip on every first touch: the fault wakes a thread in user space, which resolves it and wakes the faulting thread again. bpf_fault (SOSP'26) lets a BPF program handle page faults inside the kernel, in the faulting thread. We ported `selective` to it:
+- *In the kernel,* the BPF program counts touches per 2 MiB region and reports regions that reach the threshold through a ring buffer. The kernel installs an ordinary 4 KiB page; bpf_fault cannot install a 2 MiB page itself.
+- *In user space,* the promotion thread is unchanged (`MADV_HUGEPAGE`, then `MADV_COLLAPSE`).
+- *The decision rule is the same* (384 touched pages, of which 256 contiguous), so the two versions differ only in where the fault is handled.
+
+bpf_fault is a patched Linux 6.17, so we first checked how much the kernel change alone moves the results (K617). On the C kernels, the steady state is 3–14% faster on 6.17, which is mostly within run-to-run noise, with two exceptions (`matrix` `phase` under `khugepaged` is 3.5× slower, and `hash` with `use_zero_page=1` now gets huge pages). On the external benchmarks the baselines are 0–13% faster. On fragmented memory, `always` now obtains far more huge pages (GUPS 222 → 2,234 MiB). For these reasons, E8–E11 are compared only with each other.
+
+Three problems found during the installation affect the results:
+- *`MADV_COLLAPSE` returns `EAGAIN` on 6.17* while a region is still being written. Both handlers now wait 1 ms and retry, so `selective` in E8 differs slightly from E6.
+- *Fleetbench deadlocked under bpf:* the BPF program was loaded inside TCMalloc while TCMalloc held a lock. The library now loads it at start-up.
+- *No hardware counters in E8–E11:* Ubuntu's `perf` refuses to run on a custom kernel. The harness is now fixed, but these runs have no TLB data.
+
+#figure(
+  text(size: 9pt, table(
+    columns: 6,
+    align: (left, center, center, center, center, center),
+    table.header([*Configuration*], [*GUPS (rate)*], [*GAPBS BFS / CC / PR*], [*Redis LPUSH p99 / fork*], [*Fleetbench*], [*GraphSAGE alg. / quotes*]),
+    [clean, `always`],              [1.51],   [0.92 / 0.77 / 0.68],       [1.35 / 0.14], [*0.88*], [*1.00 / 0.63*],
+    [clean, `madvise` + opt-in],    [*1.55*], [*0.91 / 0.76 / 0.64*],     [1.25 / 0.18], [0.99],   [0.98 / 0.64],
+    [clean, `selective` (userfaultfd)], [1.51], [2.03 / 1.23 / 0.71],     [2.02 / 0.15], [0.93],   [18.3 / 5.2],
+    [clean, `selective` (bpf)],     [1.46],   [*1.19 / 0.96* / 0.67],     [2.02 / 0.14], [0.94],   [*5.9 / 1.34*],
+    [fragmented, `always`],         [1.08],   [0.92 / 0.75 / 0.67],       [1.99 / 0.89], [0.90],   [1.07 / 0.85],
+    [fragmented, `madvise` + opt-in], [*1.49*], [0.90 / 0.74 / 0.67],     [1.89 / 0.23], [0.97],   [0.96 / 0.64],
+    [fragmented, `selective` (userfaultfd)], [1.46], [2.05 / 1.19 / 0.71], [2.70 / 0.23], [0.94], [18.5 / 5.0],
+    [fragmented, `selective` (bpf)], [1.27],  [1.20 / 0.90 / 0.68],       [2.50 / 0.27], [0.95],   [6.0 / 1.35],
+  )),
+  caption: [E8 (Linux 6.17): median of 3 runs divided by clean memory with `never` on the same kernel.],
+)
+
+*Remarks.*
+- *Handling the fault in the kernel removes most of the handler's cost for programs that allocate often.* BFS goes from 2.03× to 1.19× and CC from 1.23× to 0.96× (now faster than `never`). GraphSAGE goes from 18× to 5.9× and from 5.2× to 1.34×. The remaining gap to `always` is the cost of creating a container per allocation, plus the 4 KiB first touches before a region is promoted.
+- *Coverage is the same where data lives long* (GUPS, GAPBS, Fleetbench). On GraphSAGE the bpf version promotes fewer regions (21,000 against 47,000; 4.2 against 7.6 GiB): first touches are now so fast that many short-lived blocks are freed before their promotion is processed.
+- *On fragmented memory the bpf version loses more huge pages* (GUPS 6.2 against 7.7 GiB, 988 against 254 failed regions). Faults now arrive faster than the promotion thread can compact memory. This is a hypothesis: the queue length was not recorded.
+- *Neither version beats `madvise` with opt-in,* which matches or beats them everywhere at no cost. The handler is only worth its cost where the application cannot or does not ask for huge pages itself, and where sparse data must be avoided.
+
+=== The handler without its policy (E9)
+
+E9 repeats E8's handler runs with both thresholds set to 1 page, so every region is merged on its first fault. This separates the cost of the density rule from the cost of the mechanism.
+
+#figure(
+  text(size: 9pt, table(
+    columns: 6,
+    align: (left, center, center, center, center, center),
+    table.header([*Configuration*], [*GAPBS BFS / CC / PR*], [*Redis LPUSH p99 / fork*], [*GraphSAGE alg. / quotes*], [*Huge MiB GAPBS / Redis*], [*GAPBS regions promoted / failed*]),
+    [`selective` (userfaultfd), rule],    [2.03 / 1.23 / 0.71],       [2.02 / 0.15],     [18.3 / 5.2],     [4506 / 3128],     [8,224 / 6],
+    [`selective` (userfaultfd), no rule], [*1.22 / 0.95* / 0.68],     [*1.09* / 0.82],   [*10.0 / 2.6*],   [*3566 / 612*],    [4,037 / *4,208*],
+    [`selective` (bpf), rule],            [1.19 / 0.96 / 0.67],       [2.02 / 0.14],     [5.9 / 1.34],     [4506 / 3120],     [8,224 / 0],
+    [`selective` (bpf), no rule],         [1.21 / 0.96 / 0.69],       [1.85 / 0.18],     [5.9 / 1.35],     [4510 / 3136],     [8,243 / 1],
+  )),
+  caption: [E9 (Linux 6.17, clean memory): relative to `never`. "No rule": both thresholds set to 1 page.],
+)
+
+*Remarks.*
+- *With `userfaultfd`, the rule's cost is the 384 faults it waits for.* Each first touch before the threshold is a round trip to user space. With a threshold of 1 page, BFS falls from 2.03× to 1.22× and GraphSAGE from 18× to 10×, about the same gain as moving to bpf.
+- *But merging on the first fault often fails.* Other threads are still writing the region, so `MADV_COLLAPSE` keeps returning `EAGAIN` and the handler gives up. For GAPBS, 4,208 of 8,245 regions failed; for Redis, 1,453 of 1,599, leaving 612 MiB of huge pages instead of 3.1 GiB. Fewer huge pages also explain Redis's better LPUSH p99 and slower fork: less copying of whole 2 MiB pages after the fork.
+- *With bpf, the threshold barely matters* (within ±5%), because faults are cheap and the promotion thread is the bottleneck either way.
+- *The rule's real value is sparse data,* and these five benchmarks have almost none, so here the rule can only cost. On `pop_bench`'s sparse pattern, the rule promotes 0 of 32 regions, and merging every region promotes all 32.
+
+=== Allocator: glibc vs TCMalloc (E10)
+
+TCMalloc was built as a shared library from Fleetbench's own copy and loaded with `LD_PRELOAD`.
+
+#figure(
+  text(size: 9pt, table(
+    columns: 7,
+    align: (left, left, center, center, center, center, center),
+    table.header([*Working set*], [*Allocator*], [*Fill ms*], [*Total ms*], [*Huge MiB*], [*Minor faults*], [*dTLB load miss %*]),
+    [512 MiB], [glibc],    [140 → 138],     [266 → 262],      [0 → *0*],    [69k → 69k],     [0.63 → 0.63],
+    [512 MiB], [TCMalloc], [147 → *83*],    [291 → *223*],    [0 → *270*],  [67k → *445*],   [0.40 → *0.13*],
+    [2 GiB],   [glibc],    [547 → 548],     [1252 → 1252],    [0 → 6],      [274k → 272k],   [0.64 → 0.64],
+    [2 GiB],   [TCMalloc], [585 → *367*],   [1258 → *1017*],  [0 → *1052*], [266k → *1.6k*], [0.40 → *0.15*],
+  )),
+  caption: [E10, `allocation` kernel (objects up to 8 KiB): `disabled` → `always`, medians.],
+)
+
+- *glibc never gets huge pages from many small allocations, not even with `always`:* its heap is not aligned to 2 MiB and grows in small steps. TCMalloc allocates in 2 MiB-aligned spans, so `always` gives it full coverage: filling is 37–43% faster, total time 19–23% faster, with 150× fewer page faults and 3× fewer TLB misses.
+- *Even without huge pages, TCMalloc has a third fewer TLB misses than glibc* (0.40 against 0.63%).
+- *For GUPS and GAPBS, which allocate large arrays, the gain from `always` is the same with both allocators* (BFS / CC / PR 0.91 / 0.74 / 0.65 with glibc, 0.88 / 0.72 / 0.65 with TCMalloc). This TCMalloc build does not ask for huge pages by itself: `madvise` is the same as `never`.
+- *TCMalloc removes the handler's penalty on BFS and CC* (2.00 → 0.91 and 1.19 → 0.93). With glibc, every trial's arrays are a new `mmap`, so a new container. TCMalloc reuses four reserved ranges of 1 GiB, which the handler adopts once and which stay filled, so later trials take no faults through the handler.
+- *PageRank gets slower with TCMalloc and `selective`* (1.21×, with 4.0 of 4.5 GiB in huge pages). This is unexplained. A possible cause is TCMalloc returning freed spans to the kernel inside the adopted ranges, which the handler then sees as new first touches.
+
+=== Threads (E11)
+
+`pop_bench` fills 1 GiB with 1–8 threads, then runs a 1 s steady phase. It now also records how much memory is already huge when filling ends, and how long promotion continues afterwards.
+
+#figure(
+  text(size: 9pt, table(
+    columns: 6,
+    align: (left, left, center, center, center, center),
+    table.header([*Pattern*], [*Mode*], [*Fill µs/page, 1 / 2 / 4 / 8 threads*], [*Speed-up at 8 threads*], [*Huge MiB at end of fill / settle ms (1 thread)*], [*Steady ns/op*]),
+    [dense],  [4 KiB],      [2.06 / 1.11 / 0.58 / 0.30], [6.8×],   [0 / 0],          [44.9],
+    [dense],  [`always`],   [1.71 / 0.55 / 0.27 / 0.15], [11×],    [1024 / 0],       [35.8],
+    [dense],  [`selective`],[6.58 / 7.99 / 5.00 / 4.19], [*1.6×*], [1024 / 0],       [35.7],
+    [dense],  [bpf],        [4.11 / 1.69 / 0.87 / 0.42], [9.8×],   [840 / 159],      [36.2],
+    [random], [`always`],   [1.09 / 0.55 / 0.28 / 0.16], [7.0×],   [1024 / 0],       [35.5],
+    [random], [`selective`],[7.35 / 8.84 / 5.69 / 4.73], [1.6×],   [*354 / 559*],    [35.6],
+    [random], [bpf],        [2.76 / 1.52 / 0.78 / 0.43], [6.4×],   [274 / 627],      [36.3],
+    [sparse], [4 KiB],      [2.51 / 1.18 / 0.71 / 0.66], [],       [0 / 0],          [13.3],
+    [sparse], [`always`],   [*141.6* / 83.2 / 43.9 / 23.3], [],    [1024 / 0],       [*27.4*],
+    [sparse], [`selective`],[9.42 / 9.20 / 7.04 / 6.02], [],       [0 / 0],          [14.1],
+    [sparse], [bpf],        [2.78 / 1.74 / 1.09 / 0.68], [],       [0 / 0],          [13.8],
+  )),
+  caption: [E11, `pop_bench` (Linux 6.17), 1 GiB, medians of 3 runs. "Settle": time after filling until the amount of huge pages stops growing.],
+)
+
+#figure(
+  table(
+    columns: 4,
+    align: (center, center, center, center),
+    table.header([*Threads*], [*BFS `always` / `selective`*], [*CC `always` / `selective`*], [*PR `always` / `selective`*]),
+    [1], [0.92 / 1.10],     [0.69 / 0.76],     [0.68 / 0.67],
+    [2], [0.92 / 1.37],     [0.70 / 0.87],     [0.66 / 0.67],
+    [4], [0.92 / 1.59],     [0.70 / 0.97],     [0.67 / 0.71],
+    [8], [0.90 / *1.99*],   [0.71 / *1.19*],   [0.65 / 0.71],
+  ),
+  caption: [E11, GAPBS: time relative to `never` with the same number of threads.],
+)
+
+*Remarks.*
+- *The `userfaultfd` handler does not scale with threads.* Filling gets only 1.6× faster from 1 to 8 threads, against 7–11× for the kernel, because one handler thread serves every fault. The bpf version scales like the kernel (9.8×), since each thread handles its own fault.
+- *With bpf, the promotion thread becomes the bottleneck.* At 8 threads only 96 of 1,024 MiB is huge when filling ends, and promotion continues for 674 ms. Once it is done, the steady state is the same as `always`.
+- *This explains `selective`'s poor result on random data in E1.* With random access, only 354 of 1,024 MiB is huge when filling ends; the rest takes another 0.6 s. E1's measurement starts right away, so it measures half-promoted memory. After promotion has finished, `selective` on random data equals `always` (35.6 against 35.5 ns/op).
+- *Sparse data:* both handlers correctly promote nothing and run as fast as 4 KiB pages. `always` costs 56× more per touched page while filling (it zeroes 2 MiB per touch) and is 2× *slower* afterwards (27.4 against 13.3 ns/op).
+- *On GAPBS, `always` gives the same gain at every thread count.* `selective` adds a roughly constant 0.2 s per BFS trial, the serialised handler work for the new arrays. Since it does not shrink with more threads, it grows from +10% at 1 thread to 2× at 8. The single-threaded kernels of E1–E7 therefore show the handler in its best light.
+
+=== Is the goal met? Within 5% of `always`, with fewer huge pages
+
+The project's goal is a policy that performs within 5% of `always` while using fewer huge pages. We checked it on E1 (Linux 6.8), comparing `selective` with `always`.
+
+#figure(
+  table(
+    columns: 5,
+    align: (left, center, center, center, left),
+    table.header([*E1, 512 MiB*], [*Steady state `selective` / `always`*], [*Total time `selective` / `always`*], [*Huge pages saved*], [*Verdict*]),
+    [sparse (chase / hash / matrix)], [0.42 / 0.54 / 0.86], [0.09–0.13], [*100%*], [*goal met*],
+    [dense (chase / hash / matrix)],  [0.99 / 1.01 / 0.99], [2.1–4.7],   [0%],     [same as `always`],
+    [`matrix` phase],                 [1.01],               [6.3],       [0%],     [same as `always`],
+    [chase / hash phase],             [1.11 / 1.20],        [4.7–6.9],   [0%],     [missed],
+    [random (chase / hash / matrix)], [2.41 / 2.60 / 1.21], [2.5–7.0],   [0%],     [missed],
+  ),
+  caption: [Goal check on E1. Below 1 means `selective` is faster.],
+)
+
+- *The goal is met where it matters most, on sparse data.* `selective` uses no huge pages and is *faster* than `always`, which wastes 2 MiB per touched page (6 against 514 MiB of memory).
+- *On dense data, it matches `always` in the steady state,* but saves nothing, since every region is eventually dense.
+- *It never saves huge pages on dense, random or `phase` data.* `phase` only becomes sparse after filling, which is the job of `selective_reclaim` (E7).
+- *Including the filling cost, it is within 5% only on sparse data (3 of 12 cases).* Each merge costs about 1.1–1.3 ms per dense region and 2.5–6.4 ms per random region, on top of 4 KiB faults through the handler.
+- *The misses on random data come from the measurement window, not from lost huge pages* (E11). If the measurement started after promotion has finished, they would match `always`.
+
 === Takeaways for our policy
 
 + *Target huge pages; do not enable them everywhere.* On fragmented memory, asking for huge pages per region (`MADV_HUGEPAGE` with `defrag=madvise`) kept the gains, while system-wide `always` lost them and could even be 57% slower than `never`.
 + *Create huge pages based on density.* The rule "touched pages ≥ 50% of the region" (`max_ptes_none` ≤ 256) kept all the gains on dense data and avoided all the memory waste on sparse data.
-+ *Act early, but not in user space.* By default, `khugepaged` reacts in about 10 s, which is too late for short processes. Handling faults in user space is too slow for programs that allocate often (up to 36× slower). Promotion should happen in the kernel, or only for a few large, long-lived regions.
++ *Act early, but not in user space.* By default, `khugepaged` reacts in about 10 s, which is too late for short processes. Handling faults in user space is too slow for programs that allocate often (up to 36× slower) and does not scale with threads (E11). Moving the fault handling into the kernel with bpf_fault removed most of that cost (BFS 2.03× → 1.19×, E8). The next bottleneck is the promotion thread, which should be parallel or in the kernel too.
 + *Handle random access separately.* Merges failed most often there, and fragmentation made it worse.
 + *Give back unused memory.* Releasing zero parts of huge pages works without swap and brings memory use back to the 4 KiB level. Moving cold data out needs swap and a threshold of about 1 s. Accesses should be detected in the kernel (for example with DAMON), not by removing access rights from user space.
 + *Treat `fork()` specially.* Huge pages make the fork 6× faster, but double the tail latency of writes just after it.
++ *Take the allocator into account.* glibc's small allocations never get huge pages, while TCMalloc's 2 MiB-aligned spans do (E10). An allocator that reuses its memory also avoids paying the handler's cost again for every new array.
++ *Keep the density rule for sparse data, but make it cheap.* The rule only pays off on sparse data, where it saves 100% of the huge pages and is faster than `always`. Elsewhere it costs one slow fault per page until the threshold (E9), so the counting must happen in the kernel.
 + *Keep 2 MiB as the main size on x86.* Smaller mTHP sizes mainly reduce page-fault cost, and can even slow some programs down.
 
 === Next steps
 
 - Measure the access-detection cost of `selective_reclaim` separately (GUPS 1.62 → 1.12).
+- Re-run E8–E11 with the fixed `perf`, to get TLB counters on 6.17.
+- Make the E1/E2 driver wait until promotion has finished before measuring the steady state, and sweep the density thresholds (only 384/256 and 1/1 were measured).
+- Find out why PageRank slows down with TCMalloc and `selective` (E10).
 - Test a fork-aware rule on Redis, and look at `max_ptes_shared`, which none of the experiments exercised.
 - Repeat E4 and E6 on ARM (Graviton), to see whether contiguous mappings change the mTHP result.
 - Repeat E5 with background compaction on, and with fragmentation that cannot be fully undone, to be closer to a real machine.

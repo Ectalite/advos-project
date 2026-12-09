@@ -1,0 +1,64 @@
+{
+  "exp": "E8_bpf_fault",
+  "kernel": "6.17.0-bpf-fault+",
+  "name": "clean__always__gups__r2",
+  "config": "clean__always",
+  "case": "gups",
+  "rep": 2,
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+    "/sys/kernel/mm/transparent_hugepage/enabled": "always",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/use_zero_page": "0",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "inherit"
+  },
+  "fragmented": false,
+  "optin": false,
+  "redis_thp_optout": false,
+  "interpose": null,
+  "seconds": 55.7,
+  "fragmenter": null,
+  "buddy_before": {
+    "orders": [
+      10344,
+      5400,
+      3925,
+      2806,
+      1786,
+      1309,
+      1014,
+      735,
+      526,
+      612,
+      7037
+    ],
+    "free_mib": 31026,
+    "free_in_2m_blocks_mib": 29372
+  },
+  "vmstat_delta": {
+    "thp_fault_alloc": 4095,
+    "thp_collapse_alloc": 13,
+    "thp_scan_exceed_none_pte": 5
+  },
+  "metrics": {
+    "rc": 0,
+    "table_gib": 8,
+    "init_s": 2.714,
+    "update_s": 52.983,
+    "gups": 0.02027,
+    "max_anon_huge_kib": 8386560,
+    "max_rss_kib": 8389680,
+    "perf": {}
+  }
+}

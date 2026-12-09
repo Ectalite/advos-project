@@ -1,0 +1,17 @@
+NO signalling readyness to /tmp/alloctest-bench.ready
+/home/advos2026-1/benchmarks/vmitosis-workloads/bin/bench_gups_st_dyn 8 
+prog_argv[0]=/home/advos2026-1/benchmarks/vmitosis-workloads/bin/bench_gups_st_dyn
+prog_argv[1]=8
+<benchmark exec="/home/advos2026-1/benchmarks/vmitosis-workloads/bin/bench_gups_st_dyn">
+<config>
+  <openmp>off</openmp>  <memsize>1G <memsize>  <hugetlb>0</hugetlb>
+  <data>0</data>  <pte>0</pte>  <run>0</run>
+  <interference>0</interference>
+</config>
+<run>
+<gups tablesize="8589934592"></gups>
+<gups table="0x121f00000000" tablesize="1073741824"></gups>
+</run>
+Took: 67.18446744073709551500
+Took: 67.18446744073709551500
+</benchmark>

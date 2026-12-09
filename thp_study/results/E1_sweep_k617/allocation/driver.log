@@ -1,0 +1,402 @@
+[1;33m[evaluation] WARN[0m: Managed run changes host THP settings temporarily; other applications are affected
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/never/1/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer/0/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/always/0/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/madvise/0/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/never/0/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer+madvise/0/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/madvise/0/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer/1/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/always/1/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/never/1/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/madvise/1/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/madvise/0/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer/1/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/madvise/1/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/never/0/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer+madvise/0/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/madvise/1/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer+madvise/0/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/always/0/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/always/1/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer+madvise/0/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/always/0/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer+madvise/0/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer+madvise/0/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer/0/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/always/1/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/madvise/0/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/never/1/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/always/0/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/madvise/0/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer+madvise/1/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer+madvise/1/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/never/0/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/never/0/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/madvise/0/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer+madvise/1/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/always/0/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer/1/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/never/0/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/madvise/1/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/always/0/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer/0/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/madvise/1/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/madvise/0/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer/0/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/always/1/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/never/0/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer+madvise/0/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/madvise/0/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/never/1/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/always/1/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer+madvise/0/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/madvise/0/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer/1/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer/1/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/never/0/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer/1/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer+madvise/0/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer/1/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer+madvise/1/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/madvise/1/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer+madvise/1/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/never/0/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer/1/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/always/1/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/always/0/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer+madvise/0/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer/0/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/never/1/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer+madvise/1/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/madvise/1/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer+madvise/1/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/never/0/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/madvise/1/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/always/0/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer/1/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer+madvise/1/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/always/1/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/never/1/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/never/1/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/madvise/0/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer/0/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/always/1/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/never/0/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/madvise/1/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer/1/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer+madvise/1/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer/0/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/defer/0/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/always/1/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer/0/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/never/1/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer+madvise/1/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/always/0/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/always/0/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/always/1/0, repetition 5/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/never/1/0, repetition 2/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: disabled/churn/glibc/madvise/1/0, repetition 1/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/defer/0/0, repetition 3/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: allocation: always/churn/glibc/never/1/0, repetition 4/5, 10 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[allocation] OK[0m: Sample complete
+[1;34m[evaluation] INFO[0m: Reports: /home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/thp_study/results/E1_sweep_k617/allocation/20261208T145731.578165Z-12607

@@ -1,0 +1,76 @@
+{
+  "exp": "E8_bpf_fault",
+  "kernel": "6.17.0-bpf-fault+",
+  "name": "frag__madvise_optin__madvise__gups__r0",
+  "config": "frag__madvise_optin__madvise",
+  "case": "gups",
+  "rep": 0,
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+    "/sys/kernel/mm/transparent_hugepage/enabled": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/use_zero_page": "0",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "inherit"
+  },
+  "fragmented": true,
+  "optin": true,
+  "redis_thp_optout": false,
+  "interpose": null,
+  "seconds": 52.0,
+  "fragmenter": {
+    "held_kib": 15911480,
+    "freed_kib": 15911480,
+    "thp_grabbed_kib": 190464,
+    "free_in_2m_blocks_kib_after": 10240
+  },
+  "buddy_before": {
+    "orders": [
+      3974487,
+      1941,
+      221,
+      411,
+      162,
+      82,
+      58,
+      28,
+      4,
+      1,
+      2
+    ],
+    "free_mib": 15620,
+    "free_in_2m_blocks_mib": 10
+  },
+  "vmstat_delta": {
+    "pgmigrate_success": 1176533,
+    "pgmigrate_fail": 188,
+    "compact_migrate_scanned": 2636268,
+    "compact_free_scanned": 4136075,
+    "compact_isolated": 2362144,
+    "compact_stall": 4363,
+    "compact_fail": 437,
+    "compact_success": 3926,
+    "thp_fault_alloc": 3957,
+    "thp_fault_fallback": 138
+  },
+  "metrics": {
+    "rc": 0,
+    "table_gib": 8,
+    "init_s": 5.426,
+    "update_s": 46.607,
+    "gups": 0.02304,
+    "max_anon_huge_kib": 8103936,
+    "max_rss_kib": 8389656,
+    "perf": {}
+  }
+}

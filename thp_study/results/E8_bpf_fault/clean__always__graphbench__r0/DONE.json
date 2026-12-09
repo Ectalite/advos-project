@@ -1,0 +1,85 @@
+{
+  "exp": "E8_bpf_fault",
+  "kernel": "6.17.0-bpf-fault+",
+  "name": "clean__always__graphbench__r0",
+  "config": "clean__always",
+  "case": "graphbench",
+  "rep": 0,
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+    "/sys/kernel/mm/transparent_hugepage/enabled": "always",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/use_zero_page": "0",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "inherit"
+  },
+  "fragmented": false,
+  "optin": false,
+  "redis_thp_optout": false,
+  "interpose": null,
+  "seconds": 85.9,
+  "fragmenter": null,
+  "buddy_before": {
+    "orders": [
+      5036,
+      2865,
+      1601,
+      1065,
+      642,
+      379,
+      199,
+      128,
+      101,
+      206,
+      7641
+    ],
+    "free_mib": 31379,
+    "free_in_2m_blocks_mib": 30976
+  },
+  "vmstat_delta": {
+    "thp_fault_alloc": 36010,
+    "thp_collapse_alloc": 37,
+    "thp_deferred_split_page": 1,
+    "thp_split_pmd": 1
+  },
+  "metrics": {
+    "quotes": {
+      "rc": 0,
+      "seconds": 17.125,
+      "max_anon_huge_kib": 7450624,
+      "max_rss_kib": 7954836,
+      "perf": {},
+      "epoch_s": [
+        2.708,
+        2.739,
+        2.723,
+        2.652
+      ],
+      "steady_epoch_s": 2.723
+    },
+    "algoreas": {
+      "rc": 0,
+      "seconds": 68.728,
+      "max_anon_huge_kib": 942080,
+      "max_rss_kib": 3729304,
+      "perf": {},
+      "epoch_s": [
+        1.036,
+        1.032,
+        1.03
+      ],
+      "steady_epoch_s": 1.032
+    },
+    "rc": 0
+  }
+}

@@ -1,0 +1,9 @@
+/home/advos2026-1/gb-env/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[INFO] Loading cached processed data: gb-data/algoreas/topological_order/processed/topologicalorder_16_easy_train.pt
+[INFO] Loading cached processed data: gb-data/algoreas/topological_order/processed/topologicalorder_128_easy_test.pt
+dataset topologicalorder_easy: 20000 graphs, 320000 nodes, 20000 with synthetic features, load 71.9s
+epoch 0 6.002s
+epoch 1 5.973s
+epoch 2 5.982s
+maxrss_MiB 3651

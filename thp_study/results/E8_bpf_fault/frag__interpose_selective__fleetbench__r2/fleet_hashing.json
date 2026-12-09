@@ -1,0 +1,91 @@
+{
+  "context": {
+    "date": "2026-12-08T20:39:39+00:00",
+    "host_name": "advos2026-1-2406-117",
+    "executable": "/home/advos2026-1/benchmarks/fleetbench/bazel-bin/fleetbench/hashing/hashing_benchmark",
+    "num_cpus": 16,
+    "mhz_per_cpu": 2200,
+    "cpu_scaling_enabled": false,
+    "aslr_enabled": true,
+    "caches": [
+      {
+        "type": "Data",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 1
+      },
+      {
+        "type": "Instruction",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 1
+      },
+      {
+        "type": "Unified",
+        "level": 2,
+        "size": 4194304,
+        "num_sharing": 1
+      },
+      {
+        "type": "Unified",
+        "level": 3,
+        "size": 16777216,
+        "num_sharing": 16
+      }
+    ],
+    "load_avg": [1.48877,1.97461,2.10889],
+    "library_version": "1.9.5",
+    "library_build_type": "release",
+    "json_schema_version": 1
+  },
+  "benchmarks": [
+    {
+      "name": "BM_HASHING_Extendcrc32cinternal_Fleet_Mixed",
+      "family_index": 0,
+      "per_family_instance_index": 0,
+      "run_name": "BM_HASHING_Extendcrc32cinternal_Fleet_Mixed",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 29276143200,
+      "real_time": 4.7972204147449189e-02,
+      "cpu_time": 4.7968449409688634e-02,
+      "time_unit": "ns",
+      "bytes_per_cycle": 9.4763562765873459e+00,
+      "bytes_per_second": 2.0847036172864502e+10
+    },
+    {
+      "name": "BM_HASHING_Computecrc32c_Fleet_Mixed",
+      "family_index": 1,
+      "per_family_instance_index": 0,
+      "run_name": "BM_HASHING_Computecrc32c_Fleet_Mixed",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 9017294900,
+      "real_time": 1.5519917914476811e-01,
+      "cpu_time": 1.5518647571346481e-01,
+      "time_unit": "ns",
+      "bytes_per_cycle": 2.9291606407827260e+00,
+      "bytes_per_second": 6.4438604936579189e+09
+    },
+    {
+      "name": "BM_HASHING_Combine_contiguous_Fleet_Mixed",
+      "family_index": 2,
+      "per_family_instance_index": 0,
+      "run_name": "BM_HASHING_Combine_contiguous_Fleet_Mixed",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 12086130600,
+      "real_time": 1.1591430582538068e-01,
+      "cpu_time": 1.1591352479676174e-01,
+      "time_unit": "ns",
+      "bytes_per_cycle": 3.9215968752454384e+00,
+      "bytes_per_second": 8.6271209658524399e+09
+    }
+  ]
+}

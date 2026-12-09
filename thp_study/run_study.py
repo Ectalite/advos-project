@@ -300,7 +300,61 @@ def e7() -> None:
             timeline(f"chase_{pattern}_wait{wait}_{policy}", "chase", policy, pattern, wait, 3000)
 
 
-EXPERIMENTS = {"E1": e1, "E2": e2, "E3": e3, "E4": e4, "E7": e7}
+TCMALLOC_LIB = Path.home() / "benchmarks/tcmalloc/libtcmalloc.so"   # Google TCMalloc, shared (see run_external.py)
+
+
+def e10() -> None:
+    """Allocators: glibc malloc vs Google TCMalloc on the allocation workload, identical THP settings."""
+    if not TCMALLOC_LIB.exists():
+        raise RuntimeError(f"{TCMALLOC_LIB} missing")
+    for regions in ("256", "1024"):            # 512 MiB / 2 GiB live-object budget
+        run_config("E10_alloc", f"regions_{regions}", dict(KH_DEFAULT),
+                   ["--regions", regions, "--iterations", ITER, "--repetitions", str(REPS),
+                    "--policy", "disabled", "always", "--defrag_schemes", "always", "--use_zero_page", "0",
+                    "--allocator", "glibc", "tcmalloc", "--tcmalloc", str(TCMALLOC_LIB)], ["allocation"])
+
+
+def e11() -> None:
+    """Threads: pop_bench (1 GiB, dense / random / sparse first touch from 1-8 threads) under 4 KiB pages,
+    kernel THP=always, the userfaultfd handler (selective) and, on the bpf_fault kernel, its bpf port.
+    Reports population cost per page, steady random-read cost, huge-page coverage and settle_ms (how long
+    asynchronous promotions keep running after population = collapse latency)."""
+    out = RESULTS / f"E11_threads{'_' + KERNEL_TAG if KERNEL_TAG else ''}"
+    out.mkdir(parents = True, exist_ok = True)
+    csv_path = out / "pop_bench.csv"
+    pop = ROOT / "build/interpose/bpf/pop_bench"
+    libs = {"selective": ROOT / "build/interpose/libthp_interpose.so",
+            "bpf": ROOT / "build/interpose/libthp_interpose_bpf.so"}
+    modes = ["none", "always", "selective"] + (["bpf"] if "bpf-fault" in os.uname().release else [])
+    uffd = Path("/proc/sys/vm/unprivileged_userfaultfd")
+    uffd_before = read(uffd)
+    write(uffd, "1")
+    rows = ["mode,pattern,threads,rep,populate_ns_per_page,steady_ns_per_op,anon_huge_MiB,huge_at_pop_MiB,settle_ms,rc"]
+    try:
+        for rep in range(3):
+            for mode in modes:
+                write(THP / "enabled", "always" if mode == "always" else "madvise")
+                write(THP / "defrag", "madvise")
+                for pattern in ("dense", "random", "sparse"):
+                    for threads in (1, 2, 4, 8):
+                        env = {k: v for k, v in os.environ.items() if k not in ("LD_PRELOAD", "THP_INTERPOSE_POLICY")}
+                        if mode in libs:
+                            env.update(LD_PRELOAD = str(libs[mode]), THP_INTERPOSE_POLICY = mode)
+                        child = subprocess.run(["taskset", "-c", f"4-{3 + threads}", str(pop), "1024", pattern,
+                                                str(threads), "1000", "10000"], env = env, capture_output = True,
+                                               text = True, timeout = 600)
+                        f = dict(kv.split("=", 1) for kv in child.stdout.split() if "=" in kv)
+                        rows.append(",".join([mode, pattern, str(threads), str(rep)] +
+                                             [f.get(k, "") for k in ("populate_ns_per_page", "steady_ns_per_op",
+                                                                     "anon_huge_MiB", "huge_at_pop_MiB", "settle_ms")] +
+                                             [str(child.returncode)]))
+                        csv_path.write_text("\n".join(rows) + "\n")
+            log(f"E11_threads: rep {rep + 1}/3 done ({len(rows) - 1} rows) -> {csv_path.relative_to(ROOT)}")
+    finally:
+        write(uffd, uffd_before)
+
+
+EXPERIMENTS = {"E1": e1, "E2": e2, "E3": e3, "E4": e4, "E7": e7, "E10": e10, "E11": e11}
 
 
 def main() -> int:
