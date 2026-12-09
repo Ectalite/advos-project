@@ -1,0 +1,32 @@
+# Patch INFO:
+# Patched original boundary checks to allow zero thresholds
+# Zero disables one promotion trigger, allowing density-only,
+# run-only and combined policies. Both thresholds cannot be zero
+
+--- a/src/thp_handler.c
++++ b/src/thp_handler.c
+@@ -129,9 +129,10 @@
+             ++handler->stats.distinct_pages;
+     }
+ 
++    // Zero disables one trigger; at least one must remain enabled.
+     // The mutex makes the state transition and queue publication atomic to the worker.
+-    if (failure == 0 && (region->touched_count >= THP_DENSITY_THRESHOLD_PAGES ||
+-                         region->max_contiguous_run >= THP_RUN_THRESHOLD_PAGES))
++    if (failure == 0 && ((THP_DENSITY_THRESHOLD_PAGES != 0 && region->touched_count >= THP_DENSITY_THRESHOLD_PAGES) ||
++                         (THP_RUN_THRESHOLD_PAGES != 0 && region->max_contiguous_run >= THP_RUN_THRESHOLD_PAGES)))
+     {
+         region->state = THP_UNREGISTERING;
+         range.start = (uintptr_t)container->base + region_index * container->region_bytes;
+@@ -304,8 +305,9 @@
+     int failure;
+ 
+     if (output == NULL || *output != NULL || container == NULL ||
+-        THP_DENSITY_THRESHOLD_PAGES == 0 || THP_DENSITY_THRESHOLD_PAGES > container->region_bytes / container->base_page_bytes ||
+-        THP_RUN_THRESHOLD_PAGES == 0 || THP_RUN_THRESHOLD_PAGES > container->region_bytes / container->base_page_bytes)
++        (THP_DENSITY_THRESHOLD_PAGES == 0 && THP_RUN_THRESHOLD_PAGES == 0) ||
++        THP_DENSITY_THRESHOLD_PAGES > container->region_bytes / container->base_page_bytes ||
++        THP_RUN_THRESHOLD_PAGES > container->region_bytes / container->base_page_bytes)
+     {
+         errno = EINVAL;
+         return -1;
