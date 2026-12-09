@@ -49,6 +49,9 @@ def main() -> int:
     """
     # These settings are flat; local values replace complete lists or scalar defaults.
     config = load_configuration()
+    # Host settings written by the managed supervisor for every sample (as in the study's E2/E3).
+    config.setdefault("defrag_scheme", "always")
+    config.setdefault("use_zero_page", 0)
     parser = argparse.ArgumentParser(description = __doc__)
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--plan", action = "store_true")
@@ -62,6 +65,8 @@ def main() -> int:
     parser.add_argument("--timings", nargs = "+", choices = ("overlap", "settled"))
     parser.add_argument("--trigger-modes", nargs = "+", choices = ("density", "run", "both"))
     parser.add_argument("--reference-policies", nargs = "*", choices = policy_names)
+    parser.add_argument("--references-only", action = "store_true",
+                        help = "schedule only the reference policies (no selective threshold pairs)")
     parser.add_argument("--thresholds", nargs = "+", type = int)
     parser.add_argument("--partial-pages", nargs = "+", type = int)
     for name in ("regions", "iterations", "repetitions", "seed", "wait-ms", "collapse-retries", "cpu"):
@@ -107,6 +112,8 @@ def main() -> int:
         any(type(value) is not int or not 0 <= value <= pages_per_region for value in pair) or
         pair == [0, 0] for pair in references):
         parser.error("reference_thresholds must contain enabled density/run pairs")
+    if config["defrag_scheme"] not in ("always", "defer", "defer+madvise", "madvise", "never") or config["use_zero_page"] not in (0, 1):
+        parser.error("Invalid defrag_scheme or use_zero_page")
     if config["environment"] not in ("observe", "managed") or type(config["enable_userfaultfd"]) is not bool:
         parser.error("Invalid environment configuration")
     if config["environment"] == "observe" and config["enable_userfaultfd"]:
@@ -125,7 +132,7 @@ def main() -> int:
             pairs.add((0, threshold))
     if "both" in config["trigger_modes"]:
         pairs.update(itertools.product(config["thresholds"], repeat = 2))
-    policies = [("selective", density, run) for density, run in sorted(pairs)]
+    policies = [] if args.references_only else [("selective", density, run) for density, run in sorted(pairs)]
     policies.extend((policy, 0, 0) for policy in config["reference_policies"])
     schedule = []
     # Baselines run once per pattern/timing/repetition, not once per threshold pair.
@@ -185,7 +192,9 @@ def main() -> int:
         if config["environment"] == "managed":
             log(module_name, "WARN", "Managed mode temporarily changes host THP settings and affects other applications")
             # Authenticate with the terminal before attaching pipes to the supervisor.
-            subprocess.run(["sudo", "-v"], check = True)
+            # NOPASSWD hosts may still refuse `sudo -v` (verifypw=all); probe non-interactively first.
+            if subprocess.run(["sudo", "-n", "true"], capture_output = True).returncode != 0:
+                subprocess.run(["sudo", "-v"], check = True)
             supervisor = subprocess.Popen(["sudo", "-n", sys.executable, "-I", "-B",
                                            str(source / "scripts/evaluation/environment.py")],
                                           stdin = subprocess.PIPE, stdout = subprocess.PIPE, text = True)
@@ -193,7 +202,11 @@ def main() -> int:
                 raise RuntimeError("Environment supervisor did not become ready")
         for sample in schedule:
             if supervisor is not None:
+                # environment.py requires every key it writes; defrag and zero page are fixed per run.
                 supervisor.stdin.write(json.dumps({"policy": sample["policy"],
+                                                   "defrag_scheme": config["defrag_scheme"],
+                                                   "use_zero_page": config["use_zero_page"],
+                                                   "shrink_underused": 0,
                                                    "enable_userfaultfd": config["enable_userfaultfd"]}) + "\n")
                 supervisor.stdin.flush()
                 reply = supervisor_reply(supervisor)
