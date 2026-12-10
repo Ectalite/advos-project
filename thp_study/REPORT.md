@@ -1,9 +1,9 @@
 # Transparent Huge Pages — impact study on the CS477 THP benchmarks
 
-**Run dates:** 2026-12-07 (6.8) and 2026-12-08 (6.17) · **Host:** Intel Xeon Platinum 8276L (16 vCPU), 31 GiB RAM, no swap, Linux 6.8.0-149-generic; findings 10–13 on `6.17.0-bpf-fault+`
-**Samples:** 4,363, all `ok` (E1 2,500 · E2 360 · E3 288 · E4 405 · E5 440 · E7 370), plus **E6:** 438 runs of external benchmarks, all `ok` (3 re-run after an interposer fix, see finding 9). On 6.17: **E8** 150, **E9** 60, **E10** 48 external runs + 40 allocation samples, **E11** 36 external runs + 144 `pop_bench` runs, all `ok` (3 E8 runs re-run, finding 10), and the K617 repeat of E1–E4. Every sample is a fresh process pinned to CPU 3.
+**Run dates:** 2026-12-07 (6.8), 2026-12-08/09 (6.17) and 2026-12-09 (7.3) · **Host:** KVM guest, Intel Xeon Platinum 8276L (16 vCPU), 31 GiB RAM, no swap, Linux 6.8.0-149-generic; findings 10–13 on `6.17.0-bpf-fault+`, findings 15–16 on mainline `7.3.8` (no bpf_fault)
+**Samples:** 4,363, all `ok` (E1 2,500 · E2 360 · E3 288 · E4 405 · E5 440 · E7 370), plus **E6:** 438 runs of external benchmarks, all `ok` (3 re-run after an interposer fix, see finding 9). On 6.17: **E8** 150, **E9** 60, **E10** 48 external runs + 40 allocation samples, **E11** 36 external runs + 144 `pop_bench` runs, all `ok` (3 E8 runs re-run, finding 10), and the K617 repeat of E1–E4, plus **E8perf** (75 runs, E8's clean subset re-run with `perf`). On 7.3: the K73 repeat of E1, E3 and E4 and **K73ext** (60 external runs), and **E12** (khugepaged collapse to mTHP sizes, 336 samples), all `ok`. Every sample is a fresh process pinned to CPU 3.
 **Passes:** 5 independent passes per configuration (3 for E3), in a shuffled schedule.
-**Reproduce:** `python3 thp_study/run_study.py [E1 E2 E3 E4]` and `python3 thp_study/run_fragmented.py` (E5) and `python3 thp_study/run_study.py E7` (reclaim; creates and removes a temporary swap file), and `python3 thp_study/run_external.py` (E6; `E6_SET=interpose` for the handler runs, after `make -C src/interpose`), then `../.venv-thp/bin/python thp_study/analyze.py`, `thp_study/summarize_e5.py` and `thp_study/summarize_e6.py`. On 6.17: `E6_SET=bpf617|eager617|alloc617|threads617 E6_EXP=E8_bpf_fault|E9_eager|E10_external|E11_external python3 thp_study/run_external.py`, `python3 thp_study/run_study.py E10 E11`, `compare_kernels.py` and `verdict.py`; how to run the handler on any program is in [EXTERNAL_HANDLER_HOWTO.md](EXTERNAL_HANDLER_HOWTO.md).
+**Reproduce:** `python3 thp_study/run_study.py [E1 E2 E3 E4]` and `python3 thp_study/run_fragmented.py` (E5) and `python3 thp_study/run_study.py E7` (reclaim; creates and removes a temporary swap file), and `python3 thp_study/run_external.py` (E6; `E6_SET=interpose` for the handler runs, after `make -C src/interpose`), then `../.venv-thp/bin/python thp_study/analyze.py`, `thp_study/summarize_e5.py` and `thp_study/summarize_e6.py`. On 6.17: `E6_SET=bpf617|eager617|alloc617|threads617 E6_EXP=E8_bpf_fault|E9_eager|E10_external|E11_external python3 thp_study/run_external.py`, `python3 thp_study/run_study.py E10 E11`, `compare_kernels.py` and `verdict.py`. On 7.3: `STUDY_KERNEL_TAG=k73 run_study.py E4 E3 E1`, `E6_SET=k73 E6_EXP=K73ext_clean run_external.py`, `compare_kernels.py k73 7.3 k617 6.17 K73ext E8perf` (and `k73 7.3 "" 6.8 K73ext E6`); how to run the handler on any program is in [EXTERNAL_HANDLER_HOWTO.md](EXTERNAL_HANDLER_HOWTO.md).
 The progress log is in [PROGRESS.md](PROGRESS.md), raw per-sample data in [data/samples.csv](data/samples.csv), and plots in [plots/](plots/).
 
 ## TL;DR
@@ -11,7 +11,7 @@ The progress log is in [PROGRESS.md](PROGRESS.md), raw per-sample data in [data/
 | THP setting | Impact on these benchmarks |
 |---|---|
 | **`enabled`** (`never` → `always`) | **Large.** Steady state is 7–43% faster and population 36–48% faster on dense and random patterns. On sparse patterns it is a **disaster**: RSS grows ~88× (5.8 → 514 MiB) and population is ~60× slower. |
-| **`use_zero_page`** | Matters **only for read-before-write code** (`hash`). With `=1` and dense data there are no THPs at all: runtime 1.4–1.7× worse. With sparse data it gives a **25× win**, because a read maps the huge zero page and avoids zeroing 2 MiB. No effect on matrix or chase. |
+| **`use_zero_page`** | Matters **only for read-before-write code** (`hash`), and **only on 6.8**. There, with `=1` and dense data there are no THPs at all: runtime 1.4–1.7× worse; with sparse data it gives a **25× win**, because a read maps the huge zero page and avoids zeroing 2 MiB. **From 6.17 on, the write after the read allocates a real THP, so `=1` behaves like `=0`** (finding 15). No effect on matrix or chase. |
 | **`defrag`** (5 modes) | **Unfragmented (E1): no measurable effect**, everything within ±5%. **Fragmented memory (E5): it decides whether you get huge pages at all.** `always` / `madvise` / `defer+madvise` compact directly and keep ~95% THP coverage, at +70–90% population cost. `defer` and `never` fall back to 4 KiB pages (≤ 1% THP), so the steady state drops to the 4 KiB baseline (chase random +22–26% vs clean memory). `selective` (`MADV_COLLAPSE`) ignores `defrag` and always compacts. |
 | **khugepaged** `scan_sleep_millisecs` / `pages_to_scan` | **Controls whether `khugepaged` ever helps.** With defaults (10 s / 4096) nothing is collapsed within 3 s. At 100 ms / 65536 the full 512 MiB is collapsed, and chase gets 18% faster. |
 | **khugepaged `max_ptes_none`** | **The bloat valve.** At 511 (default) sparse regions are collapsed: RSS 5.8 → 514 MiB, and sparse chase gets *slower* (50 → 91 ns/op). At ≤ 256 sparse regions are left alone, and dense or phase regions are still collapsed. |
@@ -25,6 +25,8 @@ The progress log is in [PROGRESS.md](PROGRESS.md), raw per-sample data in [data/
 | **Handler without its policy** (E9) | Promoting on the first fault makes userfaultfd almost as cheap as bpf (BFS 1.22×), but up to 91% of the early collapses fail (Redis keeps 0.6 of 3.1 GiB huge). The policy's cost is the 384 userfaultfd faults it waits for; its value is the sparse case only (finding 11). |
 | **Allocator** (E10) | glibc gets no huge pages from small-object churn even with `always`; TCMalloc does (population −37–43%, 150× fewer faults). With TCMalloc, the handler's BFS penalty disappears (0.91×), since reserved ranges are reused (finding 12). |
 | **Threads** (E11) | The userfaultfd handler serializes first touches: population speeds up 1.6× from 1 to 8 threads vs 7–11× for the kernel and ~10× for bpf. GAPBS BFS overhead is a fixed ~0.2 s per trial, i.e. +10% at 1 thread, 2× at 8 (finding 13). |
+| **Newest kernel** (7.3.8, finding 15) | Same as 6.17 within noise on every external benchmark and every handler counter (0.95–1.05); population 3–10% faster. Nothing in 6.18–7.3 changes our conclusions. The large kernel effects are all between 6.8 and 6.17: baselines 0–22% faster and the `use_zero_page` change. |
+| **khugepaged → mTHP** (new in 7.2, E12) | Works, and bounds the bloat: sparse RSS 5 MiB → 17 / 65 / 257 MiB at 16 / 64 / 256 kB, vs 513 MiB at 2 MiB; `partial` data is not inflated at all below 2 MiB. But on this Intel CPU it gives no speedup, and khugepaged **retries the collapse of already-collapsed mTHP folios on every scan** (~22,000 aborted attempts/s, ~44% of a CPU at 100 ms scans; each one takes `mmap_lock` for writing and flushes the 2 MiB range), which makes dense matrix 17% *slower* at 16–64 kB. If 2 MiB is also enabled, it wins and the mTHP size is never used (finding 16). |
 | **Goal: within 5% of `always` with fewer huge pages** | Met on sparse data (100% fewer huge pages, faster than `always`); dense = `always` with no saving; random misses only because promotion finishes ~0.6 s after population. End-to-end within 5%: 3 of 12 (finding 14). |
 
 ## What was run
@@ -100,6 +102,7 @@ Results at 512 MiB, `defrag=always`, `use_zero_page=0`, median of 5 passes:
 `hash.c::_prepare` **reads** a slot before writing it, so the first fault on each region is a *read* fault:
 - **`use_zero_page=1`:** that read maps the huge zero page. The following write splits it (E1 hash recorded 25,646 `thp_split_pmd` events) and falls back to 4 KiB pages, so `always` gives **no THP**. Dense, random and phase runs are 1.4–1.7× slower. Sparse runs are **25× faster**, because no 2 MiB zeroing happens.
 - **`use_zero_page=0`:** the read fault allocates a real THP.
+- **Kernel-dependent (finding 15):** this is 6.8 behaviour. On 6.17 and 7.3 the write to the huge zero page allocates a new THP instead of splitting (E1 hash: 223–261 `thp_split_pmd` instead of 25,646, twice the `thp_fault_alloc`). `use_zero_page=1` then gives 512 MiB of THP and the same runtime as `=0` on every pattern: the dense penalty and the sparse win both disappear.
 
 matrix and chase write first, so they are unaffected (±4%).
 
@@ -365,12 +368,12 @@ All values are the median over repetitions divided by `clean__never`. Times belo
 bpf_fault is a patched Linux 6.17, so E8 ran on `6.17.0-bpf-fault+`, on the same machine, with the same binaries and settings. Every problem found while installing it is in [BPF_FAULT_INSTALL_NOTES.md](BPF_FAULT_INSTALL_NOTES.md). Three of them affect the results:
 - **`MADV_COLLAPSE` behaves differently on 6.17:** it returns EAGAIN while a region is still being written. Both handlers now sleep 1 ms and retry (`collapse_backoffs`), so E8's `selective` differs slightly from E6's.
 - **fleetbench deadlocked under bpf.** The BPF object was loaded lazily, inside TCMalloc's `mprotect` while TCMalloc held its page-heap lock, and libbpf's `calloc` re-entered TCMalloc. Fixed: the library now loads the program in its constructor. The 2 affected runs were re-run.
-- **No dTLB data on 6.17:** Ubuntu's `perf` wrapper refuses to run on a kernel without its own linux-tools package, so `perf` recorded nothing in E8–E11. The project's own C workloads read the counters directly and still have them (E10, finding 12). `run_external.py` now falls back to the installed 6.8 `perf` binary, which counts these events correctly on 6.17 (tested), so future runs have the columns; E8–E11 would need a re-run to get them.
+- **No dTLB data on 6.17:** Ubuntu's `perf` wrapper refuses to run on a kernel without its own linux-tools package, so `perf` recorded nothing in E8–E11. The project's own C workloads read the counters directly and still have them (E10, finding 12). `run_external.py` now falls back to the installed 6.8 `perf` binary, which counts these events correctly on 6.17 (tested), so future runs have the columns. E8's clean subset was re-run with it (**E8perf**, 75 runs, [E8perf_SUMMARY.md](E8perf_SUMMARY.md)); E9–E11 still have none.
 
 **Kernel check (K617, [KERNEL_617_COMPARISON.md](KERNEL_617_COMPARISON.md)).** E1–E4 and the E6 configurations were repeated on 6.17 before comparing backends:
 - **Project workloads:** steady state is 3–14% faster on 6.17 (geomean per experiment and policy). Most of that is within the same-kernel noise band (5–95%: 0.98–1.12). There are two real outliers:
-  - E3 matrix · phase under khugepaged: 3.5× slower;
-  - `hash` with `use_zero_page=1`: 2× slower, but 6.17 now gives it huge pages (0 → 512 MiB).
+  - E3 matrix · phase: 3.5× slower. *Corrected after the 7.3 run (finding 15):* this is not a kernel effect. Phase/matrix steady time is bimodal on every kernel and policy (about 570 or about 2,030 ns/op per sample, even under `disabled`), so with 6 samples the median flips between the two modes.
+  - `hash` with `use_zero_page=1`: 2× slower on sparse data, because 6.17 now gives it huge pages (0 → 512 MiB). This is a real kernel change (finding 15).
 - **External benchmarks:** the baselines are 0–13% faster. `selective` gains more (GAPBS 1.31×, GraphSAGE 1.7×), probably from the EAGAIN backoff above. On fragmented memory, `always` without opt-in now gets far more huge pages (GUPS 222 → 2,234 MiB).
 - **Conclusion:** comparisons stay within one kernel. E8–E11 are compared only with each other.
 
@@ -395,6 +398,22 @@ bpf_fault is a patched Linux 6.17, so E8 ran on `6.17.0-bpf-fault+`, on the same
 - **On fragmented memory bpf loses more coverage than `selective`** (GUPS 6.2 vs 7.7 GiB, 988 vs 254 failed regions). Its faults arrive faster than the promotion thread can compact. This is a hypothesis: the queue length was not recorded.
 - **Neither handler beats `madvise` + opt-in**, which matches or beats them everywhere at zero cost. The handler's distinctive value is the sparse case, where it avoids the bloat (finding 11, finding 13).
 - **Handler counters:** every TCMalloc reservation was adopted in fleetbench (13 of 13), with 0 container creation failures.
+
+**TLB and faults on 6.17 (E8perf: E8's clean subset re-run with `perf`, [E8perf_SUMMARY.md](E8perf_SUMMARY.md)).** dTLB miss % is whole-process, user + kernel; faults are a ratio vs `never`:
+
+| config | GUPS dTLB % | GraphSAGE dTLB % (faults) | Redis dTLB % (faults) | fleetbench dTLB % (faults) |
+|---|---|---|---|---|
+| `never` | 32.5 | 0.137 (1) | 0.091 (1) | 0.443 (1) |
+| `always` | 21.7 | 0.045 (0.05) | 0.047 (0.04) | 0.107 (0.01) |
+| `madvise` + opt-in | 22.2 | 0.056 (0.03) | 0.046 (0.05) | 0.436 (1.00) |
+| `selective` (userfaultfd) | 22.4 | **0.703** (1.30) | 0.111 (0.75) | 0.310 (0.56) |
+| `bpf` (bpf_fault) | **20.8** | 0.145 (1.30) | 0.056 (0.54) | 0.282 (0.60) |
+
+- Where the data is long-lived (GUPS), both handlers get the same TLB benefit as `always`.
+- On GraphSAGE `selective` has **5× the dTLB miss rate of `never`**. This fits the handler's churn: the interposer's own per-allocation containers and the `mprotect`/collapse traffic around them (47k promotions per run). With bpf the rate is back at `never`'s level.
+- On Redis `bpf` is close to `always`; `selective` stays slightly worse than `never`.
+- Both handlers keep 4 KiB first-touch faults (0.5–1.3× `never`), as designed: they promote after the touches.
+- GAPBS is left out: its whole-process dTLB rate varies 0.04–13% between repetitions of the same configuration, because of the VM's nested paging (finding 15).
 
 ### 11. The handler without its policy: promote every touched region (E9)
 
@@ -508,6 +527,90 @@ The project's goal is "performance within 5% of always-THP, with fewer huge page
 - **End-to-end it is within 5% only on sparse data (3 of 12).** The one-time cost is the collapse: about **1.1–1.3 ms per dense region** and 2.5–6.4 ms per random region (E2). That is paid on top of 4 KiB faults through the handler.
 - **The random-pattern misses are a measurement-window effect, not lost coverage.** Promotions finish ~0.6 s after population (finding 13). A steady phase that starts after they settle would turn these into "matches `always`". The E1/E2 driver has no such wait; `--min-steady-ms` (finding 8) extends the steady phase but does not delay its start.
 
+### 15. The newest kernel: 7.3.8 (K73)
+
+**Why.** Six releases separate 6.17 from the current stable kernel (7.3.8, 2026-12-06). According to the KernelNewbies release notes (not checked against the source), several of them touch THP: a persistent huge zero folio (6.18), khugepaged scan changes (7.1), khugepaged collapse to mTHP sizes (7.2) and a new userfaultfd registration mode (7.3). No BPF fault hook has been merged, so bpf_fault cannot run there.
+
+**What ran.** Mainline 7.3.8 built from the 6.17 config without bpf_fault (`~/benchmarks/pipeline9_k73_build.sh`), same machine, binaries and settings:
+- E4, E3 and E1 tagged `k73`;
+- the clean external configurations `never`, `always`, `madvise` + opt-in and the userfaultfd `selective` handler (K73ext, 60 runs, [K73ext_SUMMARY.md](K73ext_SUMMARY.md));
+- the handler's `interpose_test` passed unchanged (0 failures).
+
+The comparisons are in [KERNEL_K73_vs_K617_COMPARISON.md](KERNEL_K73_vs_K617_COMPARISON.md) (reference: K617 and E8perf, which has `perf` data on 6.17) and [KERNEL_K73_vs_K68_COMPARISON.md](KERNEL_K73_vs_K68_COMPARISON.md).
+
+**7.3 vs 6.17: no change that matters.**
+
+| config | fleetbench | gapbs | graphbench | gups | redis |
+|---|---|---|---|---|---|
+| `never` | 1.00 | 1.00 | 0.99 | 1.04 | 1.04 |
+| `always` | 0.99 | 1.00 | 1.00 | 0.95 | 1.04 |
+| `madvise` + opt-in | 1.02 | 0.99 | 1.00 | 1.00 | 0.97 |
+| `selective` (userfaultfd) | 0.99 | 0.99 | 1.05 | 1.03 | 1.05 |
+
+*Performance on 7.3 relative to 6.17 (> 1: 7.3 better), geomean over each benchmark's metrics, 3 repetitions each.*
+
+- **External benchmarks:** all within ±5%, which is the noise level with 3 repetitions. Huge-page coverage is identical to the MiB. On the handler side, BFS is 3.13× `never` on 7.3 vs 3.09× on 6.17 and GraphSAGE algoreas 29.8× vs 31.8×. Collapses, backoffs and failed regions are the same within a few percent.
+- **dTLB misses and page faults:** identical (ratio 0.98–1.02) on GUPS, GraphSAGE, fleetbench and Redis. GAPBS's whole-process dTLB miss rate varies 0.04–13% between repetitions of the *same* configuration on both kernels, while its run times stay stable. We investigated it on 7.3 (PageRank under `always`, 5–8 runs per test):
+  - **Not a `perf` artefact:** attaching to the PID (the harness) and launching under `perf` count the same 45.6 G loads, and both show the spread (0.9–6.9% misses).
+  - **The extra misses are 4 KiB page walks** (`dtlb_load_misses.walk_completed_4k`: 0 to 764 M per run; 2 MiB walks ≤ 4 M). They cost 0.01–3.7% of cycles, so a run with many of them is only ~1% slower (3.63 → 3.68 s per trial).
+  - **The guest's own mappings do not change:** every run has the same VMAs, the same alignment and the same ~6 MiB of 4 KiB-backed anonymous memory; 4,500 of 4,507 MiB are 2 MiB pages.
+  - **Explanation: the host is a KVM guest.** With EPT the TLB caches the combined guest→host translation, whose size is the smaller of the guest page and the host page. Where the hypervisor backs guest-physical memory with 4 KiB pages, a guest 2 MiB page still produces 4 KiB TLB entries. Which guest-physical memory GAPBS gets changes from run to run, and so does the walk count. `never` (all 4 KiB anyway) is stable, as this predicts. The host side cannot be inspected from the guest, so this is the explanation consistent with every observation, not a direct measurement.
+  - The GAPBS dTLB column is therefore not used; its run times are.
+- **Project workloads:** steady state is within the same-kernel noise band (geomean 0.95–1.04). Population (first touch, which includes page zeroing) is **3–10% faster** on 7.3 for every mTHP size and under `always` (E4 2 MiB: 0.90, E1 `always`: 0.91). That is just outside the noise band (0.97–1.02).
+- **khugepaged (E3):** identical. Each configuration reaches the same coverage, and the total `thp_collapse_alloc` is 23,070 vs 23,065. 7.2's mTHP collapse only applies when smaller sizes are enabled for khugepaged; E3 uses 2 MiB only, so it was not exercised.
+- **Phase-pattern outliers (3.5× either way):** E3 matrix · phase is bimodal on all three kernels and every policy, including `disabled` (~570 or ~2,030 ns/op per sample; 11/48 samples slow on 6.8, 22/48 on 6.17 and 7.3). It is a measurement artifact of that pattern, not a kernel effect. Finding 10's "3.5× slower" is corrected accordingly.
+
+**The kernel changes that matter happened between 6.8 and 6.17, and 7.3 keeps them:**
+- **Faster baselines.** 7.3 vs 6.8 shows the same gains as 6.17 vs 6.8: GUPS 1.15–1.22, Redis 1.03–1.14, GAPBS 1.04–1.10, with `never` included. These are general kernel improvements, not THP-specific.
+- **`use_zero_page` no longer splits.** On 6.8, `hash`'s read-then-write split the huge zero page into 4 KiB pages (25,646 `thp_split_pmd`). On 6.17 and 7.3 the write fault allocates a fresh THP (223–261 splits, twice the THP fault allocations). A direct test on 7.3 confirms it: 32 reads of 2 MiB-aligned pages under `MADV_HUGEPAGE` map the huge zero page (0 kB AnonHugePages), and the following 32 writes allocate 32 THPs with 0 splits. Consequences:
+
+| E1 hash · `always` · `use_zero_page=1` | dense | random | phase | sparse |
+|---|---|---|---|---|
+| 6.8 steady ns/op (huge MiB) | 76.1 (0) | 86.7 (0) | 78.8 (0) | **27.9** (0) |
+| 6.17 | 52.2 (512) | 55.6 (512) | 73.9 (512) | 53.1 (512) |
+| 7.3 | 52.3 (512) | 55.4 (512) | 72.8 (512) | 52.2 (512) |
+
+  - The dense/random penalty of `=1` is gone: −31% and −36% steady time.
+  - The sparse win is gone too: sparse read-first data is now zeroed and backed by 2 MiB like `use_zero_page=0`. On these kernels `use_zero_page` no longer protects read-mostly sparse data from bloat.
+  - The upstream change is the THP-on-huge-zero-page write fault work (merged after 6.8; we did not bisect the exact release).
+
+**What this means for the handler.** Nothing in 6.18–7.3 replaces it: there is still no upstream fault hook and no density-based promotion in the kernel. 7.3's userfaultfd `RWP` mode could replace the interposer's `PROT_NONE`-based sampling for `selective_reclaim` (finding 8), but that was not tried. All conclusions of findings 9–14 hold on 7.3.
+
+### 16. khugepaged collapse to mTHP sizes on 7.3 (E12)
+
+**Why.** Linux 7.2 lets khugepaged collapse anonymous memory into mTHP sizes, not only 2 MiB. That is the kernel's closest built-in answer to the handler's sparse case: promote a partly used region at a smaller granularity, so TLB reach improves without filling the untouched parts. E3 (2 MiB only) could not show it.
+
+**Setup.** As E3's fast configuration (scan every 100 ms, 65,536 pages per scan, 3 s window), matrix and chase, 512 MiB, 3 passes. The `khugepaged` policy populates with 4 KiB pages, then calls `MADV_HUGEPAGE`. Exactly one mTHP size is set to `madvise` and 2 MiB to `never`, plus three references: 2 MiB only, 64 kB with `max_ptes_none=0`, and 64 kB + 2 MiB.
+- The driver must run in `observe` mode, as E4 does. Managed mode resets every mTHP size to `never` and 2 MiB to `inherit` before each sample. A first E12 run made that mistake and measured 2 MiB in all 7 configurations; it is kept in `results_superseded/` and not used.
+- `AnonHugePages` (`anon_huge_kib`) counts 2 MiB pages only. Coverage at smaller sizes comes from the per-size counters (`hugepages-<N>kB/stats`), which `run_study.py` now records as `mthp_<N>kB_*`.
+
+**Results** (median; RSS in MiB after the 3 s window; steady ns/op; `disabled` = no huge pages):
+
+| config | sparse RSS | partial RSS | dense matrix | dense chase | sparse chase |
+|---|---|---|---|---|---|
+| `disabled` | 5 | 258 | 604–621 | 110–114 | 46–59 |
+| 16 kB | 17 | 258 | 709 | 122 | 50 |
+| 64 kB | 65 | 258 | 716 | 114 | 107 |
+| 64 kB, `max_ptes_none=0` | **5** | 258 | 715 | 113 | 40 |
+| 256 kB | 257 | 258 | 637 | 129 | 107 |
+| 1 MiB | 513 | 258 | 622 | 108 | 135 |
+| 2 MiB only | 513 | 514 | **607** | **98** | 100 |
+| 64 kB + 2 MiB | 513 | 514 | 608 | 93 | 98 |
+
+- **Collapse to mTHP works and bounds the bloat.** With `max_ptes_none=511` khugepaged fills only the touched mTHP-sized blocks. Sparse RSS therefore grows with the size (5 → 17 → 65 → 257 → 513 MiB), and `partial` data (first half of every region) is not inflated at all below 2 MiB, where 2 MiB doubles it. `max_ptes_none=0` collapses only fully used blocks: no bloat, only dense data is collapsed. A direct probe (64 MiB, every 2nd page touched) shows the same rule: 511 collapses it (RSS ×1.7), 0 and 7 leave it alone.
+- **No speedup on this CPU.** Below 2 MiB the TLB still holds one 4 KiB entry per page on Intel, which has no PTE coalescing (as E4 showed for fault-time mTHP). Only 2 MiB gives the chase speedup (110 → 98 ns/op).
+- **khugepaged keeps retrying the collapse of mTHP folios it already made.** (Stand-alone write-up with reproducer: [MTHP_KHUGEPAGED_RETRY.md](MTHP_KHUGEPAGED_RETRY.md).) On a 512 MiB fully collapsed 64 kB region, `nr_anon` stays at 8,192 folios while `collapse_alloc` grows by ~22,000/s for as long as the region lives (225,280 in 10 s), and khugepaged uses ~44% of a CPU. With 2 MiB it collapses 256 pages once and stops (0.3 s CPU in total). The 7.3.8 source (`mm/khugepaged.c`) explains it:
+  - `collapse_scan_pmd()` marks every present PTE in its bitmap, whatever the size of the folio behind it, so a range already mapped by 64 kB folios looks fully populated. `mthp_collapse()` then calls `collapse_huge_page()` for every 64 kB block, on every scan. Only the PMD case has an early exit (`SCAN_PMD_MAPPED`).
+  - `collapse_huge_page()` does the expensive steps first: it allocates and memcg-charges a new folio (counted as `collapse_alloc`), takes `mmap_lock` for writing, and unmaps the whole PTE table with `pmdp_collapse_flush()`, flushing the TLB for the 2 MiB range.
+  - Only then does `__collapse_huge_page_isolate()` find `folio_order(folio) >= order` (line 759) and return `SCAN_PTE_MAPPED_HUGEPAGE`. The table is put back and the new folio is freed. Nothing is copied, so the data is never wrong; the cost is wasted CPU, `mmap_lock` write holds and repeated TLB flushes of ranges the program is using.
+  - That fits the dense slowdown at 16–64 kB (matrix +17%) and the inflated E12 counters (1.2 M `collapse_alloc` for 64 kB, vs ~0.2 M folios). The link to the slowdown is an inference: we did not measure TLB shootdowns directly.
+  - **Known upstream?** Partly. The code itself has a `TODO` at that check, and the mTHP-collapse review threads discuss skipping folios that are already at or above the target order (an RFC "khugepaged: skip collapsing mTHP to smaller orders"; "avoid unnecessary mTHP collapse attempts" in v12 of Nico Pache's series; a shmem mTHP RFC that skips folios above the highest enabled order on rescan). We found no report of this exact endless-retry cost on 7.2/7.3. The fix would be to treat a PTE range already mapped by a folio of order ≥ the candidate order as done during the scan, before allocating.
+  - Our measurement uses an aggressive scan rate (100 ms, 65,536 pages). At the defaults (10 s, 4,096 pages) the attempts would be about 1,600× rarer, but they never stop while the region lives.
+- **If 2 MiB is enabled as well, 2 MiB wins.** khugepaged tries the largest enabled size first, so `64 kB + 2 MiB` behaves exactly like 2 MiB only, bloat included. Using mTHP collapse to bound sparse bloat therefore means giving up 2 MiB collapse for that VMA.
+- **Phase pattern:** bimodal as in finding 15 (~580 or ~2,030 ns/op per sample), not interpreted.
+
+**What this means for the project.** mTHP collapse is a built-in "promote at the granularity that is actually used". On sparse data it beats 2 MiB on memory (65 vs 513 MiB) with no special handler. On Intel it brings no translation benefit, though, and the re-collapse churn costs CPU and steady-state time. The handler's density rule (2 MiB only where ≥ 75% is used) still gives the better trade-off on this machine. On CPUs that coalesce contiguous PTEs (AMD, arm64 contiguous bit), a mixed policy could change the picture: mTHP for partly used regions, 2 MiB for dense ones. That was not tested.
+
 ## Limitations / caveats
 
 - **Fragmentation is synthetic:** E1–E4 ran on an unfragmented host, so `khugepaged/defrag` was never stressed. E5 covers the THP `defrag` knob with a synthetic, worst-case pattern (every other 4 KiB page held, all of it movable, proactive compaction off). Real fragmentation also involves unmovable kernel allocations, which compaction cannot undo, so real hosts can be worse for the compaction modes.
@@ -515,8 +618,10 @@ The project's goal is "performance within 5% of always-THP, with fewer huge page
 - **Short sparse and phase runs are noisy:** their total runtime is 3–20 ms, so a single ~10 ms stall dominates. The ratios therefore use runtime-weighted sums or medians.
 - **E6 has 3 repetitions per configuration** and one machine. Differences under ~5% (most mTHP results, `use_zero_page`) are within noise. The interposer measures the handler on programs it was not written for: it shows the cost of per-allocation containers, not the best possible integration.
 - **Single-core pinned runs (E1–E7):** the project benchmarks are single-threaded. E11 (finding 13) adds 1–8 threads for `pop_bench` and GAPBS, but contention on `mmap_lock` and khugepaged was not measured directly.
-- **Two kernels:** E1–E7 and E6 ran on 6.8; E8–E11 on 6.17 (bpf_fault). Absolute values differ by 0–14% between them (K617, finding 10), so cross-kernel numbers are not compared directly.
-- **No whole-process `perf` data in E8–E11** (Ubuntu's `perf` wrapper refused the custom kernel; fixed in the harness afterwards, finding 10): those runs have no dTLB/page-fault columns. The C workloads' own counters (E10a, E11 runs of `evaluation`) are unaffected.
+- **Three kernels:** E1–E7 and E6 ran on 6.8; E8–E11 on 6.17 (bpf_fault); K73 on 7.3.8. Absolute values differ by 0–22% between 6.8 and the newer two (K617, finding 10; finding 15), and 6.8's `use_zero_page` behaviour differs, so cross-kernel numbers are not compared directly. 6.17 and 7.3 agree within noise.
+- **No whole-process `perf` data in E8–E11** (Ubuntu's `perf` wrapper refused the custom kernel; fixed in the harness afterwards, finding 10): those runs have no dTLB/page-fault columns. E8perf and K73ext have them. The C workloads' own counters (E10a, E11 runs of `evaluation`) are unaffected.
+- **`perf` scope differs by kernel:** on 6.8 the events were counted in user space only (`:u`). The 6.8 `perf` binary on 6.17/7.3 counts user + kernel. dTLB miss rates are therefore compared only within 6.17/7.3, never against 6.8. GAPBS's whole-process dTLB rate is unstable between repetitions on 6.17/7.3 (0.04–13%) and is not used.
+- **The machine is a KVM guest** (16 vCPU, QEMU i440FX). Every TLB benefit of guest huge pages also depends on how the hypervisor backs that memory, which we cannot see or control. This is the most likely cause of the GAPBS dTLB spread (finding 15); all other TLB numbers were stable across repetitions, but absolute dTLB gains on bare metal could be larger.
 - **The density thresholds were not swept:** only the default (384/256) and 1/1 (finding 11) were measured.
 
 ## Changes made to the project
@@ -532,5 +637,5 @@ The project's goal is "performance within 5% of always-THP, with fewer huge page
    - `config.default.json` / `config.local.json`: the new keys.
 4. **E6 interposer (finding 9):** new `src/interpose/` (`thp_interpose.c`, `gen_container.py`, `Makefile`, `interpose_test.c`). It builds its own patched copy of `thp_container.c` under `build/interpose/`; the project's sources are unchanged. Also new: `thp_study/run_external.py` and `summarize_e6.py`.
 5. **bpf_fault backend (finding 10):** `src/interpose/bpf/` (BPF program, `thp_bpf_backend.c`, `pop_bench.c` with the `settle_max_ms` option), built as `libthp_interpose_bpf.so`; `thp_interpose.c` gained the 6.17 `MADV_COLLAPSE` EAGAIN backoff, the `mremap` VMA-merge retry and the constructor-time BPF load (`thp_bpf_preload()`, fixes the TCMalloc deadlock). Install notes: [BPF_FAULT_INSTALL_NOTES.md](BPF_FAULT_INSTALL_NOTES.md).
-6. **Harness for E8–E14:** `run_external.py` gained per-config `env` (thresholds), `allocator` (TCMalloc via `LD_PRELOAD`), `gapbs_threads`, the sets `bpf617`/`eager617`/`alloc617`/`threads617`, and a working `perf` fallback; `summarize_e6.py` gained the TLB/fault/RSS tables and the `E6_BASE` / `E6_REF` options (baselines from another experiment); `run_study.py` gained `E10`/`E11`; new `compare_kernels.py`, `verdict.py`, [EXTERNAL_HANDLER_HOWTO.md](EXTERNAL_HANDLER_HOWTO.md). TCMalloc shared library built from fleetbench's copy (`~/benchmarks/fleetbench/thp_tcmalloc_so/BUILD`).
+6. **Harness for E8–E14:** `run_external.py` gained per-config `env` (thresholds), `allocator` (TCMalloc via `LD_PRELOAD`), `gapbs_threads`, the sets `bpf617`/`eager617`/`alloc617`/`threads617`, and a working `perf` fallback; `summarize_e6.py` gained the TLB/fault/RSS tables and the `E6_BASE` / `E6_REF` options (baselines from another experiment); `run_study.py` gained `E10`/`E11`/`E12` (E12 in observe mode, per-size mTHP counters recorded as `mthp_<N>kB_*`); the `k73` set (finding 15); new `compare_kernels.py` (any two kernel tags: `compare_kernels.py [tag label [ref_tag ref_label [ext_new ext_ref]]]`), `verdict.py`, [EXTERNAL_HANDLER_HOWTO.md](EXTERNAL_HANDLER_HOWTO.md). TCMalloc shared library built from fleetbench's copy (`~/benchmarks/fleetbench/thp_tcmalloc_so/BUILD`).
 7. New `thp_study/` folder containing `run_study.py`, `run_fragmented.py` + `fragmenter.c` (E5), `summarize_e5.py`, `analyze.py`, `PROGRESS.md`, this report, `results/` (126 MB of raw manifests), `data/` and `plots/`. The plotting venv is at `/home/advos2026-1/gregory/.venv-thp`; the project's `.venv` has no Python interpreter.

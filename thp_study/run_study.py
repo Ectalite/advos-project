@@ -9,6 +9,7 @@ transparent-huge-page knob exposed by this kernel, with several passes per confi
   E2  working-set scaling (regions) for disabled / always / selective
   E3  khugepaged knobs (scan_sleep, pages_to_scan, max_ptes_none, khugepaged/defrag)
   E4  mTHP folio sizes (hugepages-<N>kB/enabled), observe-mode driver
+  E12 khugepaged collapse to mTHP sizes (Linux 7.2+), E3-style
 
 Knobs the driver does not manage (khugepaged/*, mTHP sizes, perf_event_paranoid)
 are written here with sudo; their original values are journaled to
@@ -130,6 +131,13 @@ def vmstat_thp() -> dict[str, int]:
         key, value = line.split()
         if key.startswith("thp_"):
             out[key] = int(value)
+    # Per-size mTHP counters (kernel >= 6.9): khugepaged collapses to sizes below 2 MiB only show up here
+    # (AnonHugePages counts PMD-sized pages only). Recorded as mthp_<size>kB_<counter>.
+    for size in MTHP_SIZES:
+        for name in ("collapse_alloc", "collapse_alloc_failed", "collapse_exceed_none_pte", "anon_fault_alloc", "split"):
+            path = THP / f"hugepages-{size}kB/stats/{name}"
+            if path.exists():
+                out[f"mthp_{size}kB_{name}"] = int(path.read_text())
     return out
 
 # ---------------------------------------------------------------- progress
@@ -178,7 +186,7 @@ def run_config(exp: str, name: str, knobs: dict[Path, str], driver_args: list[st
               "vmstat_thp_delta": delta}
     done.write_text(json.dumps(record, indent = 2))
     log(f"{exp}/{name}: END rc={code} in {record['seconds']}s, samples {status}, "
-        f"vmstat {{{', '.join(f'{k}: {v}' for k, v in delta.items() if k in ('thp_fault_alloc', 'thp_fault_fallback', 'thp_collapse_alloc', 'thp_split_pmd'))}}}")
+        f"vmstat {{{', '.join(f'{k}: {v}' for k, v in delta.items() if k in ('thp_fault_alloc', 'thp_fault_fallback', 'thp_collapse_alloc', 'thp_split_pmd') or k.endswith('kB_collapse_alloc'))}}}")
 
 # ---------------------------------------------------------------- experiments
 COMMON = ["--regions", REGIONS, "--iterations", ITER, "--repetitions", str(REPS)]
@@ -238,6 +246,36 @@ def e4() -> None:
                     "--repetitions", str(REPS), "--policy", "always", "--defrag_schemes", "always",
                     "--use_zero_page", "0", "--pattern", "dense", "sparse", "random"],
                    ["matrix", "chase", "hash"])
+
+
+def e12() -> None:
+    """khugepaged collapse to mTHP sizes (Linux 7.2+): populate with 4 KiB pages, MADV_HUGEPAGE, 3 s window.
+    Same driver setup as E3's fast config; only the enabled sizes and max_ptes_none change.
+    Coverage below 2 MiB is in the mthp_<size>kB_* vmstat deltas, not in anon_huge_kib.
+    Observe-mode driver (as E4): the managed driver resets every mTHP size to never / 2048kB to inherit
+    before each sample, so this harness owns enabled, defrag, use_zero_page and the sizes."""
+    fast = {**KH_DEFAULT, KH / "scan_sleep_millisecs": "100", KH / "pages_to_scan": "65536",
+            THP / "enabled": "madvise", THP / "defrag": "always", THP / "use_zero_page": "0"}
+
+    def sizes(*enabled, pmd = False):
+        knobs = {THP / f"hugepages-{s}kB/enabled": ("madvise" if s in enabled else "never") for s in MTHP_SIZES[:-1]}
+        knobs[THP / "hugepages-2048kB/enabled"] = "inherit" if pmd else "never"
+        return knobs
+    configs = {
+        "pmd_only_mpn511": {**fast, **sizes(pmd = True)},
+        "m16_mpn511": {**fast, **sizes(16)},
+        "m64_mpn511": {**fast, **sizes(64)},
+        "m256_mpn511": {**fast, **sizes(256)},
+        "m1024_mpn511": {**fast, **sizes(1024)},
+        "m64_mpn0": {**fast, **sizes(64), KH / "max_ptes_none": "0"},
+        "m64_pmd_mpn511": {**fast, **sizes(64, pmd = True)},
+    }
+    for name, knobs in configs.items():
+        run_config("E12_mthp_khugepaged", name, knobs,
+                   ["--environment", "observe", "--regions", REGIONS, "--iterations", ITER, "--repetitions", "3",
+                    "--wait-ms", "3000", "--policy", "disabled", "khugepaged",
+                    "--defrag_schemes", "always", "--use_zero_page", "0",
+                    "--pattern", "dense", "sparse", "partial", "phase"], ["matrix", "chase"])
 
 
 RECLAIM_DEFAULT = {"interval_ms": 100, "cold_epochs": 3, "zero_threshold_pages": 256}
@@ -354,7 +392,7 @@ def e11() -> None:
         write(uffd, uffd_before)
 
 
-EXPERIMENTS = {"E1": e1, "E2": e2, "E3": e3, "E4": e4, "E7": e7, "E10": e10, "E11": e11}
+EXPERIMENTS = {"E1": e1, "E2": e2, "E3": e3, "E4": e4, "E7": e7, "E10": e10, "E11": e11, "E12": e12}
 
 
 def main() -> int:

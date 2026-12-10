@@ -1,6 +1,6 @@
 == Experiments
 
-The study is split into eleven experiments, E1 to E11. Each one changes one group of THP settings and keeps everything else fixed, so that every effect can be traced to a single cause. E1–E5 and E7 use the project's own C kernels (`matrix`, `chase`, `hash`, `allocation`) on a 512 MiB working set, unless stated otherwise. E6 uses the external benchmarks. E1–E7 ran on the distribution kernel (Linux 6.8). E8–E11 ran on a patched Linux 6.17 that provides bpf_fault, a way to handle page faults with a BPF program inside the kernel; they study our handler itself.
+The study is split into twelve experiments, E1 to E12. Each one changes one group of THP settings and keeps everything else fixed, so that every effect can be traced to a single cause. E1–E5 and E7 use the project's own C kernels (`matrix`, `chase`, `hash`, `allocation`) on a 512 MiB working set, unless stated otherwise. E6 uses the external benchmarks. E1–E7 ran on the distribution kernel (Linux 6.8). E8–E11 ran on a patched Linux 6.17 that provides bpf_fault, a way to handle page faults with a BPF program inside the kernel; they study our handler itself. Finally, the most recent stable kernel (Linux 7.3.8, without bpf_fault) was used to repeat part of the study (K73) and for E12, which tests a feature added in Linux 7.2.
 
 / E1 — Full sweep: the baseline experiment. It runs every combination of policy (`disabled`, `always`, `khugepaged`, `selective`), access pattern (`dense`, `sparse`, `random`, `phase`), `defrag` mode (5) and `use_zero_page` (0 or 1) on the `matrix`, `chase` and `hash` kernels, plus the `allocation` kernel. It answers: _when do huge pages help, and when do they hurt?_
 
@@ -24,6 +24,10 @@ The study is split into eleven experiments, E1 to E11. Each one changes one grou
 
 / E11 — Threads: fills 1 GiB with 1, 2, 4 and 8 threads using a small test program (`pop_bench`), and runs GAPBS with 1–8 threads. It also measures how long promotion continues after the memory is filled. It answers: _does our handler scale with the number of threads?_
 
+/ K73 — Newest kernel: repeats E1, E3, E4 and the clean-memory external benchmarks (`never`, `always`, opt-in, `selective`) on Linux 7.3.8. It answers: _do our conclusions still hold on the current kernel?_
+
+/ E12 — `khugepaged` merging into mTHP sizes: since Linux 7.2, `khugepaged` can merge small pages into 16 KiB–1 MiB pages, not only 2 MiB. E12 enables one size at a time, on Linux 7.3.8, with E3's fast scanning settings. It answers: _can the kernel's background thread merge only the parts of a region that are actually used?_
+
 #figure(
   table(
     columns: 3,
@@ -40,17 +44,20 @@ The study is split into eleven experiments, E1 to E11. Each one changes one grou
     [E9], [handler without its density rule], [60 runs],
     [E10], [glibc vs TCMalloc], [48 runs + 40],
     [E11], [1 to 8 threads], [36 runs + 144],
+    [K73], [E1, E3, E4 and E6 (clean) on Linux 7.3.8], [3,193 + 60 runs],
+    [E12], [`khugepaged` merging into mTHP sizes (Linux 7.3.8)], [336],
   ),
-  caption: [Experiments of the study. E1–E7 ran on Linux 6.8, E8–E11 on Linux 6.17 with bpf_fault. "Runs" are external-benchmark runs; the other numbers are kernel or `pop_bench` samples.],
+  caption: [Experiments of the study. E1–E7 ran on Linux 6.8, E8–E11 on Linux 6.17 with bpf_fault, K73 and E12 on Linux 7.3.8. "Runs" are external-benchmark runs; the other numbers are kernel or `pop_bench` samples.],
 )
 
 == Benchmark Results
 
-This section summarises the THP study (`thp_study/`, run on 2026-12-07 and 2026-12-08). The raw data is in `thp_study/data/samples.csv`, and the detailed report is in `thp_study/REPORT.md`.
+This section summarises the THP study (`thp_study/`, run from 2026-12-07 to 2026-12-09). The raw data is in `thp_study/data/samples.csv`, and the detailed report is in `thp_study/REPORT.md`.
 
 === Setup and scope
 
-- *Host:* Intel Xeon Platinum 8276L (Cascade Lake, 16 vCPU), 31 GiB RAM, no swap. E1–E7 ran on Linux 6.8.0, E8–E11 on `6.17.0-bpf-fault+`. The default huge page size is 2 MiB.
+- *Host:* Intel Xeon Platinum 8276L (Cascade Lake, 16 vCPU), 31 GiB RAM, no swap. E1–E7 ran on Linux 6.8.0, E8–E11 on `6.17.0-bpf-fault+`, K73 and E12 on Linux 7.3.8. The default huge page size is 2 MiB.
+- *The machine is a virtual machine (KVM).* The TLB benefit of a huge page in the guest also depends on how the hypervisor backs that memory, which we cannot see or control. On real hardware, the TLB gains could be larger.
 - *Two kinds of workloads:*
   - *E1–E5 and E7:* the project's own C kernels.
     - `matrix`: a sequential scan.
@@ -133,6 +140,8 @@ This section summarises the THP study (`thp_study/`, run on 2026-12-07 and 2026-
 - *On sparse data the same setting is a 25× win,* because nothing is ever zeroed (time ratio 0.035).
 - *With `use_zero_page=0`,* a read fault allocates a real huge page.
 - *`matrix` and `chase`* write first, so they are not affected (±4%).
+
+*This only holds for Linux 6.8.* On 6.17 and 7.3, a write to the huge zero page allocates a new huge page instead of breaking it up (about 250 `thp_split_pmd` events instead of 25,646). `use_zero_page=1` then behaves like `=0`: `hash` gets 512 MiB of huge pages on every pattern, the penalty on dense data disappears (76.1 → 52.3 ns/op), and so does the gain on sparse data (27.9 → 52.2 ns/op). On recent kernels, this setting no longer protects read-mostly sparse data from memory waste.
 
 *Remark.* A small detail of the application code (read first or write first) changes the result completely. In E6, however, `use_zero_page=1` changed nothing measurable (GUPS 1.57 against 1.44, everything else within ±5%), because none of the real programs reads large untouched areas first. The effect is real but rare.
 
@@ -348,7 +357,7 @@ The results above show that the handler's cost is the `userfaultfd` round trip o
 - *In user space,* the promotion thread is unchanged (`MADV_HUGEPAGE`, then `MADV_COLLAPSE`).
 - *The decision rule is the same* (384 touched pages, of which 256 contiguous), so the two versions differ only in where the fault is handled.
 
-bpf_fault is a patched Linux 6.17, so we first checked how much the kernel change alone moves the results (K617). On the C kernels, the steady state is 3–14% faster on 6.17, which is mostly within run-to-run noise, with two exceptions (`matrix` `phase` under `khugepaged` is 3.5× slower, and `hash` with `use_zero_page=1` now gets huge pages). On the external benchmarks the baselines are 0–13% faster. On fragmented memory, `always` now obtains far more huge pages (GUPS 222 → 2,234 MiB). For these reasons, E8–E11 are compared only with each other.
+bpf_fault is a patched Linux 6.17, so we first checked how much the kernel change alone moves the results (K617). On the C kernels, the steady state is 3–14% faster on 6.17, which is mostly within run-to-run noise, with one real exception: `hash` with `use_zero_page=1` now gets huge pages (see `use_zero_page` above). `matrix` `phase` first looked 3.5× slower, but the K73 run showed that this pattern gives one of two speeds (about 570 or about 2,030 ns/op) on every kernel and policy, even `disabled`; with few samples the median jumps between them. It is not a kernel effect. On the external benchmarks the baselines are 0–13% faster. On fragmented memory, `always` now obtains far more huge pages (GUPS 222 → 2,234 MiB). For these reasons, E8–E11 are compared only with each other.
 
 Three problems found during the installation affect the results:
 - *`MADV_COLLAPSE` returns `EAGAIN` on 6.17* while a region is still being written. Both handlers now wait 1 ms and retry, so `selective` in E8 differs slightly from E6.
@@ -387,7 +396,6 @@ Three problems found during the installation affect the results:
     table.header([*Benchmark*], [*`never`*], [*`always`*], [*`madvise` + opt-in*], [*`selective` (userfaultfd)*], [*`selective` (bpf)*]),
     table.cell(colspan: 6, align: left)[_dTLB miss rate (%), then misses relative to `never`_],
     [GUPS],       [32.5], [21.7 · 0.66],        [22.2 · 0.68],        [22.4 · 0.68],        [*20.8* · 0.69],
-    [GAPBS],      [27.0], [3.9 · 0.12],         [*0.6 · 0.02*],       [2.3 · 0.11],         [2.2 · 0.09],
     [Redis],      [0.091],[0.047 · 0.50],       [*0.046 · 0.50*],     [0.111 · *1.29*],     [0.056 · 0.64],
     [Fleetbench], [0.44], [*0.11 · 0.23*],      [0.44 · 1.01],        [0.31 · 0.71],        [0.28 · 0.64],
     [GraphSAGE],  [0.14], [*0.045 · 0.28*],     [0.056 · 0.35],       [0.70 · *8.5*],       [0.15 · 1.30],
@@ -397,14 +405,14 @@ Three problems found during the installation affect the results:
     [Fleetbench], [1], [*0.008*], [1.00], [0.56], [0.60],
     [GraphSAGE],  [1], [0.048], [*0.029*], [1.30], [1.30],
   )),
-  caption: [E8perf (Linux 6.17, clean memory). GUPS's page faults are not counted: its table is filled before `perf` attaches. Fleetbench's TCMalloc ignores the opt-in variables, so its opt-in column equals `never`.],
+  caption: [E8perf (Linux 6.17, clean memory). GAPBS's miss rate is too unstable to report (see below). GUPS's page faults are not counted: its table is filled before `perf` attaches. Fleetbench's TCMalloc ignores the opt-in variables, so its opt-in column equals `never`.],
 )
 
 *Remarks.*
-- *Both versions of the handler give the same TLB reduction as `always` where data lives long.* On GUPS, every configuration with huge pages has 31–34% fewer misses. On GAPBS, `always` and both handlers remove about 90% of them. GUPS still misses on 21–22% of its accesses even with huge pages: its 8 GiB table is larger than what the second-level TLB can map with 2 MiB pages (1,536 entries, 3 GiB).
+- *Both versions of the handler give the same TLB reduction as `always` where data lives long.* On GUPS, every configuration with huge pages has 31–34% fewer misses. GUPS still misses on 21–22% of its accesses even with huge pages: its 8 GiB table is larger than what the second-level TLB can map with 2 MiB pages (1,536 entries, 3 GiB).
 - *The extra TLB misses of E6 come from the user-space handler.* On Redis, the `userfaultfd` version has 29% *more* misses than `never`, while the bpf version has 36% fewer. On GraphSAGE the `userfaultfd` version has 8.5× more misses and 65% more memory accesses, against 1.30× and 23% for bpf. This confirms the hypothesis of E6: the counters include the handler's own threads, and their work disappears when the fault is handled in the kernel.
 - *Neither handler reduces the number of page faults* (0.54–1.30× of `never`), while `always` divides it by 20–170. bpf_fault still installs 4 KiB pages until a region is promoted, so every first touch before the threshold remains a fault. Only the cost of each fault drops.
-- *On GAPBS, opt-in has 6× fewer misses than `always`* (0.6% against 3.9%), with the same amount of huge pages. We have no explanation for this yet.
+- *GAPBS is left out of the miss rates:* between repetitions of the same configuration, its miss rate varies from 0.04% to 13% on 6.17 and 7.3, while its run times stay stable. Investigated on 7.3, the extra misses are 4 KiB page walks, even though 4,500 of GAPBS's 4,507 MiB are in 2 MiB pages and its mappings are identical in every run. The most likely cause is the virtual machine: the TLB caches the combined guest-to-host translation, which is only as large as the smaller of the two pages. Where the hypervisor backs the guest's memory with 4 KiB pages, a 2 MiB page in the guest still uses 4 KiB TLB entries. This cannot be checked from inside the guest. These extra walks make a run only about 1% slower.
 - *Caveat:* on 6.17 the events were recorded without the user-space-only modifier that E6 used, so these counts probably also include kernel-mode accesses. Compare them only with each other, not with E6. The re-run also gives new timings: `always`, opt-in and bpf agree with E8 within about 10%, but the `userfaultfd` version was slower this time (BFS 3.09× instead of 2.03×, GraphSAGE 32× instead of 18×), which shows how variable its cost is.
 
 === The handler without its policy (E9)
@@ -521,6 +529,57 @@ The project's goal is a policy that performs within 5% of `always` while using f
 - *Including the filling cost, it is within 5% only on sparse data (3 of 12 cases).* Each merge costs about 1.1–1.3 ms per dense region and 2.5–6.4 ms per random region, on top of 4 KiB faults through the handler.
 - *The misses on random data come from the measurement window, not from lost huge pages* (E11). If the measurement started after promotion has finished, they would match `always`.
 
+=== The newest kernel: Linux 7.3 (K73)
+
+Six releases separate 6.17 from the current stable kernel (7.3.8). Several of them change THP: a permanent huge zero page (6.18), changes to how `khugepaged` scans (7.1), `khugepaged` merging into mTHP sizes (7.2, tested in E12), and a new `userfaultfd` mode (7.3). No hook for handling page faults in BPF has been merged, so the bpf version of our handler cannot run on 7.3. We repeated E1, E3, E4 and the clean-memory external benchmarks with the `userfaultfd` handler.
+
+#figure(
+  table(
+    columns: 6,
+    align: (left, center, center, center, center, center),
+    table.header([*Configuration*], [*Fleetbench*], [*GAPBS*], [*GraphSAGE*], [*GUPS*], [*Redis*]),
+    [`never`],                    [1.00], [1.00], [0.99], [1.04], [1.04],
+    [`always`],                   [0.99], [1.00], [1.00], [0.95], [1.04],
+    [`madvise` + opt-in],         [1.02], [0.99], [1.00], [1.00], [0.97],
+    [`selective` (userfaultfd)],  [0.99], [0.99], [1.05], [1.03], [1.05],
+  ),
+  caption: [Performance on 7.3 relative to 6.17 (above 1: 7.3 is better), geometric mean over each benchmark's metrics, 3 runs each.],
+)
+
+- *Nothing that matters changed between 6.17 and 7.3.* Every external benchmark is within ±5%, which is the noise level with 3 runs. The amount of huge pages is identical, and so are the handler's counters (BFS 3.13× of `never` on 7.3 against 3.09× on 6.17). TLB misses and page faults are the same within 2%.
+- *On the C kernels,* the steady state is within run-to-run noise. Filling memory is 3–10% faster on 7.3 with huge pages or mTHP, slightly more than the noise.
+- *`khugepaged` (E3) behaves identically:* the same coverage, and 23,070 merges against 23,065.
+- *The large kernel changes all happened between 6.8 and 6.17,* and 7.3 keeps them: faster baselines (GUPS 15–22%, Redis 3–14%, GAPBS 4–10% faster than on 6.8, `never` included), and the new `use_zero_page` behaviour.
+- *For our handler, nothing in 6.18–7.3 replaces it:* the kernel still has no fault hook and no density-based promotion. 7.3's new `userfaultfd` mode could replace the way `selective_reclaim` detects accesses (removing access rights, E7), but we did not try it.
+
+=== `khugepaged` merging into mTHP sizes (E12)
+
+Since Linux 7.2, `khugepaged` can merge small pages into mTHP sizes. This is the kernel's closest built-in answer to our sparse case: merge a partly used region at a smaller size, so that the unused parts are not filled. E12 uses E3's fast settings (scan every 100 ms, 3 s wait), enables exactly one mTHP size, and compares with 2 MiB only and with 64 KiB plus 2 MiB.
+
+#figure(
+  text(size: 9pt, table(
+    columns: 6,
+    align: (left, center, center, center, center, center),
+    table.header([*Sizes enabled for `khugepaged`*], [*Memory, `sparse` (MiB)*], [*Memory, `partial` (MiB)*], [*`matrix` dense (ns/op)*], [*`chase` dense (ns/op)*], [*`chase` sparse (ns/op)*]),
+    [none (4 KiB)],                [5],     [258], [604–621], [110–114], [46–59],
+    [16 KiB],                      [17],    [258], [709],     [122],     [50],
+    [64 KiB],                      [65],    [258], [716],     [114],     [107],
+    [64 KiB, `max_ptes_none=0`],   [*5*],   [258], [715],     [113],     [40],
+    [256 KiB],                     [257],   [258], [637],     [129],     [107],
+    [1 MiB],                       [513],   [258], [622],     [108],     [135],
+    [2 MiB only],                  [513],   [514], [607],     [98],      [100],
+    [64 KiB + 2 MiB],              [513],   [514], [608],     [93],      [98],
+  )),
+  caption: [E12 (Linux 7.3.8, 512 MiB): medians. Memory is measured after the 3 s wait; `partial` uses the first half of every region.],
+)
+
+*Remarks.*
+- *Merging into mTHP sizes works and limits the waste.* `khugepaged` only fills the blocks that were touched, so memory on sparse data grows with the size (5 → 17 → 65 → 257 → 513 MiB), and half-used regions are not inflated at all below 2 MiB, while 2 MiB doubles them. With `max_ptes_none=0` only fully used blocks are merged, so nothing is wasted.
+- *It brings no speed-up on this CPU.* An Intel TLB still needs one entry per 4 KiB page inside an mTHP, as E4 showed. Only 2 MiB makes `chase` faster (110 → 98 ns/op).
+- *`khugepaged` keeps re-merging mTHP pages it already made.* On a fully merged 512 MiB region with 64 KiB pages, the number of pages stays at 8,192, but `khugepaged` attempts about 22,000 merges per second for as long as the region exists, using about 44% of a CPU. With 2 MiB it merges 256 pages once and stops. In the 7.3.8 source (`mm/khugepaged.c`), the scan treats a range already mapped by 64 KiB pages as a candidate again, and each attempt first allocates a new page, locks the address space for writing and flushes the TLB for the 2 MiB range, before noticing there is nothing to do. This fits the 17% slowdown of dense `matrix` at 16–64 KiB, although we did not measure the TLB flushes directly. With the default scan settings, attempts would be about 1,600× rarer, but they would never stop. We found related discussions upstream, but no report of this exact cost; a standalone write-up with a reproducer is in `thp_study/MTHP_KHUGEPAGED_RETRY.md`.
+- *If 2 MiB is also enabled, it wins:* `khugepaged` tries the largest size first, so "64 KiB + 2 MiB" behaves like 2 MiB only, waste included. Using mTHP merging to limit waste means giving up 2 MiB for that memory area.
+- *For our policy:* on sparse data mTHP merging uses far less memory than 2 MiB (65 against 513 MiB) without any handler, but on this CPU it gives no TLB benefit and costs CPU time. Our density rule (2 MiB only where at least 75% of the region is used) remains the better trade-off here. On CPUs that can map contiguous small pages with one TLB entry (AMD, ARM), mixing both could pay off: mTHP for partly used regions, 2 MiB for dense ones.
+
 === Takeaways for our policy
 
 + *Target huge pages; do not enable them everywhere.* On fragmented memory, asking for huge pages per region (`MADV_HUGEPAGE` with `defrag=madvise`) kept the gains, while system-wide `always` lost them and could even be 57% slower than `never`.
@@ -531,16 +590,20 @@ The project's goal is a policy that performs within 5% of `always` while using f
 + *Treat `fork()` specially.* Huge pages make the fork 6× faster, but double the tail latency of writes just after it.
 + *Take the allocator into account.* glibc's small allocations never get huge pages, while TCMalloc's 2 MiB-aligned spans do (E10). An allocator that reuses its memory also avoids paying the handler's cost again for every new array.
 + *Keep the density rule for sparse data, but make it cheap.* The rule only pays off on sparse data, where it saves 100% of the huge pages and is faster than `always`. Elsewhere it costs one slow fault per page until the threshold (E9), so the counting must happen in the kernel.
-+ *Keep 2 MiB as the main size on x86.* Smaller mTHP sizes mainly reduce page-fault cost, and can even slow some programs down.
++ *Keep 2 MiB as the main size on x86.* Smaller mTHP sizes mainly reduce page-fault cost, and can even slow some programs down. `khugepaged` merging into mTHP sizes (Linux 7.2+) limits memory waste, but gives no TLB benefit on Intel and wastes CPU re-merging pages (E12).
++ *Our conclusions hold on the current kernel.* Linux 7.3 gives the same results as 6.17 (K73); the only THP behaviour that changed is `use_zero_page`, between 6.8 and 6.17.
 
 === Next steps
 
 - Measure the access-detection cost of `selective_reclaim` separately (GUPS 1.62 → 1.12).
 - Re-run E9–E11 with the fixed `perf` and the user-space-only modifier, to get TLB counters comparable with E6.
-- Explain why opt-in gives GAPBS 6× fewer TLB misses than `always` (E8perf).
-- Make the E1/E2 driver wait until promotion has finished before measuring the steady state, and sweep the density thresholds (only 384/256 and 1/1 were measured).
+- Run the proposed grid search of the promotion thresholds (`promo_threshold_sweep/`); only 384/256 and 1/1 were measured.
+- Report the `khugepaged` mTHP re-merging cost upstream.
+- Try 7.3's new `userfaultfd` mode for detecting accesses in `selective_reclaim`.
+- Repeat the TLB measurements on real hardware, without a hypervisor.
+- Make the E1/E2 driver wait until promotion has finished before measuring the steady state.
 - Find out why PageRank slows down with TCMalloc and `selective` (E10).
 - Test a fork-aware rule on Redis, and look at `max_ptes_shared`, which none of the experiments exercised.
-- Repeat E4 and E6 on ARM (Graviton), to see whether contiguous mappings change the mTHP result.
+- Repeat E4, E6 and E12 on ARM (Graviton) or AMD, to see whether mapping contiguous pages with one TLB entry changes the mTHP result.
 - Repeat E5 with background compaction on, and with fragmentation that cannot be fully undone, to be closer to a real machine.
 - Run more than 3 repetitions for E6: differences below about 5% are within noise there.

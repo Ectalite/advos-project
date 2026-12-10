@@ -1,0 +1,18 @@
+2026-12-09T16:45:13+00:00
+Running /home/advos2026-1/benchmarks/fleetbench/bazel-bin/fleetbench/libc/mem_benchmark
+Run on (16 X 2199.9 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x16)
+  L1 Instruction 32 KiB (x16)
+  L2 Unified 4096 KiB (x16)
+  L3 Unified 16384 KiB (x1)
+Load Average: 1.15, 1.98, 2.45
+***WARNING*** ASLR is enabled, the results may have unreproducible noise in them.
+--------------------------------------------------------------------------------------
+Benchmark                            Time             CPU   Iterations UserCounters...
+--------------------------------------------------------------------------------------
+BM_LIBC_Memcpy_Fleet_Mixed       0.167 ns        0.162 ns   11352803620 bytes=11.3528G bytes_per_cycle=2.81231/s bytes_per_second=5.76191Gi/s
+BM_LIBC_Memmove_Fleet_Mixed      0.429 ns        0.429 ns   6501091460 bytes=6.50109G bytes_per_cycle=1.05988/s bytes_per_second=2.17151Gi/s
+BM_LIBC_Memcmp_Fleet_Mixed       0.458 ns        0.458 ns   7511344020 bytes=7.51134G bytes_per_cycle=0.993457/s bytes_per_second=2.03541Gi/s
+BM_LIBC_Bcmp_Fleet_Mixed         0.763 ns        0.759 ns   3811640070 bytes=3.81164G bytes_per_cycle=0.598536/s bytes_per_second=1.22629Gi/s
+BM_LIBC_Memset_Fleet_Mixed       0.053 ns        0.053 ns   54353677910 bytes=54.3537G bytes_per_cycle=8.5409/s bytes_per_second=17.4987Gi/s

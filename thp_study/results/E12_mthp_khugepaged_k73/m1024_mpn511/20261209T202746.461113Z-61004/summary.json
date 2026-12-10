@@ -1,0 +1,813 @@
+{
+  "groups": [
+    {
+      "test": "chase",
+      "pattern": "dense",
+      "policy": "disabled",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 430675129,
+          "min": 428830470,
+          "max": 432522299,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3430908011,
+          "min": 3428964927,
+          "max": 3432704750,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 265948676,
+          "min": 265099647,
+          "max": 267355886,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 149443396,
+          "min": 147752426,
+          "max": 149618782,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 527232,
+          "min": 527228,
+          "max": 527232,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "chase",
+      "pattern": "phase",
+      "policy": "disabled",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 281202304,
+          "min": 280729898,
+          "max": 281441981,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3281329608,
+          "min": 3280892596,
+          "max": 3281606579,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 265732188,
+          "min": 263905431,
+          "max": 265944970,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 3056,
+          "min": 1963,
+          "max": 3347,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 527228,
+          "min": 527228,
+          "max": 527232,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "chase",
+      "pattern": "dense",
+      "policy": "khugepaged",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 422021376,
+          "min": 421048161,
+          "max": 435286034,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3422158473,
+          "min": 3421262595,
+          "max": 3435500942,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 266111815,
+          "min": 264416473,
+          "max": 267104612,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 141939435,
+          "min": 141082520,
+          "max": 142550999,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 527232,
+          "min": 527228,
+          "max": 527232,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "chase",
+      "pattern": "phase",
+      "policy": "khugepaged",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 281366439,
+          "min": 281055553,
+          "max": 285673790,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3281544429,
+          "min": 3281276435,
+          "max": 3285832493,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 266337761,
+          "min": 266320561,
+          "max": 270265062,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 1615,
+          "min": 1610,
+          "max": 3005,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 527228,
+          "min": 527228,
+          "max": 527232,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "chase",
+      "pattern": "sparse",
+      "policy": "disabled",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 13134016,
+          "min": 13078586,
+          "max": 14773453,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3013286510,
+          "min": 3013245579,
+          "max": 3014986958,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 2074430,
+          "min": 2000174,
+          "max": 2198202,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 601974,
+          "min": 530348,
+          "max": 648251,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 6016,
+          "min": 6012,
+          "max": 6020,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "matrix",
+      "pattern": "sparse",
+      "policy": "disabled",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 18547784,
+          "min": 14753525,
+          "max": 19118998,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3018755371,
+          "min": 3014937943,
+          "max": 3019276965,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 2341148,
+          "min": 2331505,
+          "max": 2344452,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 6050562,
+          "min": 5895682,
+          "max": 6294412,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 6020,
+          "min": 6016,
+          "max": 6024,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "chase",
+      "pattern": "sparse",
+      "policy": "khugepaged",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 13422235,
+          "min": 12912681,
+          "max": 23470074,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3013504017,
+          "min": 3013013613,
+          "max": 3023555323,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 2065872,
+          "min": 1344212,
+          "max": 2174814,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 1385330,
+          "min": 1075182,
+          "max": 1422547,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 526212,
+          "min": 526204,
+          "max": 526212,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "chase",
+      "pattern": "partial",
+      "policy": "disabled",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 220728374,
+          "min": 219670798,
+          "max": 224384126,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3220877026,
+          "min": 3219830758,
+          "max": 3224558592,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 134958819,
+          "min": 133577376,
+          "max": 135421156,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 72964646,
+          "min": 72151310,
+          "max": 74586584,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 264572,
+          "min": 264572,
+          "max": 264576,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "matrix",
+      "pattern": "dense",
+      "policy": "disabled",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 1119902090,
+          "min": 1109328358,
+          "max": 1124768386,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 4120053930,
+          "min": 4109454738,
+          "max": 4124956909,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 296795920,
+          "min": 296386647,
+          "max": 297660310,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 808723151,
+          "min": 797072055,
+          "max": 811862296,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 527236,
+          "min": 527232,
+          "max": 527236,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "matrix",
+      "pattern": "partial",
+      "policy": "disabled",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 571313511,
+          "min": 567833003,
+          "max": 577300035,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3571473748,
+          "min": 3567995330,
+          "max": 3577579954,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 150786778,
+          "min": 147061920,
+          "max": 150860267,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 407015660,
+          "min": 406548001,
+          "max": 411356880,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 264576,
+          "min": 264576,
+          "max": 264580,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "matrix",
+      "pattern": "sparse",
+      "policy": "khugepaged",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 21216947,
+          "min": 21203594,
+          "max": 21273916,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3021305639,
+          "min": 3021266143,
+          "max": 3021314900,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 2295704,
+          "min": 2285488,
+          "max": 2316352,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 8330292,
+          "min": 8318557,
+          "max": 8359734,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 526212,
+          "min": 526212,
+          "max": 526216,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "chase",
+      "pattern": "partial",
+      "policy": "khugepaged",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 222259780,
+          "min": 214698603,
+          "max": 225546249,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3222317340,
+          "min": 3214904474,
+          "max": 3225773516,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 134905786,
+          "min": 130232175,
+          "max": 135275567,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 70177615,
+          "min": 69056949,
+          "max": 70910707,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 264576,
+          "min": 264572,
+          "max": 264576,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "matrix",
+      "pattern": "partial",
+      "policy": "khugepaged",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 569816474,
+          "min": 565136817,
+          "max": 581429224,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3569968178,
+          "min": 3565302608,
+          "max": 3581553423,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 148806680,
+          "min": 148550035,
+          "max": 149292538,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 404976030,
+          "min": 402593691,
+          "max": 409576814,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 264576,
+          "min": 264576,
+          "max": 264576,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "matrix",
+      "pattern": "dense",
+      "policy": "khugepaged",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 1125822704,
+          "min": 1124410640,
+          "max": 1128528764,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 4126036515,
+          "min": 4124605840,
+          "max": 4128731665,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 295412256,
+          "min": 294668235,
+          "max": 295675492,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 815528809,
+          "min": 813756053,
+          "max": 816863577,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 527232,
+          "min": 527232,
+          "max": 527236,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "matrix",
+      "pattern": "phase",
+      "policy": "khugepaged",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 313735239,
+          "min": 307307194,
+          "max": 410840457,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3313896588,
+          "min": 3307479175,
+          "max": 3411036837,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 297190442,
+          "min": 296075327,
+          "max": 297292101,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 23146,
+          "min": 23134,
+          "max": 39203,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 527232,
+          "min": 527232,
+          "max": 527236,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    },
+    {
+      "test": "matrix",
+      "pattern": "phase",
+      "policy": "disabled",
+      "allocator": "container",
+      "metrics": {
+        "active_total_ns": {
+          "median": 312309564,
+          "min": 309338765,
+          "max": 312807686,
+          "count": 3
+        },
+        "total_ns": {
+          "median": 3312476410,
+          "min": 3309474010,
+          "max": 3312971555,
+          "count": 3
+        },
+        "cold_ns": {
+          "median": 297376086,
+          "min": 293909461,
+          "max": 297661285,
+          "count": 3
+        },
+        "steady_ns": {
+          "median": 39486,
+          "min": 23778,
+          "max": 81486,
+          "count": 3
+        },
+        "rss_kib": {
+          "median": 527232,
+          "min": 527232,
+          "max": 527236,
+          "count": 3
+        },
+        "anon_huge_kib": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        },
+        "collapse_ns": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "count": 3
+        }
+      }
+    }
+  ],
+  "note": "Active totals exclude the observation wait. Medians are descriptive; inspect coverage, counter availability and raw runs. Policy conclusions are disabled without controlled, uninstrumented host runs.",
+  "instrumented_build": false,
+  "controlled_host_policies": false,
+  "sample_status_counts": {
+    "ok": 48,
+    "failed": 0,
+    "unavailable": 0,
+    "pending": 0
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "exp": "K73ext_clean",
+  "kernel": "7.3.8-thp73",
+  "name": "clean__always__gups__r2",
+  "config": "clean__always",
+  "case": "gups",
+  "rep": 2,
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000",
+    "/sys/kernel/mm/transparent_hugepage/enabled": "always",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "madvise",
+    "/sys/kernel/mm/transparent_hugepage/use_zero_page": "0",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "never",
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "inherit"
+  },
+  "fragmented": false,
+  "optin": false,
+  "redis_thp_optout": false,
+  "interpose": null,
+  "allocator": "default",
+  "gapbs_threads": null,
+  "seconds": 51.4,
+  "fragmenter": null,
+  "buddy_before": {
+    "orders": [
+      4453,
+      3458,
+      1797,
+      1388,
+      943,
+      704,
+      479,
+      364,
+      267,
+      285,
+      7438
+    ],
+    "free_mib": 31154,
+    "free_in_2m_blocks_mib": 30322
+  },
+  "vmstat_delta": {
+    "thp_fault_alloc": 4095,
+    "thp_collapse_alloc": 2,
+    "thp_file_mapped": 2,
+    "thp_deferred_split_page": 1,
+    "thp_split_pmd": 1,
+    "thp_scan_exceed_none_pte": 29
+  },
+  "metrics": {
+    "rc": 0,
+    "table_gib": 8,
+    "init_s": 3.316,
+    "update_s": 47.964,
+    "gups": 0.02239,
+    "max_anon_huge_kib": 8386560,
+    "max_rss_kib": 8389684,
+    "perf": {
+      "dTLB-loads": 3291396076,
+      "dTLB-load-misses": 1347296159,
+      "dTLB-stores": 3264328637,
+      "dTLB-store-misses": 131654825,
+      "page-faults": 0
+    }
+  }
+}
