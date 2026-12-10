@@ -266,6 +266,10 @@ def base_env(cfg, out) -> dict:
         env["LD_PRELOAD"] = str(INTERPOSE_LIB_BPF if cfg["interpose"] == "bpf" else INTERPOSE_LIB)
         env["THP_INTERPOSE_POLICY"] = cfg["interpose"]
         env["THP_INTERPOSE_STATS"] = str(out / "interpose")   # one <out>/interpose.<pid> per process
+    # E6-E11 were measured with the handler's old 384/256 thresholds; pin them so re-runs match
+    # (the interposer default became 256/64 after the E13 sweep).
+    env.setdefault("THP_DENSITY_THRESHOLD_PAGES", "384")
+    env.setdefault("THP_RUN_THRESHOLD_PAGES", "256")
     env.update(cfg.get("env") or {})                           # per-config overrides (E9: handler thresholds)
     if cfg.get("allocator") == "tcmalloc":                     # E10: TCMalloc first, the interposer (if any) after:
         env["LD_PRELOAD"] = " ".join(filter(None, [str(TCMALLOC_LIB), env.get("LD_PRELOAD")]))   # it adopts tcmalloc's reservations

@@ -1,0 +1,8 @@
+Linux advos2026-1-2406-117 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+bea20f774ad864d3a117988e0ce4ed02752dfc04
+ M config.default.json
+ M src/interpose/bpf/thp_bpf.bpf.c
+ M src/interpose/bpf/thp_bpf_backend.c
+ M src/interpose/thp_interpose.c
+ M src/thp_handler.c
+ M src/thp_handler.h

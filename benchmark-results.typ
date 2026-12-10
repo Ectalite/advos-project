@@ -1,6 +1,6 @@
 == Experiments
 
-The study is split into twelve experiments, E1 to E12. Each one changes one group of THP settings and keeps everything else fixed, so that every effect can be traced to a single cause. E1–E5 and E7 use the project's own C kernels (`matrix`, `chase`, `hash`, `allocation`) on a 512 MiB working set, unless stated otherwise. E6 uses the external benchmarks. E1–E7 ran on the distribution kernel (Linux 6.8). E8–E11 ran on a patched Linux 6.17 that provides bpf_fault, a way to handle page faults with a BPF program inside the kernel; they study our handler itself. Finally, the most recent stable kernel (Linux 7.3.8, without bpf_fault) was used to repeat part of the study (K73) and for E12, which tests a feature added in Linux 7.2.
+The study is split into thirteen experiments, E1 to E13. Each one changes one group of THP settings and keeps everything else fixed, so that every effect can be traced to a single cause. E1–E5 and E7 use the project's own C kernels (`matrix`, `chase`, `hash`, `allocation`) on a 512 MiB working set, unless stated otherwise. E6 uses the external benchmarks. E1–E7 ran on the distribution kernel (Linux 6.8). E8–E11 ran on a patched Linux 6.17 that provides bpf_fault, a way to handle page faults with a BPF program inside the kernel; they study our handler itself. Finally, the most recent stable kernel (Linux 7.3.8, without bpf_fault) was used to repeat part of the study (K73) and for E12, which tests a feature added in Linux 7.2. E13 went back to Linux 6.8 to tune and improve our own handler.
 
 / E1 — Full sweep: the baseline experiment. It runs every combination of policy (`disabled`, `always`, `khugepaged`, `selective`), access pattern (`dense`, `sparse`, `random`, `phase`), `defrag` mode (5) and `use_zero_page` (0 or 1) on the `matrix`, `chase` and `hash` kernels, plus the `allocation` kernel. It answers: _when do huge pages help, and when do they hurt?_
 
@@ -28,6 +28,8 @@ The study is split into twelve experiments, E1 to E12. Each one changes one grou
 
 / E12 — `khugepaged` merging into mTHP sizes: since Linux 7.2, `khugepaged` can merge small pages into 16 KiB–1 MiB pages, not only 2 MiB. E12 enables one size at a time, on Linux 7.3.8, with E3's fast scanning settings. It answers: _can the kernel's background thread merge only the parts of a region that are actually used?_
 
+/ E13 — Promotion thresholds: a grid search over the two thresholds of our handler (touched pages, contiguous run) on `chase` and `matrix`, with new access patterns that use only part of each region. Two follow-ups test improvements to the handler: a promotion that starts earlier when every region fills at once (E13b), and retrying merges that fail, plus a new rule for giving memory back (E13c). It answers: _which thresholds work best, and can the handler's weak points be fixed?_
+
 #figure(
   table(
     columns: 3,
@@ -46,17 +48,18 @@ The study is split into twelve experiments, E1 to E12. Each one changes one grou
     [E11], [1 to 8 threads], [36 runs + 144],
     [K73], [E1, E3, E4 and E6 (clean) on Linux 7.3.8], [3,193 + 60 runs],
     [E12], [`khugepaged` merging into mTHP sizes (Linux 7.3.8)], [336],
+    [E13], [promotion thresholds and handler improvements (Linux 6.8)], [9,360 + 1,800 + 2,400],
   ),
-  caption: [Experiments of the study. E1–E7 ran on Linux 6.8, E8–E11 on Linux 6.17 with bpf_fault, K73 and E12 on Linux 7.3.8. "Runs" are external-benchmark runs; the other numbers are kernel or `pop_bench` samples.],
+  caption: [Experiments of the study. E1–E7 ran on Linux 6.8, E8–E11 on Linux 6.17 with bpf_fault, K73 and E12 on Linux 7.3.8, E13 on Linux 6.8. "Runs" are external-benchmark runs; the other numbers are kernel or `pop_bench` samples.],
 )
 
 == Benchmark Results
 
-This section summarises the THP study (`thp_study/`, run from 2026-12-07 to 2026-12-09). The raw data is in `thp_study/data/samples.csv`, and the detailed report is in `thp_study/REPORT.md`.
+This section summarises the THP study (`thp_study/`, run from 2026-12-07 to 2026-12-10). The raw data is in `thp_study/data/samples.csv`, and the detailed report is in `thp_study/REPORT.md`.
 
 === Setup and scope
 
-- *Host:* Intel Xeon Platinum 8276L (Cascade Lake, 16 vCPU), 31 GiB RAM, no swap. E1–E7 ran on Linux 6.8.0, E8–E11 on `6.17.0-bpf-fault+`, K73 and E12 on Linux 7.3.8. The default huge page size is 2 MiB.
+- *Host:* Intel Xeon Platinum 8276L (Cascade Lake, 16 vCPU), 31 GiB RAM, no swap. E1–E7 ran on Linux 6.8.0, E8–E11 on `6.17.0-bpf-fault+`, K73 and E12 on Linux 7.3.8, E13 on Linux 6.8.0 (a newer patch release, -155). The default huge page size is 2 MiB.
 - *The machine is a virtual machine (KVM).* The TLB benefit of a huge page in the guest also depends on how the hypervisor backs that memory, which we cannot see or control. On real hardware, the TLB gains could be larger.
 - *Two kinds of workloads:*
   - *E1–E5 and E7:* the project's own C kernels.
@@ -215,7 +218,7 @@ This section summarises the THP study (`thp_study/`, run from 2026-12-07 to 2026
 - *It handles sparse data correctly:* memory use stays at 6 MiB, while `always` and `khugepaged` (with `max_ptes_none=511`) use 514 MiB.
 - *On dense data it is as fast as `always`* (chase 127 vs 128 ms, hash 71 vs 70 ms).
 - *Filling memory is 4.5–7.7× more expensive:* about 10–15 µs per 4 KiB page, against 1.3–2.4 µs for the kernel's own page faults. Each first touch goes through the `userfaultfd` handler, followed by a synchronous `MADV_COLLAPSE`. On the `phase` pattern, the total runtime is 1.3 s, against 0.19 s for `always`.
-- *On random data it is slower than both baselines* (chase 287 ms vs 211 for `disabled` and 119 for `always`). In E1, there were 2,166 failed merges over 65 samples. E11 explains this: with random access, regions reach the density threshold only near the end of filling, so merges continue for about 0.6 s into the measured phase. Once they are done, `selective` is as fast as `always`.
+- *On random data it is slower than both baselines* (chase 287 ms vs 211 for `disabled` and 119 for `always`). In E1, there were 2,166 failed merges over 65 samples. E11 explains this: with random access, regions reach the density threshold only near the end of filling, so merges continue for about 0.6 s into the measured phase. Once they are done, `selective` is as fast as `always`. E13 shows the cause: all regions cross the threshold at the same moment, and one thread merges them one after the other.
 
 *Remark.* The rule for deciding which regions to merge works. The way it is done, with a user-space fault handler and a synchronous merge, costs too much. E6 shows how much this matters for real programs.
 
@@ -271,6 +274,7 @@ The `phase` result showed that memory filled once and then left unused is never 
 - *The cold threshold is the main trade-off.* With a short threshold, regions that are simply waiting while the rest of memory is filled look cold. They are moved to swap and merged again later, which costs 20–30% on dense data. At 1 s this almost disappears (within 3%). A better rule would be to stop ageing regions while memory is still being filled, so no long threshold is needed.
 - *Moving cold data out needs swap.* Without swap, it only splits the huge page and frees nothing. Releasing zero parts needs no swap.
 - *Detecting accesses from user space has a hidden cost.* While a region has no access rights, a system call that writes into it (for example `read()` from a file) fails instead of raising the signal. E6 hit this bug for real (see below). Detecting accesses in the kernel would avoid it; Linux's DAMON subsystem, which already tracks memory accesses for reclaim, would be a natural basis.
+- *The rule for releasing zero parts was later changed* (E13c), because it undid promotions that the promotion rule would make again.
 
 === External benchmarks (E6)
 
@@ -527,7 +531,7 @@ The project's goal is a policy that performs within 5% of `always` while using f
 - *On dense data, it matches `always` in the steady state,* but saves nothing, since every region is eventually dense.
 - *It never saves huge pages on dense, random or `phase` data.* `phase` only becomes sparse after filling, which is the job of `selective_reclaim` (E7).
 - *Including the filling cost, it is within 5% only on sparse data (3 of 12 cases).* Each merge costs about 1.1–1.3 ms per dense region and 2.5–6.4 ms per random region, on top of 4 KiB faults through the handler.
-- *The misses on random data come from the measurement window, not from lost huge pages* (E11). If the measurement started after promotion has finished, they would match `always`.
+- *The misses on random data come from the measurement window, not from lost huge pages* (E11). If the measurement started after promotion has finished, they would match `always`. E13 measured both cases and confirms it: once promotion has finished, random data gets 1.34× over 4 KiB pages, against 1.38× for `always`.
 
 === The newest kernel: Linux 7.3 (K73)
 
@@ -580,10 +584,91 @@ Since Linux 7.2, `khugepaged` can merge small pages into mTHP sizes. This is the
 - *If 2 MiB is also enabled, it wins:* `khugepaged` tries the largest size first, so "64 KiB + 2 MiB" behaves like 2 MiB only, waste included. Using mTHP merging to limit waste means giving up 2 MiB for that memory area.
 - *For our policy:* on sparse data mTHP merging uses far less memory than 2 MiB (65 against 513 MiB) without any handler, but on this CPU it gives no TLB benefit and costs CPU time. Our density rule (2 MiB only where at least 75% of the region is used) remains the better trade-off here. On CPUs that can map contiguous small pages with one TLB entry (AMD, ARM), mixing both could pay off: mTHP for partly used regions, 2 MiB for dense ones.
 
+=== Promotion thresholds (E13)
+
+Our handler promotes a 2 MiB region when either of two thresholds is reached: a number of touched pages (_density_) or a run of contiguous touched pages (_run_). Until now, only 384/256 (the default) and 1/1 (E9) were measured. E13 tries every pair from 64 to 512, on `chase` and `matrix` with 64 regions (128 MiB), 5 repetitions. It adds patterns that use only part of each region: `contiguous` (the first _p_ pages) and `scattered` (_p_ evenly spaced pages), for _p_ = 64 to 384. Each case is measured twice: right after filling, while promotions may still be running ("overlap"), and after the promotion queue is empty ("settled").
+
+#figure(
+  image("thp_study/plots/E13_threshold_tradeoff_chase.png", width: 95%),
+  caption: [E13, `chase`: speed-up over 4 KiB pages against memory used, for every threshold pair.],
+)
+
+#figure(
+  text(size: 9pt, table(
+    columns: 6,
+    align: (left, center, center, center, center, center),
+    table.header([*`chase` pattern*], [*`always`*], [*`khugepaged`*], [*384/256 (old default)*], [*256/64*], [*Memory (MiB): 4 KiB / 384/256 / 256/64 / `always`*]),
+    [dense],               [1.36 / 1.30],    [1.26], [1.31 / 1.22],     [1.36 / 1.24],     [128 / 128 / 128 / 128],
+    [random],              [1.44 / 1.38],    [1.35], [*0.63* / 1.34],   [*0.82* / 1.34],   [128 / 128 / 128 / 128],
+    [contiguous, 64 pages],[1.45 / 1.45],    [1.52], [0.94 / 0.94],     [1.25 / 1.37],     [16 / 16 / 128 / 128],
+    [contiguous, 256],     [1.28 / 1.35],    [1.21], [1.24 / 1.29],     [1.32 / 1.36],     [64 / 128 / 128 / 128],
+    [scattered, 64],       [*0.50* / 0.50],  [0.53], [0.95 / 0.97],     [0.98 / 0.95],     [16 / 16 / 16 / 128],
+    [scattered, 128],      [*0.66* / 0.64],  [0.65], [1.00 / 0.95],     [1.00 / 0.99],     [32 / 32 / 32 / 128],
+    [scattered, 384],      [1.36 / 1.37],    [1.30], [1.31 / 1.32],     [1.31 / 1.34],     [96 / 128 / 128 / 128],
+    [sparse (4 pages)],    [*0.41* / 0.42],  [0.68], [0.96 / 0.93],     [0.86 / 0.90],     [1 / 1 / 1 / 128],
+    [*geometric mean, 24 cases*], [1.04], [1.09 (12 cases)], [1.06], [*1.15*], [total 1,602 / 1,858 / 2,402 / 3,072],
+  )),
+  caption: [E13, `chase`: steady-state speed-up over 4 KiB pages, "overlap / settled". `khugepaged` (fast scanning, 3 s wait) was measured once.],
+)
+
+*Remarks.*
+- *The old default 384/256 is too cautious.* It misses regions whose first 64–128 pages are used, where a huge page still pays off (1.45× with `always`). Density 256 with run 64 catches them through the run threshold, and still leaves the scattered and sparse regions alone. It is the best pair of the sweep: 1.15× on average, against 1.06× for the old default and 1.04× for `always`, with 22% less memory than `always`. Promoting on the first touch (1/1) is the worst (0.85×). *256/64 is now the handler's default.*
+- *Our handler wins where `always` and `khugepaged` lose:* on sparse and scattered data, both kernel policies turn every touched region into a huge page and `chase` becomes *2× slower*. We think this comes from the cache, not the TLB: the test touches each page at offset 0, so inside a 2 MiB page the touched lines share their low address bits and compete for the same few cache sets. With 4 KiB pages they land on random physical frames. This is not verified, but it fits: `contiguous` data, with the same density but adjacent pages, gains 1.45× under `always`. It probably also explains the sparse `chase` slowdown in E1 and E4.
+- *`matrix` is insensitive to every policy* (within ±5%). On it, our handler only saves memory.
+- *The loss on random data is a burst of promotions, not a bad decision.* With random filling, all 64 regions cross the threshold within a few percent of the filling time. They are queued at once, and one thread merges them one after the other, about 2 ms each. When the measurement starts, 30–43 of the 64 regions are still waiting, and the merging runs on the same CPU as the program. Once the queue is empty, random data gets the full 1.34×. From the medians, the burst costs about 15 ms and then saves 32 ns per access, so it pays back after about 0.5 million accesses. A long-running program would not notice it.
+- *Filling memory is still 4–5× slower than with `always`* (212 against 44 ms), because every first touch still goes through `userfaultfd`.
+
+=== Promotion bursts and failed merges (E13b, E13c)
+
+E13b tested two options in the handler, both off by default:
+- *Early promotion:* the handler watches whether consecutive first touches jump between regions. If they do (an "interleaved" fill, as in `random`), it lowers the density threshold to 50% while the fill stays interleaved.
+- *A separate CPU for the promotion thread,* so that merging no longer takes time from the program.
+
+E13c then added a fix to the handler: a merge that fails with `EAGAIN` goes back on the queue, up to 8 times, waiting 1 to 64 ms between tries.
+
+#figure(
+  text(size: 9pt, table(
+    columns: 6,
+    align: (left, center, center, center, center, center),
+    table.header([*`chase`, overlap (settled)*], [*`always`*], [*256/64*], [*+ early 50%*], [*+ own CPU*], [*+ both*]),
+    [random],                    [1.44], [0.83 (1.40)], [0.93 (1.39)],                         [1.24 (1.40)],                    [*1.31* (1.40)],
+    [random, scattered 384],     [1.39], [0.64 (1.37)], [0.75 (1.37)],                         [1.01 (1.38)],                    [1.17 (1.37)],
+    [random, scattered 128],     [0.70], [*1.03* (1.01)], [*0.43* (0.68), memory 32 → 128 MiB], [0.97 (1.01)],                  [0.48 (0.70)],
+    [dense],                     [1.35], [1.33 (1.32)], [1.34 (1.32)],                         [*1.05* (1.07), 58 of 64 fail],   [1.05 (1.07)],
+    [contiguous 384],            [1.39], [1.30 (1.33)], [1.31 (1.32)],                         [*1.05* (1.06)],                  [1.11 (1.12)],
+    [*geometric mean, 30 cases*],[1.03], [*1.12*],      [1.09],                                [1.11],                           [1.08],
+  )),
+  caption: [E13b (Linux 6.8): speed-up over 4 KiB pages, without the requeue fix. "Random, scattered" fills a scattered layout in random order: the fill is interleaved but never becomes dense.],
+)
+
+#figure(
+  image("thp_study/plots/E13c_requeue_chase.png", width: 100%),
+  caption: [E13c, `chase` (256/64, settled): huge-page coverage and speed-up with the promotion thread on the program's CPU, on its own CPU, and on its own CPU with requeue.],
+)
+
+*Remarks.*
+- *Early promotion helps random data, but cannot tell a fill that will become dense from one that will stay sparse.* On random data it shortens filling (214 → 162 ms) and brings the steady state from 0.83 to 0.93. But on "random, scattered 128" every region reaches 50% of the threshold and is promoted: memory grows 4× and `chase` runs at 0.43×, exactly the waste the policy is meant to avoid. It is not worth enabling as it is.
+- *Most of the loss during the burst is CPU sharing.* The test pins each program to one CPU, so merging takes time directly from it. With the promotion thread on another CPU, random data goes from 0.83 to 1.24, close to `always` (1.44).
+- *But on another CPU, merges fail on data that is filled in order.* `MADV_COLLAPSE` now runs while the program is still writing, returns `EAGAIN`, and after 3 retries the region stays in 4 KiB pages: 58 of 64 dense regions failed (1.33 → 1.05). On one CPU this could not happen, because the program is stopped while the merge runs. It matters for every real multi-threaded or unpinned program (E11).
+- *Requeueing fixes it.* With the promotion thread on its own CPU and no requeue, 295 regions failed across the `chase` cases, and dense data kept only 23% of huge pages (1.07×). With requeue no region fails, coverage is back to 100%, and dense data gets 1.26×. On the program's own CPU, merges never return `EAGAIN`, so requeue changes nothing there (the geometric means, 1.09 with requeue and 1.13 without, differ mainly because of one noisy case).
+- *Own CPU plus requeue is the best combination:* 1.17× on average over the 30 `chase` cases, against 1.03× for `always`, and 1.23× on random data while promotions are still running (0.83× on one CPU). Dense and contiguous data stay 2–5% below the one-CPU runs, because the promotion thread now competes with filling. `matrix` is within ±1% in every variant.
+
+*A new rule for giving memory back (E13c).* In E7, `selective_reclaim` released the zero parts of a region as soon as 256 of its subpages were zero. This undid promotions that the promotion rule would make again: half-used regions were promoted, then shrunk. The new rule only shrinks a region that would no longer be promoted (fewer non-zero subpages than the density threshold and no run as long as the run threshold).
+
+#figure(
+  image("thp_study/plots/E13c_reclaim_rule_chase.png", width: 95%),
+  caption: [E13c, `chase`: memory and steady state of `selective_reclaim` with the old rule (E7) and the new rule.],
+)
+
+- *The new rule is consistent with promotion:* half-used regions are no longer shrunk (0–1 instead of 256) and keep their huge pages. Cold regions in `phase` are still moved out (512 → 2 MiB); that path is unchanged.
+- *But keeping the huge pages does not make `selective_reclaim` faster.* On half-used data, `chase` runs at 92–100 ns/op, against 87 for plain `selective`; on dense data 99–112 against 91. The likely cause is the access detection, which removes the access rights of every promoted region in each period, not the shrinking. It was already visible in E7. Under the old rule, a shrunk region was no longer watched, which is why the old rule looked free on half-used data. Why reclaim costs less with 256/64 than with 384/256 is unexplained.
+- *For half-used data, the old rule was the better deal:* half the memory at no extra cost. The way forward is cheaper access detection: watching only a fraction of the regions in each period, or reading the hardware's accessed bits (idle page tracking) instead of removing access rights.
+
 === Takeaways for our policy
 
 + *Target huge pages; do not enable them everywhere.* On fragmented memory, asking for huge pages per region (`MADV_HUGEPAGE` with `defrag=madvise`) kept the gains, while system-wide `always` lost them and could even be 57% slower than `never`.
-+ *Create huge pages based on density.* The rule "touched pages ≥ 50% of the region" (`max_ptes_none` ≤ 256) kept all the gains on dense data and avoided all the memory waste on sparse data.
++ *Create huge pages based on density.* The rule "touched pages ≥ 50% of the region" (`max_ptes_none` ≤ 256) kept all the gains on dense data and avoided all the memory waste on sparse data. The best thresholds for our handler are 256 touched pages or a contiguous run of 64 (E13): 1.15× over 4 KiB pages on average, against 1.04× for `always`, with 22% less memory.
++ *Spread the promotion work, and retry failed merges.* When every region becomes dense at once, a single promotion thread on the program's CPU is the bottleneck. A promotion thread on its own CPU, with failed merges retried later, gives 1.17× on average (E13c).
 + *Act early, but not in user space.* By default, `khugepaged` reacts in about 10 s, which is too late for short processes. Handling faults in user space is too slow for programs that allocate often (up to 36× slower) and does not scale with threads (E11). Moving the fault handling into the kernel with bpf_fault removed most of that cost (BFS 2.03× → 1.19×, E8). The next bottleneck is the promotion thread, which should be parallel or in the kernel too.
 + *Handle random access separately.* Merges failed most often there, and fragmentation made it worse.
 + *Give back unused memory.* Releasing zero parts of huge pages works without swap and brings memory use back to the 4 KiB level. Moving cold data out needs swap and a threshold of about 1 s. Accesses should be detected in the kernel (for example with DAMON), not by removing access rights from user space.
@@ -597,7 +682,8 @@ Since Linux 7.2, `khugepaged` can merge small pages into mTHP sizes. This is the
 
 - Measure the access-detection cost of `selective_reclaim` separately (GUPS 1.62 → 1.12).
 - Re-run E9–E11 with the fixed `perf` and the user-space-only modifier, to get TLB counters comparable with E6.
-- Run the proposed grid search of the promotion thresholds (`promo_threshold_sweep/`); only 384/256 and 1/1 were measured.
+- Check the new 256/64 thresholds and the requeue fix on the external benchmarks: E13 only used two test programs on 128 MiB. Its `chase` touches every page at offset 0, which may exaggerate the cache penalty of huge pages on sparse data.
+- Make access detection in `selective_reclaim` cheaper (watch a fraction of the regions, or use idle page tracking).
 - Report the `khugepaged` mTHP re-merging cost upstream.
 - Try 7.3's new `userfaultfd` mode for detecting accesses in `selective_reclaim`.
 - Repeat the TLB measurements on real hardware, without a hypervisor.

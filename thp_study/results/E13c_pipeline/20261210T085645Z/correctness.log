@@ -1,0 +1,645 @@
+make: Entering directory '/home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking'
+cd "/home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/" && python3 -B -m scripts.evaluation.driver --test correctness --binary "correctness=/home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/build/evaluation/release/correctness" 
+[1;33m[evaluation] WARN[0m: Managed run changes host THP settings temporarily; other applications are affected
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/phase/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/phase/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/dense/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/sparse/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/dense/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/phase/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/sparse/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/dense/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/phase/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/random/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/dense/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/random/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/phase/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/phase/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/dense/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/phase/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/dense/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/phase/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/sparse/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/random/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/random/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/dense/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/sparse/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/sparse/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/sparse/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/phase/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/random/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/dense/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/phase/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/dense/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/dense/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/phase/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/random/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/phase/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/dense/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/phase/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/random/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/sparse/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/dense/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/random/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/dense/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/sparse/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/phase/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/dense/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/phase/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/random/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/random/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/random/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/sparse/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/random/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/sparse/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/sparse/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/dense/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/sparse/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/phase/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/sparse/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/random/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/dense/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/random/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/dense/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/phase/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/phase/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/random/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/dense/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/dense/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/phase/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/random/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/random/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/sparse/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/sparse/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/dense/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/sparse/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/dense/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/random/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/sparse/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/sparse/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/phase/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/phase/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/dense/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/sparse/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/sparse/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/dense/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/random/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/sparse/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/random/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/dense/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/random/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/phase/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/sparse/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/phase/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/random/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/dense/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/sparse/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/sparse/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/sparse/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/dense/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/phase/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/random/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/dense/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/phase/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/sparse/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/dense/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/phase/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/sparse/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/sparse/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/phase/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/random/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/sparse/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/phase/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/sparse/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/dense/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/sparse/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/sparse/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/phase/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/dense/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/random/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/phase/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/sparse/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/random/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/sparse/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/phase/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/dense/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/dense/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/random/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/sparse/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/dense/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/sparse/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/random/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/random/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/random/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/phase/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/random/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/dense/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/phase/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/random/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/phase/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/phase/container/defer/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/random/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/random/container/defer+madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/random/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/dense/container/always/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/sparse/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/sparse/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/phase/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/random/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/dense/container/always/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/sparse/container/never/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/phase/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/dense/container/defer+madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/dense/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/dense/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/random/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/phase/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/random/container/never/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/random/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/dense/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: always/phase/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: disabled/sparse/container/defer/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: khugepaged/random/container/madvise/1/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;36m[evaluation] DEBUG[0m: THP parameters changed
+[1;34m[evaluation] INFO[0m: correctness: selective/phase/container/madvise/0/1, repetition 1/1, 1 iters
+[1;36m[evaluation] DEBUG[0m: child process finished
+[1;32m[correctness] OK[0m: Sample complete
+[1;34m[evaluation] INFO[0m: Reports: /home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/results/20261210T085645.420010Z-65236
+make: Leaving directory '/home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking'

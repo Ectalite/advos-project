@@ -1,9 +1,9 @@
 # Transparent Huge Pages — impact study on the CS477 THP benchmarks
 
-**Run dates:** 2026-12-07 (6.8), 2026-12-08/09 (6.17) and 2026-12-09 (7.3) · **Host:** KVM guest, Intel Xeon Platinum 8276L (16 vCPU), 31 GiB RAM, no swap, Linux 6.8.0-149-generic; findings 10–13 on `6.17.0-bpf-fault+`, findings 15–16 on mainline `7.3.8` (no bpf_fault)
-**Samples:** 4,363, all `ok` (E1 2,500 · E2 360 · E3 288 · E4 405 · E5 440 · E7 370), plus **E6:** 438 runs of external benchmarks, all `ok` (3 re-run after an interposer fix, see finding 9). On 6.17: **E8** 150, **E9** 60, **E10** 48 external runs + 40 allocation samples, **E11** 36 external runs + 144 `pop_bench` runs, all `ok` (3 E8 runs re-run, finding 10), and the K617 repeat of E1–E4, plus **E8perf** (75 runs, E8's clean subset re-run with `perf`). On 7.3: the K73 repeat of E1, E3 and E4 and **K73ext** (60 external runs), and **E12** (khugepaged collapse to mTHP sizes, 336 samples), all `ok`. Every sample is a fresh process pinned to CPU 3.
+**Run dates:** 2026-12-07 (6.8), 2026-12-08/09 (6.17), 2026-12-09 (7.3) and 2026-12-09/10 (6.8, E13) · **Host:** KVM guest, Intel Xeon Platinum 8276L (16 vCPU), 31 GiB RAM, no swap, Linux 6.8.0-149-generic (E13: 6.8.0-155-generic); findings 10–13 on `6.17.0-bpf-fault+`, findings 15–16 on mainline `7.3.8` (no bpf_fault)
+**Samples:** 4,363, all `ok` (E1 2,500 · E2 360 · E3 288 · E4 405 · E5 440 · E7 370), plus **E6:** 438 runs of external benchmarks, all `ok` (3 re-run after an interposer fix, see finding 9). On 6.17: **E8** 150, **E9** 60, **E10** 48 external runs + 40 allocation samples, **E11** 36 external runs + 144 `pop_bench` runs, all `ok` (3 E8 runs re-run, finding 10), and the K617 repeat of E1–E4, plus **E8perf** (75 runs, E8's clean subset re-run with `perf`). On 7.3: the K73 repeat of E1, E3 and E4 and **K73ext** (60 external runs), and **E12** (khugepaged collapse to mTHP sizes, 336 samples), all `ok`. Back on 6.8: **E13** (promotion-threshold sweep, 9,120 samples + 240 khugepaged-reference samples) **E13b** (burst-aware prototype, 1,800 samples) and **E13c** (requeue sweep 1,800 + reclaim 600 samples, [pipeline_e13c.sh](pipeline_e13c.sh)), all `ok`. Every sample is a fresh process pinned to CPU 3.
 **Passes:** 5 independent passes per configuration (3 for E3), in a shuffled schedule.
-**Reproduce:** `python3 thp_study/run_study.py [E1 E2 E3 E4]` and `python3 thp_study/run_fragmented.py` (E5) and `python3 thp_study/run_study.py E7` (reclaim; creates and removes a temporary swap file), and `python3 thp_study/run_external.py` (E6; `E6_SET=interpose` for the handler runs, after `make -C src/interpose`), then `../.venv-thp/bin/python thp_study/analyze.py`, `thp_study/summarize_e5.py` and `thp_study/summarize_e6.py`. On 6.17: `E6_SET=bpf617|eager617|alloc617|threads617 E6_EXP=E8_bpf_fault|E9_eager|E10_external|E11_external python3 thp_study/run_external.py`, `python3 thp_study/run_study.py E10 E11`, `compare_kernels.py` and `verdict.py`. On 7.3: `STUDY_KERNEL_TAG=k73 run_study.py E4 E3 E1`, `E6_SET=k73 E6_EXP=K73ext_clean run_external.py`, `compare_kernels.py k73 7.3 k617 6.17 K73ext E8perf` (and `k73 7.3 "" 6.8 K73ext E6`); how to run the handler on any program is in [EXTERNAL_HANDLER_HOWTO.md](EXTERNAL_HANDLER_HOWTO.md).
+**Reproduce:** `python3 thp_study/run_study.py [E1 E2 E3 E4]` and `python3 thp_study/run_fragmented.py` (E5) and `python3 thp_study/run_study.py E7` (reclaim; creates and removes a temporary swap file), and `python3 thp_study/run_external.py` (E6; `E6_SET=interpose` for the handler runs, after `make -C src/interpose`), then `../.venv-thp/bin/python thp_study/analyze.py`, `thp_study/summarize_e5.py` and `thp_study/summarize_e6.py`. On 6.17: `E6_SET=bpf617|eager617|alloc617|threads617 E6_EXP=E8_bpf_fault|E9_eager|E10_external|E11_external python3 thp_study/run_external.py`, `python3 thp_study/run_study.py E10 E11`, `compare_kernels.py` and `verdict.py`. On 7.3: `STUDY_KERNEL_TAG=k73 run_study.py E4 E3 E1`, `E6_SET=k73 E6_EXP=K73ext_clean run_external.py`, `compare_kernels.py k73 7.3 k617 6.17 K73ext E8perf` (and `k73 7.3 "" 6.8 K73ext E6`). E13: in `../promo_threshold_sweep`, `scripts/driver.py --environment managed`, then `scripts/run_khugepaged_reference.sh`, then `scripts/analyse.py --run-dir results/<run>` for each run (finding 17); how to run the handler on any program is in [EXTERNAL_HANDLER_HOWTO.md](EXTERNAL_HANDLER_HOWTO.md).
 The progress log is in [PROGRESS.md](PROGRESS.md), raw per-sample data in [data/samples.csv](data/samples.csv), and plots in [plots/](plots/).
 
 ## TL;DR
@@ -27,6 +27,7 @@ The progress log is in [PROGRESS.md](PROGRESS.md), raw per-sample data in [data/
 | **Threads** (E11) | The userfaultfd handler serializes first touches: population speeds up 1.6× from 1 to 8 threads vs 7–11× for the kernel and ~10× for bpf. GAPBS BFS overhead is a fixed ~0.2 s per trial, i.e. +10% at 1 thread, 2× at 8 (finding 13). |
 | **Newest kernel** (7.3.8, finding 15) | Same as 6.17 within noise on every external benchmark and every handler counter (0.95–1.05); population 3–10% faster. Nothing in 6.18–7.3 changes our conclusions. The large kernel effects are all between 6.8 and 6.17: baselines 0–22% faster and the `use_zero_page` change. |
 | **khugepaged → mTHP** (new in 7.2, E12) | Works, and bounds the bloat: sparse RSS 5 MiB → 17 / 65 / 257 MiB at 16 / 64 / 256 kB, vs 513 MiB at 2 MiB; `partial` data is not inflated at all below 2 MiB. But on this Intel CPU it gives no speedup, and khugepaged **retries the collapse of already-collapsed mTHP folios on every scan** (~22,000 aborted attempts/s, ~44% of a CPU at 100 ms scans; each one takes `mmap_lock` for writing and flushes the 2 MiB range), which makes dense matrix 17% *slower* at 16–64 kB. If 2 MiB is also enabled, it wins and the mTHP size is never used (finding 16). |
+| **Promotion thresholds** (E13, 6.8) | The default 384/256 is too conservative. On chase, density 256 + run 64 gives 1.15× over 4 KiB (geometric mean of 24 cases) vs 1.06× for the default and 1.04× for `always`, with 22% less memory than `always`; no threshold changes anything on matrix. Selective wins because it does not promote sparse or scattered regions, where `always` and khugepaged are **2× slower**. Its one loss is `random` while promotions are still running (0.63–0.82×): every region crosses the threshold in the same burst. Once that backlog drains, random gets the full 1.34×. **256/64 is now the default.** A burst-aware prototype shows most of the loss is CPU sharing with the pinned workload; early promotion on interleaved fills mis-promotes sparse random data (finding 17). |
 | **Goal: within 5% of `always` with fewer huge pages** | Met on sparse data (100% fewer huge pages, faster than `always`); dense = `always` with no saving; random misses only because promotion finishes ~0.6 s after population. End-to-end within 5%: 3 of 12 (finding 14). |
 
 ## What was run
@@ -525,7 +526,7 @@ The project's goal is "performance within 5% of always-THP, with fewer huge page
 - **The goal is met where it matters most: sparse data.** The handler uses no huge pages and is *faster* than `always`, which wastes 2 MiB per touched page. On dense data it delivers the same steady state as `always`.
 - **It never saves huge pages on dense, random or phase data.** Every region is eventually dense, so the decision rule promotes all of them. Phase only becomes sparse after population, which is `selective_reclaim`'s job (finding 8).
 - **End-to-end it is within 5% only on sparse data (3 of 12).** The one-time cost is the collapse: about **1.1–1.3 ms per dense region** and 2.5–6.4 ms per random region (E2). That is paid on top of 4 KiB faults through the handler.
-- **The random-pattern misses are a measurement-window effect, not lost coverage.** Promotions finish ~0.6 s after population (finding 13). A steady phase that starts after they settle would turn these into "matches `always`". The E1/E2 driver has no such wait; `--min-steady-ms` (finding 8) extends the steady phase but does not delay its start.
+- **The random-pattern misses are a measurement-window effect, not lost coverage.** Promotions finish ~0.6 s after population (finding 13). A steady phase that starts after they settle would turn these into "matches `always`". The E1/E2 driver has no such wait; `--min-steady-ms` (finding 8) extends the steady phase but does not delay its start. E13 measures both timings and confirms it: random with the promotions drained is 1.34× vs `always`'s 1.38× (finding 17).
 
 ### 15. The newest kernel: 7.3.8 (K73)
 
@@ -611,6 +612,116 @@ The comparisons are in [KERNEL_K73_vs_K617_COMPARISON.md](KERNEL_K73_vs_K617_COM
 
 **What this means for the project.** mTHP collapse is a built-in "promote at the granularity that is actually used". On sparse data it beats 2 MiB on memory (65 vs 513 MiB) with no special handler. On Intel it brings no translation benefit, though, and the re-collapse churn costs CPU and steady-state time. The handler's density rule (2 MiB only where ≥ 75% is used) still gives the better trade-off on this machine. On CPUs that coalesce contiguous PTEs (AMD, arm64 contiguous bit), a mixed policy could change the picture: mTHP for partly used regions, 2 MiB for dense ones. That was not tested.
 
+### 17. Promotion-threshold sweep (E13, kernel 6.8)
+
+**Setup.** The `promo_threshold_sweep` package builds a private copy of the project's handler with one patch: a threshold of 0 disables that trigger.
+- **Workloads and size:** chase and matrix on 64 regions (128 MiB), 20 iterations, 5 repetitions.
+- **Patterns:**
+  - `dense`, `random` (all 512 pages in a random order across all regions) and `phase`;
+  - `sparse` (4 pages per region);
+  - `contiguous` (the first *p* pages of each region) and `scattered` (*p* evenly spaced pages), for *p* = 64 / 128 / 256 / 384.
+- **Trigger modes:**
+  - `density` (promote at ≥ *d* touched pages);
+  - `run` (promote at a contiguous run ≥ *r*);
+  - `both` (whichever fires first).
+- **Thresholds:** *d*, *r* ∈ {64, 128, 256, 384, 512}, plus 1/1.
+- **Two timings:**
+  - `overlap`: the steady phase starts right after population, while promotions may still be running;
+  - `settled`: the handler's queue is drained first.
+- **Host settings:** written per sample by the managed driver (`defrag=always`, `use_zero_page=0`).
+- **Baselines:** `disabled` and `always`. The `khugepaged` reference was a separate run with fast scanning (100 ms / 65,536 pages, `max_ptes_none=511`) and a 3 s wait. Its knobs were restored afterwards.
+- **Speedup:** steady time of `disabled` / steady time of the policy, from medians. Typical noise (MAD/median) is 1.5% on chase and 0.7% on matrix; data in [data/E13_promo_sweep_summary.csv](data/E13_promo_sweep_summary.csv) and [data/E13_promo_sweep_khugepaged_summary.csv](data/E13_promo_sweep_khugepaged_summary.csv).
+
+| chase, steady speedup vs 4 KiB (overlap / settled) | `always` | khugepaged | default 384/256 | both 256/64 | RSS 4 KiB / default / 256/64 / `always` (MiB) |
+|---|---|---|---|---|---|
+| dense | 1.36 / 1.30 | 1.26 | 1.31 / 1.22 | 1.36 / 1.24 | 128 / 128 / 128 / 128 |
+| random | 1.44 / 1.38 | 1.35 | **0.63** / 1.34 | **0.82** / 1.34 | 128 / 128 / 128 / 128 |
+| contiguous 64 | 1.45 / 1.45 | 1.52 | 0.94 / 0.94 | 1.25 / 1.37 | 16 / 16 / 128 / 128 |
+| contiguous 256 | 1.28 / 1.35 | 1.21 | 1.24 / 1.29 | 1.32 / 1.36 | 64 / 128 / 128 / 128 |
+| scattered 64 | **0.50** / 0.50 | 0.53 | 0.95 / 0.97 | 0.98 / 0.95 | 16 / 16 / 16 / 128 |
+| scattered 128 | **0.66** / 0.64 | 0.65 | 1.00 / 0.95 | 1.00 / 0.99 | 32 / 32 / 32 / 128 |
+| scattered 384 | 1.36 / 1.37 | 1.30 | 1.31 / 1.32 | 1.31 / 1.34 | 96 / 128 / 128 / 128 |
+| sparse (4 pages) | **0.41** / 0.42 | 0.68 | 0.96 / 0.93 | 0.86 / 0.90 | 1 / 1 / 1 / 128 |
+| **geometric mean, 24 cases** | 1.04 | 1.09 (12 cases) | 1.06 | **1.15** | total 1,602 / 1,858 / 2,402 / 3,072 |
+
+![E13 threshold trade-off](plots/E13_threshold_tradeoff_chase.png)
+![E13 patterns](plots/E13_patterns_chase.png)
+
+- **The thresholds behave exactly as defined.** A region is promoted as soon as it has ≥ *d* touched pages (every pattern) or a run ≥ *r* (contiguous only: `scattered` never forms a run, so the `run` trigger alone never promotes it).
+- **The default 384/256 is too conservative for chase.** It misses `contiguous` 64–128, where a huge page pays even though only 12–25% of it is used (1.25–1.45× with `always`). Density 256 with run 64 catches those through the run trigger and keeps 128 MiB of huge pages off the `scattered` 64–128 and `sparse` cases. It is the best configuration in this sweep (1.15× vs 1.04× for `always` and 1.06× for the default). 1/1 (promote on first touch, finding 11) is the worst (0.85×).
+- **Where selective beats `always` and khugepaged:** sparse and low-density scattered data. Both kernel policies turn every touched region into a huge page there, and chase gets **2× slower**. We think this is cache-set conflicts, not TLB: the workload touches each selected page at offset 0, so inside a 2 MiB page the touched lines share their low physical address bits and compete for a few cache sets; with 4 KiB pages they land on random frames. This is not verified (no cache counters per set), but it fits `contiguous` (same density, adjacent pages) gaining 1.45× under `always` while `scattered` loses 2×. It probably explains the sparse chase slowdown of finding 1 as well.
+- **Matrix is insensitive to every policy** (all within ±5% except `phase`, where selective is 9–15% slower than `always`, not investigated). Selective's only gain on matrix is memory.
+- **`phase` is not interpreted:** the `disabled` baseline alone differs between the two timings (10.9 vs 14.1 ns/op), the same bimodal behaviour as in finding 15.
+- **The `random` loss is a promotion burst, not a bad decision.**
+  - **Cause.** In `random`, every region fills at the same rate, so all 64 regions cross the threshold within a few percent of the population time. For 256, the per-region count at half population is 256 ± 11. They are all queued at once, and the single promotion thread runs `MADV_COLLAPSE` serially, ~2 ms each.
+  - **Evidence.** At the start of the steady phase 30 (256/64) to 43 (384/256) of 64 regions are still queued. Only 33–55% of the memory is huge, and the steady phase (86 ms) runs alongside 127 ms of collapse work: 131 ns/op vs 108 for 4 KiB.
+  - **Settled mode.** With the queue drained, random gets 1.34–1.37×, the same as `always` (1.38×).
+  - **Break-even.** It is a measurement-window effect, as finding 14 suspected. From these medians, the burst costs ~15 ms more than 4 KiB and then saves 32 ns/op, so it pays back after ~0.5 M more accesses. That is 0.7 of the sweep's 655 k-access steady phase, so a steady phase 1.7× as long would already break even.
+  - **Population cost.** It stays 4–5× slower than `always` (212 vs 44 ms), because every first touch still goes through userfaultfd.
+
+**What this means for the project.** Lower the default thresholds to about 256/64 for TLB-bound workloads; this is now done (see below). Do *not* special-case random access by disabling the policy, since it is one of the patterns that gains most once promoted. The problem is the burst. A long-running program would not notice it at all.
+
+**New defaults.** 256/64 is now the default in `src/thp_handler.c`, `config.default.json` / `config.local.json`, the interposer (`THP_*` env defaults) and the bpf backend. `run_study.py` and `run_external.py` pin the old 384/256 so that E1–E12 re-runs still reproduce this report. All `make evaluation-correctness` samples pass with the new handler.
+
+**Burst-aware promotion prototype (E13b, 1,800 samples, 2026-12-10).**
+- **What was added:** two options in `src/thp_handler.c`, both off by default.
+  - **Interleaving detector with early promotion:** over windows of 64 first touches, the detector counts how often the faulting region changes. If more than half of them do, the fill is "interleaved", and `THP_BURST_EARLY_PERCENT` lowers the density threshold to that percentage for as long as the fill stays interleaved.
+  - **`THP_PROMOTION_CPU`:** pins the promotion thread to another CPU.
+- **Sweep changes:** the sweep gained the options `--early-pct` / `--promotion-cpu`, variants, and a `random_scattered` pattern (the scattered layout filled in random order). This pattern is the false-positive case: an interleaved fill that never becomes dense.
+- **Run:** thresholds 256/64, 5 repetitions; data in [data/E13b_burst_prototype_summary.csv](data/E13b_burst_prototype_summary.csv).
+
+| chase, overlap (settled) | `always` | 256/64 | + early 50% | + promotion CPU 4 | + both |
+|---|---|---|---|---|---|
+| random | 1.44 | 0.83 (1.40) | 0.93 (1.39) | 1.24 (1.40) | **1.31** (1.40) |
+| random_scattered 384 | 1.39 | 0.64 (1.37) | 0.75 (1.37) | 1.01 (1.38) | 1.17 (1.37) |
+| random_scattered 128 | 0.70 | **1.03** (1.01) | **0.43** (0.68), RSS 32 → 128 MiB | 0.97 (1.01) | 0.48 (0.70) |
+| dense | 1.35 | 1.33 (1.32) | 1.34 (1.32) | **1.05** (1.07), 58 of 64 regions fail | 1.05 (1.07) |
+| contiguous 384 | 1.39 | 1.30 (1.33) | 1.31 (1.32) | **1.05** (1.06) | 1.11 (1.12) |
+| geometric mean, all 30 chase cases | 1.03 | **1.12** | 1.09 | 1.11 | 1.08 |
+
+![E13b burst variants](plots/E13b_burst_variants_chase.png)
+
+- **Early promotion helps random, but the detector cannot tell dense from sparse.**
+  - **Gain on random:** promotions start halfway through population, the backlog shrinks (29 → 22 regions pending) and unregistered regions stop paying the userfaultfd round trip. Population drops 214 → 162 ms, the whole sample 300 → 242 ms, and steady state goes from 0.83 to 0.93.
+  - **The cost:** an interleaved fill looks the same whether it will end dense or sparse. In `random_scattered` 128 every region reaches 128 = 50% of 256 and is promoted. RSS grows 4× and chase runs at 0.43×: exactly the bloat and cache penalty the policy exists to avoid.
+  - **Verdict:** not worth enabling as it stands.
+- **The overlap loss is mostly the shared CPU.** The harness pins each sample to one CPU, so the promotion thread's collapse work is taken directly from the workload. On another CPU, random overlap goes from 0.83 to 1.24, or 1.31 with early promotion, close to `always` (1.44).
+- **But promotion on another CPU breaks sequential fills.**
+  - **What fails:** `MADV_COLLAPSE` now runs while the application is populating, and unregistering the next region concurrently. It returns `EAGAIN`, the 3 retries run out and the region is left at 4 KiB. Dense: 58 of 64 regions fail, steady 1.33 → 1.05.
+  - **Why it never showed before:** on one CPU the application is blocked while the collapse runs, so the race does not occur.
+  - **Relevance:** it matters for any real multi-threaded or unpinned program (E11), not just for this prototype.
+- **The new defaults reproduce:** 256/64 without the prototype gives 1.12× on chase vs 1.03× for `always` in this independent run (E13: 1.15× vs 1.04×).
+
+**E13c: EAGAIN requeue and the reclaim shrink rule (offline pipeline, 2026-12-10).**
+- **Changes in `src/thp_handler.c`:**
+  - **Requeue:** a collapse that still fails with `EAGAIN` after its immediate retries goes back on the queue, up to `THP_COLLAPSE_REQUEUES` = 8 times, with a 1 → 64 ms backoff. Regions waiting out their backoff do not block regions that are ready.
+  - **Shrink rule:** `selective_reclaim` now shrinks a region only if it would no longer be promoted: ≥ 256 all-zero subpages *and* fewer non-zero subpages than the density threshold *and* no non-zero run as long as the run threshold.
+- **Run:** [pipeline_e13c.sh](pipeline_e13c.sh) builds everything and runs the correctness suite (all `ok`). It then runs a 1,800-sample sweep (requeue on/off × promotion thread on the same or its own CPU) and 600 reclaim samples (`run_study.py E13c`: 384/256 and 256/64, the E7 setup). Last, [summarize_e13c.py](summarize_e13c.py) writes [E13c_SUMMARY.md](E13c_SUMMARY.md). All samples `ok`; host settings and swap were restored. Data: [data/E13c_requeue_sweep_summary.csv](data/E13c_requeue_sweep_summary.csv); figures from [plot_e13.py](plot_e13.py).
+
+![E13c requeue](plots/E13c_requeue_chase.png)
+
+- **Requeue fixes the failed collapses on a second CPU.** With the promotion thread on its own CPU and no requeue, 295 regions fail in total across the chase cases. Dense keeps 23% huge pages (1.07×) and contiguous 384 keeps 23% (1.08×). With requeue no region fails, coverage is back to 100%, and the speedups are 1.26× and 1.27×.
+  - The cost is a few ms of backoff per retried region, during population.
+  - On the application's own CPU no collapse ever returns `EAGAIN`, so requeue changes nothing there.
+- **Own CPU + requeue is the best combination on chase:** a geometric mean of 1.17× over all 30 cases, against 1.09× on one CPU and 1.03× for `always`. Random measured while promotions run reaches 1.23×, against 0.83× on one CPU.
+  - Dense and contiguous stay 2–5% below the single-CPU runs (1.26 vs 1.31). The promotion thread now competes with population, and the retries leave some regions at 4 KiB pages for a few ms longer.
+  - Matrix: all variants within ±1%.
+- **One noisy cell:** chase contiguous 64 with the steady phase overlapping promotion reads 0.60× on one CPU with requeue. Its repetitions split between 30 and 67–75 ns/op, with 0 requeues and the same ~19 promotions still queued as the no-requeue run (1.29×). That is the promotion backlog's timing, not requeue.
+
+![E13c reclaim](plots/E13c_reclaim_rule_chase.png)
+
+- **The shrink rule now matches the promotion rule.**
+  - **`partial` (first half of every region) is no longer shrunk:** 0–1 regions (median) instead of 256. It keeps its huge pages: 512 MiB at 384/256 as well as 256/64, where E7 shrank it to 256 MiB of 4 KiB pages.
+  - **Dense, random and sparse:** unchanged, nothing is shrunk.
+  - **`phase`:** cold regions are still paged out (512 → 2 MiB); the shrink rule does not touch that path.
+- **But keeping the huge pages does not make `selective_reclaim` faster.** On `partial`, chase is 99.6 (384/256) and 92.2 ns/op (256/64), against 86.7 for plain `selective`. On `dense` it is 111.8 / 98.8 vs 90.9, and matrix dense is 789 / 669 vs 603.
+  - **Likely cause:** the access sampling every promoted region goes through (an `mprotect` to `PROT_NONE` and a SIGSEGV each epoch), not the shrink. It was already in E7 (dense 110.7 vs 92.0).
+  - **Side effect:** under the old rule, a shrunk region left the promoted set and stopped being sampled. That is why the old rule looked free on `partial` (matrix 610 vs 609 ns/op).
+  - **Unexplained:** with the new rule, reclaim at 256/64 costs less than at 384/256 on every workload (chase dense 98.8 vs 111.8). Both promote every region; we have not found why.
+- **Net effect.**
+  - **Data that is only half used:** the old rule was the better deal, saving half the memory at no extra cost. The new rule follows the promotion policy and keeps the memory, but pays the sampling overhead.
+  - **Next step:** make sampling cheaper (sample a fraction of regions per epoch, or use the accessed bits from `/proc/self/pagemap` / idle page tracking instead of `PROT_NONE`). Or give regions that only qualify through their run a separate, cheaper shrink check.
+
 ## Limitations / caveats
 
 - **Fragmentation is synthetic:** E1–E4 ran on an unfragmented host, so `khugepaged/defrag` was never stressed. E5 covers the THP `defrag` knob with a synthetic, worst-case pattern (every other 4 KiB page held, all of it movable, proactive compaction off). Real fragmentation also involves unmovable kernel allocations, which compaction cannot undo, so real hosts can be worse for the compaction modes.
@@ -622,7 +733,7 @@ The comparisons are in [KERNEL_K73_vs_K617_COMPARISON.md](KERNEL_K73_vs_K617_COM
 - **No whole-process `perf` data in E8–E11** (Ubuntu's `perf` wrapper refused the custom kernel; fixed in the harness afterwards, finding 10): those runs have no dTLB/page-fault columns. E8perf and K73ext have them. The C workloads' own counters (E10a, E11 runs of `evaluation`) are unaffected.
 - **`perf` scope differs by kernel:** on 6.8 the events were counted in user space only (`:u`). The 6.8 `perf` binary on 6.17/7.3 counts user + kernel. dTLB miss rates are therefore compared only within 6.17/7.3, never against 6.8. GAPBS's whole-process dTLB rate is unstable between repetitions on 6.17/7.3 (0.04–13%) and is not used.
 - **The machine is a KVM guest** (16 vCPU, QEMU i440FX). Every TLB benefit of guest huge pages also depends on how the hypervisor backs that memory, which we cannot see or control. This is the most likely cause of the GAPBS dTLB spread (finding 15); all other TLB numbers were stable across repetitions, but absolute dTLB gains on bare metal could be larger.
-- **The density thresholds were not swept:** only the default (384/256) and 1/1 (finding 11) were measured.
+- **The threshold sweep (E13) is narrow:** two synthetic workloads on 128 MiB, one kernel (6.8), no external benchmarks. Its best thresholds (256/64) were not re-checked on GUPS/GAPBS/Redis. Its chase pattern touches pages at offset 0 only, which may exaggerate the cache-conflict penalty of huge pages on sparse data (finding 17).
 
 ## Changes made to the project
 
@@ -638,4 +749,9 @@ The comparisons are in [KERNEL_K73_vs_K617_COMPARISON.md](KERNEL_K73_vs_K617_COM
 4. **E6 interposer (finding 9):** new `src/interpose/` (`thp_interpose.c`, `gen_container.py`, `Makefile`, `interpose_test.c`). It builds its own patched copy of `thp_container.c` under `build/interpose/`; the project's sources are unchanged. Also new: `thp_study/run_external.py` and `summarize_e6.py`.
 5. **bpf_fault backend (finding 10):** `src/interpose/bpf/` (BPF program, `thp_bpf_backend.c`, `pop_bench.c` with the `settle_max_ms` option), built as `libthp_interpose_bpf.so`; `thp_interpose.c` gained the 6.17 `MADV_COLLAPSE` EAGAIN backoff, the `mremap` VMA-merge retry and the constructor-time BPF load (`thp_bpf_preload()`, fixes the TCMalloc deadlock). Install notes: [BPF_FAULT_INSTALL_NOTES.md](BPF_FAULT_INSTALL_NOTES.md).
 6. **Harness for E8–E14:** `run_external.py` gained per-config `env` (thresholds), `allocator` (TCMalloc via `LD_PRELOAD`), `gapbs_threads`, the sets `bpf617`/`eager617`/`alloc617`/`threads617`, and a working `perf` fallback; `summarize_e6.py` gained the TLB/fault/RSS tables and the `E6_BASE` / `E6_REF` options (baselines from another experiment); `run_study.py` gained `E10`/`E11`/`E12` (E12 in observe mode, per-size mTHP counters recorded as `mthp_<N>kB_*`); the `k73` set (finding 15); new `compare_kernels.py` (any two kernel tags: `compare_kernels.py [tag label [ref_tag ref_label [ext_new ext_ref]]]`), `verdict.py`, [EXTERNAL_HANDLER_HOWTO.md](EXTERNAL_HANDLER_HOWTO.md). TCMalloc shared library built from fleetbench's copy (`~/benchmarks/fleetbench/thp_tcmalloc_so/BUILD`).
-7. New `thp_study/` folder containing `run_study.py`, `run_fragmented.py` + `fragmenter.c` (E5), `summarize_e5.py`, `analyze.py`, `PROGRESS.md`, this report, `results/` (126 MB of raw manifests), `data/` and `plots/`. The plotting venv is at `/home/advos2026-1/gregory/.venv-thp`; the project's `.venv` has no Python interpreter.
+7. **E13 (`../promo_threshold_sweep`, finding 17):** `config.local.json` (`source_root`); `scripts/driver.py` sends the full managed-supervisor message (`defrag_scheme`, `use_zero_page`, `shrink_underused`, `enable_userfaultfd`), tries `sudo -n true` before `sudo -v`, and gained `--references-only`; new `scripts/run_khugepaged_reference.sh` (sets and restores the khugepaged knobs). The original driver is backed up outside the package. For E13b:
+   - **sweep package:** `--variants`, `--promotion-cpu`, `--reference-thresholds`, `--no-grid`, the `random_scattered` pattern in `src/sweep.c`, and `variant` / `early_promotions` in `analyse.py`. `patches/handler-triggers.patch` was regenerated for the new handler.
+   - **`src/thp_handler.c/.h`:** 256/64 defaults; the interleaving detector, `THP_BURST_EARLY_PERCENT`, `THP_PROMOTION_CPU` and the `early_promotions` counter (both options off by default).
+   - **E13c, `src/thp_handler.c/.h`:** EAGAIN requeue with backoff (`THP_COLLAPSE_REQUEUES`, `requeued_collapses`) and the reclaim shrink rule that matches the promotion rule; the sweep gained `--requeues` and the `norequeue` variant; new `thp_study/pipeline_e13c.sh`, `summarize_e13c.py`, `plot_e13.py`, and `run_study.py E13c`.
+   - **Also:** the 256/64 defaults in `config.*.json`, `thp_interpose.c`, `thp_bpf_backend.c` and `thp_bpf.bpf.c`; legacy-threshold pins in `run_study.py` and `run_external.py`.
+8. New `thp_study/` folder containing `run_study.py`, `run_fragmented.py` + `fragmenter.c` (E5), `summarize_e5.py`, `analyze.py`, `PROGRESS.md`, this report, `results/` (126 MB of raw manifests), `data/` and `plots/`. The plotting venv is at `/home/advos2026-1/gregory/.venv-thp`; the project's `.venv` has no Python interpreter.

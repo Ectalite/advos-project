@@ -1,0 +1,19 @@
+2026-12-10T08:56:45Z preflight
+2026-12-10T08:56:45Z START build_project
+2026-12-10T08:56:45Z END build_project rc=0
+2026-12-10T08:56:45Z START build_interpose
+2026-12-10T08:56:45Z END build_interpose rc=0
+2026-12-10T08:56:45Z START build_sweep
+2026-12-10T08:56:45Z END build_sweep rc=0
+2026-12-10T08:56:45Z START correctness
+2026-12-10T08:57:10Z END correctness rc=0
+2026-12-10T08:57:10Z correctness OK: /home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking/results/20261210T085645.420010Z-65236/
+2026-12-10T08:57:10Z START sweep_requeue
+2026-12-10T09:07:14Z END sweep_requeue rc=0
+2026-12-10T09:07:14Z START sweep_analyse
+2026-12-10T09:07:22Z END sweep_analyse rc=0
+2026-12-10T09:07:23Z START reclaim
+2026-12-10T09:36:21Z END reclaim rc=0
+2026-12-10T09:36:21Z START summary
+2026-12-10T09:36:21Z END summary rc=0
+2026-12-10T09:36:21Z DONE (summary: thp_study/E13c_SUMMARY.md)

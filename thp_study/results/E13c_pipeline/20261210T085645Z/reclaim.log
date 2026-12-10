@@ -1,0 +1,9 @@
+[2026-12-10 09:07:23] Study run started: experiments ['E13c']; originals journaled to `host_original.json`
+[2026-12-10 09:07:23] Temporary swap enabled: `/var/tmp/thp-study.swap` (4 GiB)
+[2026-12-10 09:07:23] E13c_reclaim/reclaim_new_rule_t384_256: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+[2026-12-10 09:22:35] E13c_reclaim/reclaim_new_rule_t384_256: END rc=0 in 912.4s, samples {'ok': 300}, vmstat {thp_fault_alloc: 19679, thp_collapse_alloc: 35118, thp_split_pmd: 8182}
+[2026-12-10 09:22:35] E13c_reclaim/reclaim_new_rule_t256_64: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+[2026-12-10 09:36:21] E13c_reclaim/reclaim_new_rule_t256_64: END rc=0 in 825.5s, samples {'ok': 300}, vmstat {thp_fault_alloc: 19766, thp_collapse_alloc: 32269, thp_split_pmd: 5298}
+[2026-12-10 09:36:21] Temporary swap removed: `/var/tmp/thp-study.swap`
+[2026-12-10 09:36:21] Host THP / khugepaged / perf settings restored to original values.
+[2026-12-10 09:36:21] Study run finished.

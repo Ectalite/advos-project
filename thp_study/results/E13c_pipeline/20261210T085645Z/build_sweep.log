@@ -1,0 +1,6 @@
+make: Entering directory '/home/advos2026-1/gregory/promo_threshold_sweep'
+cd "/home/advos2026-1/gregory/promo_threshold_sweep/" && python3 -B -m scripts.collect_src --cc "cc" --cppflags="" --cflags="-O2 -g -std=c99 -Wall -Wextra -Wpedantic" --ldflags="" --ldlibs="-pthread"
+[1;34m[SOURCE_COLLECTOR] INFO[0m: Script begin (source collector)
+[1;33m[SOURCE_COLLECTOR] WARN[0m: Previously collected build source exists, if necessary, delete /home/advos2026-1/gregory/promo_threshold_sweep/build and try again
+[1;34m[SOURCE_COLLECTOR] INFO[0m: Script DONE
+make: Leaving directory '/home/advos2026-1/gregory/promo_threshold_sweep'

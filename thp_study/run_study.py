@@ -114,13 +114,19 @@ def swap_off() -> None:
         log(f"Temporary swap removed: `{SWAPFILE}`")
 
 
-def set_reclaim_config(**values: int) -> None:
-    """Edit reclaim_* keys in config.local.json; the original text is journaled for restore()."""
+# E1-E12 were measured with the handler's old 384/256 thresholds; the project default became 256/64
+# after the E13 sweep (finding 17). Pinned here so re-runs reproduce the report.
+LEGACY_THRESHOLDS = {"density_threshold_pages": 384, "run_threshold_pages": 256}
+
+
+def set_reclaim_config(thresholds: dict | None = None, **values: int) -> None:
+    """Edit reclaim_* keys in config.local.json (and pin LEGACY_THRESHOLDS); the original text is journaled for restore()."""
     journal = json.loads(JOURNAL.read_text())
     if "config_local_backup" not in journal:
         journal["config_local_backup"] = CONFIG_LOCAL.read_text()
         JOURNAL.write_text(json.dumps(journal, indent = 2))
     config = json.loads(journal["config_local_backup"])
+    config["policy"].update(LEGACY_THRESHOLDS if thresholds is None else thresholds)
     config["policy"].update({f"reclaim_{k}": v for k, v in values.items()})
     CONFIG_LOCAL.write_text(json.dumps(config, indent = 2) + "\n")
 
@@ -149,7 +155,7 @@ def log(message: str) -> None:
 
 # ---------------------------------------------------------------- one config
 def run_config(exp: str, name: str, knobs: dict[Path, str], driver_args: list[str],
-               binaries: list[str], reclaim: dict | None = None) -> None:
+               binaries: list[str], reclaim: dict | None = None, thresholds: dict | None = None) -> None:
     if KERNEL_TAG:
         exp = f"{exp}_{KERNEL_TAG}"
     out = RESULTS / exp / name
@@ -160,8 +166,8 @@ def run_config(exp: str, name: str, knobs: dict[Path, str], driver_args: list[st
     out.mkdir(parents = True, exist_ok = True)
     for path, value in knobs.items():
         write(path, value)
-    if reclaim is not None:
-        set_reclaim_config(**reclaim)
+    if reclaim is not None or thresholds is not None:
+        set_reclaim_config(thresholds, **(reclaim or {}))
     before = vmstat_thp()
     knob_text = ", ".join(f"{p.relative_to('/sys/kernel/mm') if str(p).startswith('/sys') else p}={v}"
                           for p, v in knobs.items()) or "driver-managed only"
@@ -180,6 +186,7 @@ def run_config(exp: str, name: str, knobs: dict[Path, str], driver_args: list[st
         for sample in manifest["samples"]:
             status[sample["status"]] = status.get(sample["status"], 0) + 1
     record = {"exp": exp, "name": name, "knobs": {str(p): v for p, v in knobs.items()}, "reclaim": reclaim,
+              "thresholds": thresholds,
               "driver_args": driver_args, "binaries": binaries, "returncode": code,
               "seconds": round(time.monotonic() - started, 1), "sample_status": status,
               "kernel": os.uname().release,
@@ -338,6 +345,27 @@ def e7() -> None:
             timeline(f"chase_{pattern}_wait{wait}_{policy}", "chase", policy, pattern, wait, 3000)
 
 
+NEW_THRESHOLDS = {"density_threshold_pages": 256, "run_threshold_pages": 64}
+
+
+def e13c() -> None:
+    """selective_reclaim after the shrink-rule fix (shrink only regions that no longer qualify for
+    promotion), at the old (384/256) and new (256/64) thresholds. Same setup as E7 "main", which ran
+    the old rule at 384/256."""
+    swap_on()
+    common = ["--regions", REGIONS, "--iterations", "1", "--repetitions", str(REPS), "--min-steady-ms", "2000",
+              "--defrag_schemes", "always", "--use_zero_page", "0"]
+    try:
+        for name, thresholds in (("reclaim_new_rule_t384_256", LEGACY_THRESHOLDS),
+                                 ("reclaim_new_rule_t256_64", NEW_THRESHOLDS)):
+            run_config("E13c_reclaim", name, dict(KH_DEFAULT),
+                       [*common, "--policy", "disabled", "always", "selective", "selective_reclaim",
+                        "--pattern", "dense", "random", "phase", "partial", "sparse"],
+                       ["matrix", "chase", "hash"], reclaim = RECLAIM_DEFAULT, thresholds = thresholds)
+    finally:
+        set_reclaim_config()   # back to the pinned legacy thresholds
+
+
 TCMALLOC_LIB = Path.home() / "benchmarks/tcmalloc/libtcmalloc.so"   # Google TCMalloc, shared (see run_external.py)
 
 
@@ -392,7 +420,7 @@ def e11() -> None:
         write(uffd, uffd_before)
 
 
-EXPERIMENTS = {"E1": e1, "E2": e2, "E3": e3, "E4": e4, "E7": e7, "E10": e10, "E11": e11, "E12": e12}
+EXPERIMENTS = {"E1": e1, "E2": e2, "E3": e3, "E4": e4, "E7": e7, "E10": e10, "E11": e11, "E12": e12, "E13c": e13c}
 
 
 def main() -> int:
@@ -406,6 +434,7 @@ def main() -> int:
     if not PROGRESS.exists():
         PROGRESS.write_text("# THP study — progress log\n\n")
     save_journal()
+    set_reclaim_config()   # pins LEGACY_THRESHOLDS; restore() puts config.local.json back
     log(f"Study run started: experiments {args.experiments}; originals journaled to `{JOURNAL.name}`")
     try:
         # Allow user-space-only dTLB counters for our own processes (kernel default is 2).
