@@ -2,7 +2,7 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 \usepackage[utf8]{inputenc}
 \usepackage{array,booktabs,tikz,graphicx,xcolor}
-\usetikzlibrary{positioning}
+\usetikzlibrary{positioning,arrows.meta}
 \input{charts/colors.tex}
 
 % ---------- palette ----------
@@ -62,21 +62,29 @@
 
 \begin{document}
 
-% ---------- -1. welcome (dark) ----------
-{\setbeamercolor{background canvas}{bg=navy}
-\setbeamercolor{normal text}{fg=white}
-\setbeamertemplate{footline}{}
+% ---------- -1. welcome (light) ----------
+{\setbeamertemplate{footline}{}
 \begin{frame}[plain]
   \vspace{1.5cm}
-  {\color{amber}\large\bfseries Welcome to our project\par}
+  {\color{teal}\large\bfseries Welcome to our project\par}
   \vspace{0.3cm}
-  {\color{white}\fontsize{40}{44}\selectfont\bfseries Huge, If True\par}
+  {\color{navy}\fontsize{40}{44}\selectfont\bfseries Huge, If True\par}
   \vspace{0.35cm}
-  {\color{white}\Large Fault-guided selective huge pages:\\promote a 2\,MiB region only when its first touches say it pays off\par}
+  {\color{ink}\Large Fault-guided selective huge pages:\\promote a 2\,MiB region only when its first touches say it pays off\par}
   \vspace{0.8cm}
-  {\color{white}\Large\bfseries \teamjp{white} -- Bare metal enjoyers\par}
+  {\color{navy}\Large\bfseries \teamjp{navy} -- Bare metal enjoyers\par}
   \vspace{0.2cm}
-  {\color{mist}\large CS-477 Advanced Operating Systems \,$\cdot$\, EPFL \,$\cdot$\, Project 3\par}
+  {\color{muted}\large CS-477 Advanced Operating Systems \,$\cdot$\, EPFL \,$\cdot$\, Project 3}%
+  % top-right figure: 512 small pages become one 2 MiB page
+  \begin{tikzpicture}[remember picture,overlay,shift={([xshift=-6.5cm,yshift=-0.75cm]current page.north east)}]
+    \foreach \i in {0,...,31} \foreach \j in {0,...,15}
+      \fill[mist] (\i*0.12,-\j*0.12) rectangle ++(0.085,-0.085);
+    \node[font=\large\bfseries,text=navy,fill=white,rounded corners=3pt,inner sep=4pt] at (1.9,-0.96) {4\,KiB $\times$ 512};
+    \fill[teal,draw=white,line width=4pt,rounded corners=4pt] (2.75,-1.35) rectangle (6.0,-2.95);
+    \node[font=\normalsize\bfseries,text=white] at (4.375,-2.15) {one 2\,MiB page};
+    \draw[-{Stealth[length=8pt,width=9pt]},navy,line width=2.2pt,line cap=round]
+      (1.2,-2.05) .. controls (1.5,-2.75) and (2.0,-2.55) .. (2.55,-2.55);
+  \end{tikzpicture}\par
 \end{frame}}
 
 % ---------- 0a. THP and goal ----------
@@ -312,23 +320,17 @@
   \end{columns}
 \end{frame}
 
-% ---------- 8. conclusion (dark) ----------
-{\setbeamercolor{background canvas}{bg=navy}
-\setbeamercolor{normal text}{fg=white}
-\setbeamercolor{frametitle}{fg=white}
-\setbeamercolor{itemize item}{fg=amber}
-\setbeamercolor{enumerate body}{fg=white}\setbeamercolor{enumerate item}{fg=amber}\setbeamercolor{itemize body}{fg=white}
-\setbeamertemplate{footline}{\hspace{1.2em}{\scriptsize\color{mist}\teamjp{mist} -- Bare metal enjoyers \,$\cdot$\, CS-477}\hfill{\scriptsize\color{mist}Huge, If True \,$\cdot$\, \insertframenumber}\hspace{1.2em}\vspace{0.8em}}
-\begin{frame}{8. Conclusion}\color{white}
+% ---------- 8. conclusion ----------
+\begin{frame}{8. Conclusion}
   \begin{columns}[T]
     \begin{column}{0.46\textwidth}
-      \darkstat{good}{Met on sparse data}{0 huge pages, faster than \code{always}}
-      \darkstat{good}{1.15$\times$ vs 1.04$\times$}{our policy vs \code{always}, 22\% less memory}
-      \darkstat{amber}{Not end to end}{observing faults from user space is too slow}
+      \stat{good}{Met on sparse data}{0 huge pages, faster than \code{always}}
+      \stat{good}{1.15$\times$ vs 1.04$\times$}{our policy vs \code{always}, 22\% less memory}
+      \stat{amber!75!black}{Not end to end}{observing faults from user space is too slow}
     \end{column}
     \begin{column}{0.50\textwidth}
-      {\color{amber}\bfseries What we learned}
-      \begin{enumerate}\setlength{\itemsep}{5pt}\small\color{white}
+      {\color{teal}\bfseries What we learned}
+      \begin{enumerate}\setlength{\itemsep}{5pt}\small
         \item First-touch density predicts well.
         \item Observing faults costs more than deciding: do it in the kernel.
         \item Too early fails, everything bloats.
@@ -336,7 +338,7 @@
       \end{enumerate}
     \end{column}
   \end{columns}
-\end{frame}}
+\end{frame}
 
 % ---------- backup ----------
 \setpart{BACKUP}
