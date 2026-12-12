@@ -253,14 +253,14 @@
     \node[stp,right=0.28cm of ve] (v) {{\color{teal}\bfseries\large 4}\enspace\textbf{Test in QEMU}\\Verify the kernel and the BPF program inside QEMU};
     \node[stp,right=0.28cm of v] (u) {{\color{teal}\bfseries\large 5}\enspace\textbf{Run as a user}\\Add \code{CAP\_BPF} rights to processes to make it work};
     \draw[arr] (k) -- (t); \draw[arr] (t) -- (ve); \draw[arr] (ve) -- (v); \draw[arr] (v) -- (u);
-  \end{tikzpicture}\\[10pt]
+  \end{tikzpicture}\\[4pt]
   \raggedright
   \begin{columns}[T]
     \begin{column}{0.42\textwidth}
       \input{charts/bpf_precheck.tex}
     \end{column}
     \begin{column}{0.54\textwidth}
-      \stat{amber}{Counts only}{BPF maps 4\,KiB pages; the 2\,MiB collapse stays in user space, using \code{MADV\_COLLAPSE} like the \code{userfaultfd} handler}
+      \stat{amber}{Counts only}{BPF maps 4\,KiB pages; the 2\,MiB collapse stays in user space (\code{MADV\_COLLAPSE}) and loses \textbf{$\approx$1\,ms} per region (allocate, copy, flush the TLB)}
     \end{column}
   \end{columns}
 \end{frame}
