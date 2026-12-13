@@ -169,6 +169,14 @@ THREADS617_CONFIGS = [
 # with the same configurations on 6.17 (E8perf_clean, which also has perf counters).
 K73_CONFIGS = [c for c in BPF617_CONFIGS
                if c["name"] in ("clean__never", "clean__always", "clean__madvise_optin", "clean__interpose_selective")]
+# E14: the external set on clean memory with the handler at the old (384/256) and new (256/64) thresholds.
+NEWPOL_CONFIGS = [
+    config("clean__never", "never"),
+    config("clean__always", "always"),
+    *[config(f"clean__interpose_selective_t{d}_{r}", "madvise", interpose = "selective", cases = INTERPOSE_CASES,
+             env = {"THP_DENSITY_THRESHOLD_PAGES": str(d), "THP_RUN_THRESHOLD_PAGES": str(r)})
+      for d, r in ((384, 256), (256, 64))],
+]
 E6_SET = os.environ.get("E6_SET", "kernel")
 if E6_SET == "bpf617":
     CONFIGS = BPF617_CONFIGS
@@ -180,6 +188,8 @@ elif E6_SET == "threads617":
     CONFIGS = THREADS617_CONFIGS
 elif E6_SET == "k73":
     CONFIGS = K73_CONFIGS
+elif E6_SET == "newpol":
+    CONFIGS = NEWPOL_CONFIGS
 elif E6_SET == "interpose":
     CONFIGS = INTERPOSE_CONFIGS
 elif E6_SET == "all":

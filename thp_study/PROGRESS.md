@@ -443,3 +443,15 @@
 - `2026-12-10 09:36:21` Temporary swap removed: `/var/tmp/thp-study.swap`
 - `2026-12-10 09:36:21` Host THP / khugepaged / perf settings restored to original values.
 - `2026-12-10 09:36:21` Study run finished.
+- `2026-12-12 17:18:21` Study run started: experiments ['E14']; originals journaled to `host_original.json`
+- `2026-12-12 17:18:21` E14_newpol/t256_64: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+- `2026-12-12 17:20:36` E14_newpol/t256_64: END rc=0 in 134.9s, samples {'ok': 180}, vmstat {thp_fault_alloc: 15463, thp_collapse_alloc: 11563}
+- `2026-12-12 17:20:36` E14_newpol/t384_256: START (transparent_hugepage/khugepaged/scan_sleep_millisecs=10000, transparent_hugepage/khugepaged/pages_to_scan=4096, transparent_hugepage/khugepaged/max_ptes_none=511, transparent_hugepage/khugepaged/defrag=1, transparent_hugepage/khugepaged/alloc_sleep_millisecs=60000)
+- `2026-12-12 17:22:08` E14_newpol/t384_256: END rc=0 in 92.7s, samples {'ok': 60}, vmstat {thp_collapse_alloc: 11531}
+- `2026-12-12 17:22:08` Host THP / khugepaged / perf settings restored to original values.
+- `2026-12-12 17:22:08` Study run finished.
+- `2026-12-12 17:22:08` E14_external: START, 60 runs (4 configs, 5 cases, 3 reps); compaction_proactiveness=0
+- `2026-12-12 18:12:12` E14_external: 25/60 done, 0 failures, 0.8 h elapsed, ETA 1.2 h
+- `2026-12-12 18:55:19` E14_external: 50/60 done, 0 failures, 1.6 h elapsed, ETA 0.3 h
+- `2026-12-12 19:20:03` Host THP / khugepaged / perf settings restored to original values.
+- `2026-12-12 19:20:03` E14_external: END, 60 runs, 0 failures, 2.0 h

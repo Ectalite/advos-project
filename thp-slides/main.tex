@@ -197,9 +197,9 @@
 \begin{frame}{3. But with which benchmark?}
   \vspace{0.3em}
   \begin{columns}[T]
-    \begin{column}{0.31\textwidth}\bench{navy}{Our C kernels}{matrix, pointer chase, hash}{We choose the pattern: dense, sparse, random, phase-changing.}\end{column}
-    \begin{column}{0.31\textwidth}\bench{teal}{Redis}{in-memory key-value server}{Random keys and \code{fork()} snapshots: huge pages speed up the fork, but each copy-on-write copies 2\,MiB.}\end{column}
-    \begin{column}{0.31\textwidth}\bench{teal}{Fleetbench}{Google's ``datacenter tax'' code}{Small objects through TCMalloc, which already manages huge pages.}\end{column}
+    \begin{column}{0.31\textwidth}\bench{navy}{Our C kernels}{matrix, pointer chase, hash}{Homemade simple algorithm with predictable memory patterns}\end{column}
+    \begin{column}{0.31\textwidth}\bench{teal}{Redis}{in-memory key-value server}{Linear memory usage accross page tables}\end{column}
+    \begin{column}{0.31\textwidth}\bench{teal}{Fleetbench}{Google's datacenter benchmark}{Small objects through TCMalloc, which already manages huge pages.}\end{column}
   \end{columns}
   \vspace{6pt}
   \begin{columns}[T]
@@ -214,7 +214,8 @@
   \begin{columns}[T]
     \begin{column}{0.60\textwidth}
       \input{charts/handler_vs_always.tex}\\[2pt]
-      \cp{Linux 6.8, clean memory, median of 3}
+      \cp{Linux 6.8, clean memory, median of 3}\\[2pt]
+      {\scriptsize\textbf{dTLB miss rate} (4\,KiB $\to$ \code{always} $\to$ handler): GUPS 33 $\to$ 29 $\to$ \G{26\%}, GAPBS 32 $\to$ 17 $\to$ \G{13\%}\par}
     \end{column}
     \begin{column}{0.36\textwidth}
       \stat{bad}{3--29$\times$ slower}{programs that keep allocating: every first touch goes through user space}
@@ -237,7 +238,22 @@
     \end{column}
   \end{columns}
   \vspace{2pt}
-  \footnotesize \textbf{256/64} is the new default. Random fills promote in one burst: worker on its own CPU + retry $\Rightarrow$ \G{1.17$\times$}.
+  \footnotesize \textbf{256/64} is the new default. Where first touches mislead us:\\
+  \textbf{random}: all regions promote in one burst; worker on its own CPU + retry $\Rightarrow$ \G{1.17$\times$}\\
+  \textbf{phase} (dense fill, sparse reuse): \code{selective\_reclaim} gives memory back, \G{515 $\to$ 5\,MiB}
+\end{frame}
+
+% ---------- 5b. policy vs first results ----------
+\begin{frame}{5. The new policy against our first results}
+  \centering
+  {\scriptsize\tikz[baseline=-0.6ex]\fill[calways,rounded corners=1pt] (0,-0.09) rectangle (0.26,0.09); always\quad
+   \tikz[baseline=-0.6ex]\fill[ckh,rounded corners=1pt] (0,-0.09) rectangle (0.26,0.09); khugepaged\quad
+   \tikz[baseline=-0.6ex]\fill[cuffdold,rounded corners=1pt] (0,-0.09) rectangle (0.26,0.09); first handler, 384/256\quad
+   \tikz[baseline=-0.6ex]\fill[cuffdnew,rounded corners=1pt] (0,-0.09) rectangle (0.26,0.09); new policy, 256/64\par}\vspace{-8pt}
+  \input{charts/e14_external.tex}\hspace{0.15cm}\input{charts/policy_compare.tex}\hspace{0.1cm}\input{charts/policy_memory.tex}\\[1pt]
+  {\raggedright\cp{Left: part II's programs, one boot, median of 3. Right: sweep on 128\,MiB (khugepaged: 12 cases). Linux 6.8.}\par}
+  \vspace{4pt}
+  {\footnotesize New policy: \G{BFS 3.2$\to$1.95$\times$}, \G{GraphSAGE 8.5$\to$4.5$\times$} \;$\cdot$\; sweep: \G{1.15$\times$} vs 1.04 (\code{always}), 1.09 (khugepaged)\par}
 \end{frame}
 
 % ---------- 6a. BPF install ----------
@@ -283,17 +299,37 @@
 % ---------- 7. tcmalloc + kernel ----------
 \begin{frame}{7. What about TCMalloc and the new kernel release?}
   \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      {\color{teal}\bfseries glibc vs TCMalloc}\\[6pt]
-      \input{charts/allocator.tex}\\[8pt]
-      \small glibc: \R{0 huge pages} even with \code{always}. TCMalloc: 1\,GiB huge, and our handler's BFS penalty vanishes (\G{2.00 $\to$ 0.91$\times$}).
+    \begin{column}{0.37\textwidth}
+      {\color{teal}\bfseries Allocation-heavy churn}\\[4pt]
+      \resizebox{\linewidth}{!}{\input{charts/allocator.tex}}\\[4pt]
+      \footnotesize glibc: \R{0 huge pages} even with \code{always}: its heap is never 2\,MiB aligned. TCMalloc (Temeraire, OSDI'21) reserves aligned memory: 1\,GiB huge, 150$\times$ fewer faults.
     \end{column}
-    \begin{column}{0.48\textwidth}
-      {\color{teal}\bfseries Linux 7.3.8 vs 6.17}\\[6pt]
-      \input{charts/kernel.tex}\\[8pt]
-      \small No change that matters, except a khugepaged bug (next slide).
+    \begin{column}{0.60\textwidth}
+      {\color{teal}\bfseries Same THP settings, two allocators}\\[4pt]
+      \scriptsize\setlength{\tabcolsep}{3.5pt}
+      \begin{tabular}{@{}ll rrrr r@{}}
+        \toprule
+        & & \textbf{GUPS} & \multicolumn{3}{c}{\textbf{GAPBS}} & \textbf{huge GiB}\\
+        \cmidrule(lr){4-6}
+        & & & BFS & CC & PR & GUPS / GAPBS\\
+        \midrule
+        glibc & never        & 1.00 & 1.00 & 1.00 & 1.00 & 0 / 0\\
+              & always       & 0.65 & 0.91 & 0.74 & 0.65 & 8.0 / 4.4\\
+              & madvise      & 0.97 & 1.00 & 1.00 & 1.02 & 0 / 0\\
+              & our handler  & 0.65 & \R{2.00} & 1.19 & 0.71 & 8.0 / 4.4\\
+        \midrule
+        TCMalloc & never     & 1.04 & 0.92 & 0.95 & 1.01 & 0 / 0\\
+              & always       & 0.68 & 0.88 & 0.72 & 0.65 & 8.0 / 4.4\\
+              & madvise      & 1.04 & 0.92 & 0.94 & 1.03 & 0 / 0\\
+              & our handler  & 0.70 & \G{0.91} & 0.93 & \R{1.21} & 8.0 / \R{3.9}\\
+        \bottomrule
+      \end{tabular}\\[3pt]
+      \cp{Time vs glibc with 4\,KiB pages ($<$1: faster). Linux 6.17, median of 3.}\\[2pt]
+      \footnotesize TCMalloc reuses its reserved ranges, so our handler's BFS penalty vanishes; PageRank pays instead.
     \end{column}
   \end{columns}
+  \vspace{6pt}
+  {\footnotesize\color{teal}\bfseries Linux 7.3.8 vs 6.17:} {\footnotesize within $\pm$5\% on every program and setting, except a khugepaged bug (next slide).\par}
 \end{frame}
 
 % ---------- 7b. kernel bug ----------
@@ -338,6 +374,8 @@
       \end{enumerate}
     \end{column}
   \end{columns}
+  \vspace{4pt}
+  {\scriptsize\color{muted} Reproducible: one script per experiment, host THP settings journaled and restored; \code{make evaluation-correctness} and the \code{LD\_PRELOAD} race tests (8/8) pass.\par}
 \end{frame}
 
 % ---------- backup ----------
@@ -441,18 +479,18 @@
 \begin{frame}{\texorpdfstring{\code{selective\_reclaim}}{selective\_reclaim} gives unused huge pages back}
   \begin{columns}[T]
     \begin{column}{0.62\textwidth}
-      \includegraphics[width=\linewidth,height=0.52\textheight,keepaspectratio]{plots/E7_reclaim_main.png}\\
+      \includegraphics[width=\linewidth,height=0.44\textheight,keepaspectratio]{plots/E7_reclaim_main.png}\\
       \cp{Memory use and steady-state time with and without reclaim}
     \end{column}
     \begin{column}{0.34\textwidth}
-      \stat{good}{$-$99\%}{RSS on phase (515 $\to$ 5\,MiB, needs swap)}
-      \stat{good}{$-$50\%}{RSS on partial (515 $\to$ 259\,MiB, no swap)}
-      \stat{amber}{+1--16\%}{steady-state time on those patterns}
+      \stat{good}{$-$99\%}{phase RSS, 515 $\to$ 5\,MiB}
+      \stat{good}{$-$50\%}{partial RSS, 515 $\to$ 259\,MiB}
+      \stat{amber}{+1--16\%}{steady time on those}
     \end{column}
   \end{columns}
-  \small
+  \footnotesize
   \begin{itemize}
-    \item Cold threshold of 100--300\,ms costs 20--30\% on dense data; 1\,s brings it within 3\%.
+    \item Phase needs swap to page cold regions out. Cold threshold of 100--300\,ms costs 20--30\% on dense data; 1\,s brings it within 3\%.
     \item Detecting accesses from user space makes \code{read()} into protected regions fail; DAMON in the kernel is the suggested fix.
   \end{itemize}
 \end{frame}

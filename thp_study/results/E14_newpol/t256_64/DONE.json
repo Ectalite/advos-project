@@ -1,0 +1,56 @@
+{
+  "exp": "E14_newpol",
+  "name": "t256_64",
+  "knobs": {
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": "10000",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": "4096",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": "511",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": "1",
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": "60000"
+  },
+  "reclaim": null,
+  "thresholds": {
+    "density_threshold_pages": 256,
+    "run_threshold_pages": 64
+  },
+  "driver_args": [
+    "--regions",
+    "256",
+    "--iterations",
+    "10",
+    "--repetitions",
+    "5",
+    "--defrag_schemes",
+    "always",
+    "--use_zero_page",
+    "0",
+    "--pattern",
+    "dense",
+    "sparse",
+    "random",
+    "phase",
+    "--test",
+    "matrix",
+    "chase",
+    "hash",
+    "--policy",
+    "disabled",
+    "always",
+    "selective"
+  ],
+  "binaries": [
+    "matrix",
+    "chase",
+    "hash"
+  ],
+  "returncode": 0,
+  "seconds": 134.9,
+  "sample_status": {
+    "ok": 180
+  },
+  "kernel": "6.8.0-155-generic",
+  "vmstat_thp_delta": {
+    "thp_fault_alloc": 15463,
+    "thp_collapse_alloc": 11563
+  }
+}

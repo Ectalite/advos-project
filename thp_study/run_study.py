@@ -366,6 +366,23 @@ def e13c() -> None:
         set_reclaim_config()   # back to the pinned legacy thresholds
 
 
+def e14() -> None:
+    """E1's synthetic setup (512 MiB, defrag=always, use_zero_page=0) at the new 256/64 thresholds,
+    with selective at the old 384/256 on the same boot for a like-for-like comparison."""
+    common = [*COMMON, "--defrag_schemes", "always", "--use_zero_page", "0",
+              "--pattern", "dense", "sparse", "random", "phase"]
+    tests = ("matrix", "chase", "hash")
+    try:
+        run_config("E14_newpol", "t256_64", dict(KH_DEFAULT),
+                   [*common, "--test", *tests, "--policy", "disabled", "always", "selective"],
+                   list(tests), thresholds = NEW_THRESHOLDS)
+        run_config("E14_newpol", "t384_256", dict(KH_DEFAULT),
+                   [*common, "--test", *tests, "--policy", "selective"],
+                   list(tests), thresholds = LEGACY_THRESHOLDS)
+    finally:
+        set_reclaim_config()   # back to the pinned legacy thresholds
+
+
 TCMALLOC_LIB = Path.home() / "benchmarks/tcmalloc/libtcmalloc.so"   # Google TCMalloc, shared (see run_external.py)
 
 
@@ -420,7 +437,7 @@ def e11() -> None:
         write(uffd, uffd_before)
 
 
-EXPERIMENTS = {"E1": e1, "E2": e2, "E3": e3, "E4": e4, "E7": e7, "E10": e10, "E11": e11, "E12": e12, "E13c": e13c}
+EXPERIMENTS = {"E1": e1, "E2": e2, "E3": e3, "E4": e4, "E7": e7, "E10": e10, "E11": e11, "E12": e12, "E13c": e13c, "E14": e14}
 
 
 def main() -> int:

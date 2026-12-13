@@ -1,0 +1,5 @@
+enabled: always [madvise] never
+defrag: always defer defer+madvise [madvise] never
+use_zero_page: 1
+unprivileged_userfaultfd: 0
+swap: 
