@@ -128,10 +128,10 @@
   \begin{columns}[T]
     \begin{column}{0.47\textwidth}
       \partcard{I}{The mechanism}{1\enspace The handler}{2\enspace Without a policy}\\[8pt]
-      \partcard{III}{Making it better}{5\enspace The policy}{6\enspace A BPF handler}
+      \partcard{III}{The improvements}{5\enspace The policy}{6\enspace A BPF handler}
     \end{column}
     \begin{column}{0.47\textwidth}
-      \partcard{II}{Measuring it}{3\enspace Benchmarks}{4\enspace First results}\\[8pt]
+      \partcard{II}{The benchmarks}{3\enspace Benchmarks}{4\enspace First results}\\[8pt]
       \partcard{IV}{Going further}{7\enspace Allocators, Linux 7.3, a bug}{8\enspace Conclusion}
     \end{column}
   \end{columns}
@@ -190,7 +190,7 @@
   \end{columns}
 \end{frame}
 
-\setpart{PART II \,$\cdot$\, MEASURING IT}
+\setpart{PART II \,$\cdot$\, THE BENCHMARKS}
 % ---------- 3. benchmarks ----------
 \newcommand{\bench}[4]{% colour, name, what it is, why it is interesting
   \begin{tikzpicture}
@@ -229,7 +229,7 @@
 \end{frame}
 
 % ---------- 5. policy ----------
-\setpart{PART III \,$\cdot$\, MAKING IT BETTER}
+\setpart{PART III \,$\cdot$\, THE IMPROVEMENTS}
 \begin{frame}{5. Building the policy: choosing \texorpdfstring{$d$ and $r$}{d and r}}
   \small Promote when touched pages $\ge d$ \textbf{or} contiguous run $\ge r$. We swept every pair from 64 to 512 on 12 access patterns of the pointer chase (128\,MiB, Linux 6.8).\\[4pt]
   \begin{columns}[T]
