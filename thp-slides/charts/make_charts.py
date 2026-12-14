@@ -168,8 +168,8 @@ def main():
            ("Redis fork", [0.17, 0.18]), ("Fleetbench", [0.90, 0.93]),
            ("GAPBS CC", [0.82, 1.60]), ("GAPBS BFS", [0.93, 3.18]),
            ("GraphSAGE quotes", [0.69, 8.4]), ("GraphSAGE algo.", [0.99, 29])],
-          [("always", "always-THP"), ("uffd", "our handler")], 0.1, 40, [0.1, 0.3, 1, 3, 10, 30],
-          "time vs 4\\,KiB pages (log; left = faster)", width=5.4, row_h=0.45, label_w=2.4)
+          [("always", "always"), ("uffd", "our handler, 384/256")], 0.1, 40, [0.1, 0.3, 1, 3, 10, 30],
+          "time vs 4\\,KiB pages (log; left = faster)", width=5.4, row_h=0.45, label_w=2.4, bar_h=0.16)
 
     # Policy comparison - E13 threshold sweep (finding 17, kernel 6.8), chase on 128 MiB,
     # overlap timing, time vs 4 KiB = 1 / steady speedup. The external programs are in e14_external.
@@ -183,8 +183,8 @@ def main():
     hbars("policy_compare", [(n, [1 / a, 1 / k, 1 / o, 1 / w]) for n, a, k, o, w in sp],
           [("always", "always"), ("kh", "khugepaged"), ("uffdold", "first, 384/256"),
            ("uffdnew", "new, 256/64")], 0.3, 3, [0.5, 1, 2],
-          "chase: time vs 4\\,KiB (log)", width=1.8, row_h=0.57, label_w=1.35,
-          bar_h=0.095, show_legend=False, title="Threshold sweep", top=True,
+          "chase: time vs 4\\,KiB (log)", width=1.8, row_h=0.53, label_w=1.35,
+          bar_h=0.085, show_legend=False, title="Threshold sweep", top=True,
           label_if=lambda v: False)
     # E14 (kernel 6.8, one boot, clean memory, median of 3): slide 7's programs re-run with the
     # handler at the old 384/256 and the new 256/64 thresholds (thp_study/E14_SUMMARY.md).
@@ -196,7 +196,7 @@ def main():
            ("GraphSAGE quotes", [0.687, 8.453, 4.501]), ("GraphSAGE algo.", [1.058, 30.223, 22.362])],
           [("always", "always"), ("uffdold", "first, 384/256"), ("uffdnew", "new, 256/64")],
           0.1, 40, [0.1, 1, 10], "programs: time vs 4\\,KiB (log)",
-          width=2.3, row_h=0.5, label_w=1.75, bar_h=0.13, show_legend=False,
+          width=2.3, row_h=0.46, label_w=1.75, bar_h=0.11, show_legend=False,
           title="Programs (part II)", top=True)
     # Same rows: RSS (MiB) of the 128 MiB working set (E13 table, finding 17); last row = mean of
     # the 24 cases (totals 3,072 / 1,858 / 2,402 MiB over 24 cases).
@@ -205,8 +205,8 @@ def main():
            (128, 128, 32, 32), (128, 128, 1, 1), (3072 / 24, 128, 1858 / 24, 2402 / 24)]
     hbars("policy_memory", [("", list(m)) for m in mem],
           [("always", "always"), ("kh", "khugepaged"), ("uffdold", "first"), ("uffdnew", "new")],
-          0, 128, [0, 64, 128], "memory (MiB)", width=1.3, row_h=0.57, label_w=0.1, ref=0, suffix="", linear=True,
-          show_legend=False, vfmt=lambda v: f"{v:.0f}", bar_h=0.095, title="Memory", top=True,
+          0, 128, [0, 64, 128], "memory (MiB)", width=1.3, row_h=0.53, label_w=0.1, ref=0, suffix="", linear=True,
+          show_legend=False, vfmt=lambda v: f"{v:.0f}", bar_h=0.085, title="Memory", top=True,
           label_if=lambda v: v < 127)
 
     # Slide 2 - standard Linux (always-THP) vs our handler without a policy (thresholds 1/1),
@@ -216,15 +216,15 @@ def main():
            ("GAPBS CC", [0.769, 0.948]), ("GAPBS BFS", [0.917, 1.223]),
            ("Redis fork", [0.144, 0.817]), ("GraphSAGE quotes", [0.631, 2.557]),
            ("GraphSAGE algo.", [0.997, 9.989])],
-          [("always", "Linux always-THP"), ("nopol", "our handler, no policy")], 0.1, 12,
+          [("always", "always"), ("nopol", "our handler, no policy")], 0.1, 12,
           [0.1, 0.3, 1, 3, 10], "time vs 4\\,KiB pages (log; left = faster)",
-          width=4.4, row_h=0.42, label_w=2.3)
+          width=4.4, row_h=0.38, label_w=2.3, bar_h=0.13)
     # Huge-page memory (GiB), same runs.
     hbars("no_policy_huge",
           [("GUPS", [8190 / 1024, 8040 / 1024]), ("GraphSAGE", [7264 / 1024, 6902 / 1024]),
            ("GAPBS", [4500 / 1024, 3566 / 1024]), ("Redis", [3152 / 1024, 612 / 1024])],
-          [("always", "Linux always-THP"), ("nopol", "no policy")], 0, 8, [0, 2, 4, 6, 8],
-          "memory in huge pages (GiB)", width=3.6, row_h=0.42, label_w=1.6, ref=0, suffix="",
+          [("always", "always"), ("nopol", "no policy")], 0, 8, [0, 2, 4, 6, 8],
+          "memory in huge pages (GiB)", width=3.6, row_h=0.48, label_w=1.6, ref=0, suffix="", bar_h=0.15,
           show_legend=False, linear=True, vfmt=lambda v: f"{v:.1f}")
 
     # BPF install slide - pre-check in a QEMU guest (BPF_FAULT_INSTALL_NOTES.md), 1 thread dense.
@@ -236,36 +236,38 @@ def main():
 
     # Bug slide - khugepaged mTHP retry on 7.3.8 (MTHP_KHUGEPAGED_RETRY.md).
     lines("bug_attempts", ["1", "2", "5", "10"],
-          [("uffd", "attempts", [17.2, 40.96, 110.6, 225.3]),
+          [("uffd", "collapse attempts", [17.2, 40.96, 110.6, 225.3]),
            ("base", "folios", [8.192, 8.192, 8.192, 8.192])],
           0, 250, [0, 50, 100, 150, 200, 250], "collapses (thousands)", "seconds",
-          width=3.2, height=2.0, xpos=[1, 2, 5, 10], linear=True)
+          width=3.2, height=1.6, xpos=[1, 2, 5, 10], linear=True)
     # Dense matrix steady time vs no huge pages (none = midpoint of 604-621 ns/op).
     hbars("bug_slowdown",
           [("16\\,KiB", [709 / 612.5]), ("64\\,KiB", [716 / 612.5]), ("256\\,KiB", [637 / 612.5]),
            ("1\\,MiB", [622 / 612.5]), ("2\\,MiB", [607 / 612.5])],
           [("uffd", "slowdown")], 0.9, 1.25, [0.9, 1.0, 1.1, 1.2],
-          "dense matrix time vs no huge pages", width=3.4, row_h=0.34, label_w=1.3)
+          "dense matrix time vs 4\\,KiB pages, by collapse size", width=3.4, row_h=0.3,
+          label_w=1.3, bar_h=0.2)
 
     # Slide 6 - E8 (kernel 6.17): always vs userfaultfd vs BPF, time vs never.
     hbars("bpf",
           [("GUPS", [1 / 1.51, 1 / 1.51, 1 / 1.46]), ("GAPBS CC", [0.77, 1.23, 0.96]),
            ("GAPBS BFS", [0.92, 2.03, 1.19]), ("GraphSAGE quotes", [0.63, 5.2, 1.34]),
            ("GraphSAGE algo.", [1.00, 18.3, 5.9])],
-          [("always", "always-THP"), ("uffd", "userfaultfd"), ("bpf", "BPF")], 0.4, 30,
-          [0.5, 1, 3, 10, 30], "time vs 4\\,KiB pages (log; left = faster)", width=5.0, row_h=0.62)
+          [("always", "always"), ("uffd", "userfaultfd"), ("bpf", "BPF")], 0.4, 30,
+          [0.5, 1, 3, 10, 30], "time vs 4\\,KiB pages (log; left = faster)", width=4.6, row_h=0.52,
+          bar_h=0.12)
     # E11a: population cost per page vs threads, dense, 1 GiB.
     lines("threads", ["1", "2", "4", "8"],
           [("base", "4\\,KiB", [2.06, 1.11, 0.58, 0.30]),
            ("always", "always", [1.71, 0.55, 0.27, 0.15]),
            ("uffd", "userfaultfd", [6.58, 7.99, 5.00, 4.19]),
            ("bpf", "BPF", [4.11, 1.69, 0.87, 0.42])],
-          0.1, 10, [0.1, 0.3, 1, 3, 10], "$\\mu$s per page (log)", "threads", width=3.0, height=3.0)
+          0.1, 10, [0.1, 0.3, 1, 3, 10], "$\\mu$s per page (log)", "threads", width=3.0, height=2.5)
 
     # Slide 7 - E10a, allocation churn at 2 GiB: population ms.
     hbars("allocator",
           [("glibc", [547, 548]), ("TCMalloc", [585, 367])],
-          [("base", "4\\,KiB"), ("always", "always-THP")], 0, 600, [0, 200, 400, 600],
+          [("base", "4\\,KiB"), ("always", "always")], 0, 600, [0, 200, 400, 600],
           "population time (ms), allocation churn on 2\\,GiB", width=4.4, row_h=0.62,
           label_w=1.6, ref=0, suffix="", linear=True)
     # K73 vs K617: performance on 7.3 relative to 6.17, one dot per THP config.

@@ -42,12 +42,12 @@
 % \stat{colour}{big text}{label}  (fills the current column width)
 \newcommand{\stat}[3]{%
   \begin{tikzpicture}
-    \node[fill=card,rounded corners=5pt,inner sep=7pt,text width=\dimexpr\linewidth-14pt\relax,align=left]
+    \node[fill=card,rounded corners=5pt,inner sep=7pt,text width=\dimexpr\linewidth-14pt\relax,align=flush left]
       {{\Large\bfseries\color{#1}#2}\\[1pt]{\small #3}};
   \end{tikzpicture}\par\vspace{3pt}}
 \newcommand{\darkstat}[3]{%
   \begin{tikzpicture}
-    \node[fill=navy!85!white,rounded corners=5pt,inner sep=7pt,text width=\dimexpr\linewidth-14pt\relax,align=left,text=white]
+    \node[fill=navy!85!white,rounded corners=5pt,inner sep=7pt,text width=\dimexpr\linewidth-14pt\relax,align=flush left,text=white]
       {{\Large\bfseries\color{#1}#2}\\[1pt]{\small #3}};
   \end{tikzpicture}\par\vspace{3pt}}
 \newcommand{\G}[1]{\textcolor{good}{\textbf{#1}}}
@@ -56,6 +56,7 @@
 % team name: the Japanese part is a vector PDF from team/team-name.typ (no CJK fonts in pdflatex)
 \newcommand{\teamjp}[1]{\raisebox{-0.17em}{\includegraphics[height=1.05em]{team/team-name-#1.pdf}}}
 
+\hyphenation{TCMalloc Fleetbench GraphSAGE}
 \title{Huge, If True}
 \subtitle{Fault-guided selective huge pages}
 \date{}
@@ -70,7 +71,7 @@
   \vspace{0.3cm}
   {\color{navy}\fontsize{40}{44}\selectfont\bfseries Huge, If True\par}
   \vspace{0.35cm}
-  {\color{ink}\Large Fault-guided selective huge pages:\\promote a 2\,MiB region only when its first touches say it pays off\par}
+  {\color{ink}\Large Fault-guided selective huge pages:\\promote a 2\,MiB region only when its first touches are dense\par}
   \vspace{0.8cm}
   {\color{navy}\Large\bfseries \teamjp{navy} -- Bare metal enjoyers\par}
   \vspace{0.2cm}
@@ -101,15 +102,15 @@
         \node[font=\small\bfseries,text=white] at (1.9,-3.15) {one 2\,MiB page};
         \node[font=\small\bfseries,text=ink,anchor=south west] at (0,0.02) {4\,KiB pages};
       \end{tikzpicture}\\[10pt]
-      \small Linux: \code{always} / \code{madvise} / \code{never}, plus \code{khugepaged} and \code{MADV\_COLLAPSE}.
+      \small Linux modes: \code{always}, \code{madvise}, \code{never}.\\ Merging later: khugepaged (background) or \code{MADV\_COLLAPSE} (on request).
     \end{column}
     \begin{column}{0.44\textwidth}
       {\color{teal}\bfseries The trade-off with \code{always}}\\[6pt]
-      \stat{good}{$-$31 to $-$43\%}{time on dense data}
+      \stat{good}{$-$31 to $-$43\%}{steady-state time, dense data}
       \stat{bad}{88$\times$}{memory on sparse data}
       \vspace{6pt}
       {\color{teal}\bfseries Our goal}\\[6pt]
-      \stat{teal}{$\le$ 5\% slower}{than always-THP, with fewer huge pages, by promoting only regions whose first touches are dense}
+      \stat{teal}{$\le$ 5\% slower}{than \code{always}, with fewer huge pages: promote only the regions whose first touches are dense}
     \end{column}
   \end{columns}
 \end{frame}
@@ -131,45 +132,47 @@
     \end{column}
     \begin{column}{0.47\textwidth}
       \partcard{II}{Measuring it}{3\enspace Benchmarks}{4\enspace First results}\\[8pt]
-      \partcard{IV}{Going further}{7\enspace TCMalloc, kernel, bug}{8\enspace Conclusion}
+      \partcard{IV}{Going further}{7\enspace Allocators, Linux 7.3, a bug}{8\enspace Conclusion}
     \end{column}
   \end{columns}
 \end{frame}
 
 \setpart{PART I \,$\cdot$\, THE MECHANISM}
 % ---------- 1. handler ----------
-\begin{frame}{1. Starting by building a \texorpdfstring{\code{userfaultfd}}{userfaultfd} handler}
+\begin{frame}{1. A \texorpdfstring{\code{userfaultfd}}{userfaultfd} handler that counts first touches}
   \centering
   \vspace{0.6em}
   \begin{tikzpicture}[
-      box/.style={fill=card,rounded corners=4pt,inner sep=5pt,text width=2.9cm,align=left,font=\scriptsize,minimum height=1.5cm},
+      box/.style={fill=card,rounded corners=4pt,inner sep=5pt,text width=2.75cm,align=left,font=\scriptsize,minimum height=1.5cm},
       hot/.style={box,fill=teal!15},
       arr/.style={-latex,thick,teal},
       lab/.style={font=\scriptsize\itshape,text=muted}]
     \node[box] (app) {\textbf{Application}\\first touch of a 4\,KiB page};
-    \node[hot,right=0.5cm of app] (h) {\textbf{Handler thread}\\count touched pages and longest run per 2\,MiB region};
-    \node[box,right=0.5cm of h] (q) {\textbf{Threshold?}\\unregister the region, queue it};
-    \node[hot,right=0.5cm of q] (w) {\textbf{Promotion worker}\\\code{MADV\_COLLAPSE}};
+    \node[hot,right=0.45cm of app] (h) {\textbf{Handler thread}\\count touched pages and longest run per 2\,MiB region};
+    \node[box,right=0.45cm of h] (q) {\textbf{Threshold reached?}\\unregister the region, queue it};
+    \node[hot,right=0.45cm of q] (w) {\textbf{Promotion worker}\\\code{MADV\_COLLAPSE}};
     \draw[arr] (app) -- (h);
     \draw[arr] (h) -- (q);
     \draw[arr] (q) -- (w);
     \draw[arr,bad] (w.south) -- ++(0,-0.45) -| node[pos=0.25,below,lab]{then: one TLB entry per 2\,MiB, no more faults} (app.south);
   \end{tikzpicture}
-  \vspace{1.2em}
+  \vspace{0.1em}
 
-  \begin{columns}[T]
-    \begin{column}{0.37\textwidth}\stat{teal}{\code{selective}}{promote a region once it has $\ge d$ touched pages or a contiguous run $\ge r$; never give it back}\end{column}
-    \begin{column}{0.37\textwidth}\stat{teal}{\code{selective\_reclaim}}{\code{selective}, plus a thread that samples promoted regions: frees zero-filled parts, pages out cold ones}\end{column}
-    \begin{column}{0.20\textwidth}
-      {\footnotesize\textbf{\code{LD\_PRELOAD}}: any program, blocks $\ge$ 4\,MiB\\[6pt]
-      \textbf{Tests} caught 2 bugs}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.36\textwidth}\stat{teal}{\code{selective}}{promote a region once it has \mbox{$\ge d$} touched pages or a contiguous run \mbox{$\ge r$}; keep the huge page}\end{column}
+    \begin{column}{0.36\textwidth}\stat{teal}{\code{selective\_reclaim}}{\code{selective}, plus a thread that samples promoted regions: frees zero-filled parts, pages out cold ones}\end{column}
+    \begin{column}{0.24\textwidth}
+      {\footnotesize\textbf{\code{LD\_PRELOAD} library:} unmodified programs get a handler for every block $\ge$~4\,MiB.}
     \end{column}
   \end{columns}
+  \vspace{2pt}
+  {\raggedright\footnotesize\textbf{Tests pass:} \code{make evaluation-correctness} (with racing first touches) and the library's own tests.\\
+  \textbf{Two bugs} from failed GAPBS runs, fixed: \code{read()} into a sampled region got \code{EFAULT}; a crash looped forever.\par}
 \end{frame}
 
 % ---------- 2. no policy ----------
 \begin{frame}{2. Testing it without a policy}
-  \small Promote every 2\,MiB region on its first fault, and compare with standard Linux (Linux 6.17).\\[2pt]
+  \small Thresholds $d = r = 1$: collapse every 2\,MiB region on its first fault. Linux 6.17, median of 3.\\[2pt]
   \begin{columns}[T]
     \begin{column}{0.56\textwidth}
       \input{charts/no_policy_time.tex}
@@ -181,9 +184,9 @@
   \end{columns}
   \vspace{2pt}
   \begin{columns}[T]
-    \begin{column}{0.31\textwidth}\stat{bad}{10$\times$ slower}{GraphSAGE: every new block faults}\end{column}
-    \begin{column}{0.31\textwidth}\stat{bad}{51\% fail}{collapses while still being written}\end{column}
-    \begin{column}{0.31\textwidth}\stat{bad}{All promoted}{sparse too: same bloat as \code{always}}\end{column}
+    \begin{column}{0.31\textwidth}\stat{bad}{10$\times$ slower}{GraphSAGE: every new block faults to the handler}\end{column}
+    \begin{column}{0.31\textwidth}\stat{bad}{51\% fail}{of GAPBS collapses: the region is still being written}\end{column}
+    \begin{column}{0.31\textwidth}\stat{bad}{All promoted}{sparse regions too \mbox{(32 of 32)}, as with \code{always}}\end{column}
   \end{columns}
 \end{frame}
 
@@ -191,26 +194,26 @@
 % ---------- 3. benchmarks ----------
 \newcommand{\bench}[4]{% colour, name, what it is, why it is interesting
   \begin{tikzpicture}
-    \node[fill=card,rounded corners=5pt,inner sep=7pt,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=2.35cm,anchor=north west] at (0,0)
+    \node[fill=card,rounded corners=5pt,inner sep=7pt,text width=\dimexpr\linewidth-14pt\relax,align=flush left,minimum height=2.35cm,anchor=north west] at (0,0)
       {{\large\bfseries\color{#1}#2}\\[1pt]{\scriptsize\color{muted}#3}\\[4pt]{\footnotesize #4}};
   \end{tikzpicture}}
-\begin{frame}{3. But with which benchmark?}
+\begin{frame}{3. Benchmarks: our C workloads and five programs}
   \vspace{0.3em}
   \begin{columns}[T]
-    \begin{column}{0.31\textwidth}\bench{navy}{Our C kernels}{matrix, pointer chase, hash}{Homemade simple algorithm with predictable memory patterns}\end{column}
-    \begin{column}{0.31\textwidth}\bench{teal}{Redis}{in-memory key-value server}{Linear memory usage accross page tables}\end{column}
-    \begin{column}{0.31\textwidth}\bench{teal}{Fleetbench}{Google's datacenter benchmark}{Small objects through TCMalloc, which already manages huge pages.}\end{column}
+    \begin{column}{0.31\textwidth}\bench{navy}{Our C workloads}{matrix, pointer chase, hash}{512\,MiB, with the access pattern we choose: dense, sparse, random or phase.}\end{column}
+    \begin{column}{0.31\textwidth}\bench{teal}{Redis}{in-memory key-value store}{GET, SET, LPUSH on 4\,M keys; a \code{fork} for a snapshot copies its page tables.}\end{column}
+    \begin{column}{0.31\textwidth}\bench{teal}{Fleetbench}{Google's datacenter benchmark}{9 suites of small objects, through its own TCMalloc, which is huge-page aware.}\end{column}
   \end{columns}
   \vspace{6pt}
   \begin{columns}[T]
-    \begin{column}{0.31\textwidth}\bench{teal}{GraphBench}{graph neural networks}{Big graph tensors read in irregular order, plus many short-lived allocations.}\end{column}
-    \begin{column}{0.31\textwidth}\bench{muted}{GAPBS}{reference: graph algorithms}{Same access as GraphBench without Python; the graph size is one parameter.}\end{column}
-    \begin{column}{0.31\textwidth}\bench{muted}{GUPS}{reference: random table updates}{Almost every access misses the TLB: the largest gain huge pages can give.}\end{column}
+    \begin{column}{0.31\textwidth}\bench{teal}{GraphBench}{GraphSAGE neural network}{Datasets quotes and algo.; 5,150 blocks $\ge$~4\,MiB allocated per run.}\end{column}
+    \begin{column}{0.31\textwidth}\bench{muted}{GAPBS}{reference: graph algorithms}{BFS, connected components (CC) and PageRank (PR) on a $2^{25}$-vertex graph, 8 threads.}\end{column}
+    \begin{column}{0.31\textwidth}\bench{muted}{GUPS}{reference: random table updates}{8\,GiB table: 33\% of accesses miss the TLB, the most of all our programs.}\end{column}
   \end{columns}
 \end{frame}
 
 % ---------- 4. first results ----------
-\begin{frame}{4. Slow, but in some cases interesting results}
+\begin{frame}{4. First results: slow when programs allocate, best on GUPS}
   \begin{columns}[T]
     \begin{column}{0.60\textwidth}
       \input{charts/handler_vs_always.tex}\\[2pt]
@@ -218,56 +221,57 @@
       {\scriptsize\textbf{dTLB miss rate} (4\,KiB $\to$ \code{always} $\to$ handler): GUPS 33 $\to$ 29 $\to$ \G{26\%}, GAPBS 32 $\to$ 17 $\to$ \G{13\%}\par}
     \end{column}
     \begin{column}{0.36\textwidth}
-      \stat{bad}{3--29$\times$ slower}{programs that keep allocating: every first touch goes through user space}
-      \stat{good}{1.62$\times$ GUPS}{best of all configurations}
-      \stat{good}{0 huge pages}{on sparse data (6 vs 514\,MiB), faster than \code{always}}
+      \stat{bad}{1.6--29$\times$ slower}{GAPBS, GraphSAGE: every first touch goes to user space}
+      \stat{good}{$-$38\% time}{on GUPS, the best result of all (\code{always}: $-$31\%)}
+      \stat{good}{0 huge pages}{on sparse data \mbox{(6 vs 514\,MiB)}, faster than \code{always}}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ---------- 5. policy ----------
 \setpart{PART III \,$\cdot$\, MAKING IT BETTER}
-\begin{frame}{5. Building the policy}
-  \small Promote when touched pages $\ge d$ \textbf{or} contiguous run $\ge r$.\\[4pt]
+\begin{frame}{5. Building the policy: choosing \texorpdfstring{$d$ and $r$}{d and r}}
+  \small Promote when touched pages $\ge d$ \textbf{or} contiguous run $\ge r$. We swept every pair from 64 to 512 on 12 access patterns of the pointer chase (128\,MiB, Linux 6.8).\\[4pt]
   \begin{columns}[T]
     \begin{column}{0.53\textwidth}
-      \includegraphics[width=\linewidth]{plots/E13_threshold_tradeoff_chase.png}
+      \includegraphics[width=\linewidth,height=0.43\textheight,keepaspectratio]{plots/E13_threshold_tradeoff_chase.png}
     \end{column}
     \begin{column}{0.45\textwidth}
-      \includegraphics[width=\linewidth]{plots/E13_patterns_chase.png}
+      \includegraphics[width=\linewidth,height=0.43\textheight,keepaspectratio]{plots/E13_patterns_chase.png}
     \end{column}
   \end{columns}
   \vspace{2pt}
-  \footnotesize \textbf{256/64} is the new default. Where first touches mislead us:\\
-  \textbf{random}: all regions promote in one burst; worker on its own CPU + retry $\Rightarrow$ \G{1.17$\times$}\\
-  \textbf{phase} (dense fill, sparse reuse): \code{selective\_reclaim} gives memory back, \G{515 $\to$ 5\,MiB}
+  \footnotesize $d/r$ = \textbf{256/64} is the new default (was 384/256). Where first touches mislead the policy:\\
+  \textbf{random}: all 64 regions cross the threshold at once and wait for one worker: \R{1.2$\times$ slower} until it is done; with the worker on its own CPU and requeue: \G{$-$19\% time}\\
+  \textbf{phase} (dense fill, sparse reuse): \code{selective\_reclaim} pages cold regions out, \G{515 $\to$ 5\,MiB}
 \end{frame}
 
 % ---------- 5b. policy vs first results ----------
-\begin{frame}{5. The new policy against our first results}
+\begin{frame}{5. New thresholds against our first results}
   \centering
   {\scriptsize\tikz[baseline=-0.6ex]\fill[calways,rounded corners=1pt] (0,-0.09) rectangle (0.26,0.09); always\quad
    \tikz[baseline=-0.6ex]\fill[ckh,rounded corners=1pt] (0,-0.09) rectangle (0.26,0.09); khugepaged\quad
-   \tikz[baseline=-0.6ex]\fill[cuffdold,rounded corners=1pt] (0,-0.09) rectangle (0.26,0.09); first handler, 384/256\quad
-   \tikz[baseline=-0.6ex]\fill[cuffdnew,rounded corners=1pt] (0,-0.09) rectangle (0.26,0.09); new policy, 256/64\par}\vspace{-8pt}
+   \tikz[baseline=-0.6ex]\fill[cuffdold,rounded corners=1pt] (0,-0.09) rectangle (0.26,0.09); first thresholds, 384/256\quad
+   \tikz[baseline=-0.6ex]\fill[cuffdnew,rounded corners=1pt] (0,-0.09) rectangle (0.26,0.09); new thresholds, 256/64\par}\vspace{-8pt}
   \input{charts/e14_external.tex}\hspace{0.15cm}\input{charts/policy_compare.tex}\hspace{0.1cm}\input{charts/policy_memory.tex}\\[1pt]
   {\raggedright\cp{Left: part II's programs, one boot, median of 3. Right: sweep on 128\,MiB (khugepaged: 12 cases). Linux 6.8.}\par}
   \vspace{4pt}
-  {\footnotesize New policy: \G{BFS 3.2$\to$1.95$\times$}, \G{GraphSAGE 8.5$\to$4.5$\times$} \;$\cdot$\; sweep: \G{1.15$\times$} vs 1.04 (\code{always}), 1.09 (khugepaged)\par}
+  {\raggedright\footnotesize\textbf{Programs:} BFS \G{3.2$\times$ $\to$ 1.95$\times$} slower, GraphSAGE quotes \G{8.5$\times$ $\to$ 4.5$\times$} slower.\\
+   \textbf{Sweep:} \G{$-$13\% time} with 256/64, against $-$4\% for \code{always} and $-$8\% for khugepaged.\par}
 \end{frame}
 
 % ---------- 6a. BPF install ----------
-\begin{frame}{6. How to make it faster? A BPF fault handler}
-  \small Idea: count touches \textbf{in the kernel, in the faulting thread} with \code{bpf\_fault} (SOSP'26). What it took to install:\\[8pt]
+\begin{frame}{6. Counting first touches in the kernel with BPF}
+  \small \code{bpf\_fault} (SOSP'26) runs a BPF program on each page fault, \textbf{in the kernel, in the faulting thread}: no round trip to user space. Installing it took five steps:\\[8pt]
   \centering
   \begin{tikzpicture}[
-      stp/.style={fill=card,rounded corners=4pt,inner sep=4pt,text width=2.12cm,align=left,font=\scriptsize,minimum height=2.0cm},
+      stp/.style={fill=card,rounded corners=4pt,inner sep=4pt,text width=2.12cm,align=flush left,font=\scriptsize,minimum height=2.0cm},
       arr/.style={-latex,thick,teal}]
     \node[stp] (k) {{\color{teal}\bfseries\large 1}\enspace\textbf{Patched kernel}\\Build Linux 6.17 with the \code{bpf\_fault} fork};
     \node[stp,right=0.28cm of k] (t) {{\color{teal}\bfseries\large 2}\enspace\textbf{Toolchain}\\\code{libbpf} and \code{bpftool} from the kernel tree};
-    \node[stp,right=0.28cm of t] (ve) {{\color{teal}\bfseries\large 3}\enspace\textbf{Verifier}\\Adapt the \code{userfaultfd} handler, check it with the BPF verifier};
-    \node[stp,right=0.28cm of ve] (v) {{\color{teal}\bfseries\large 4}\enspace\textbf{Test in QEMU}\\Verify the kernel and the BPF program inside QEMU};
-    \node[stp,right=0.28cm of v] (u) {{\color{teal}\bfseries\large 5}\enspace\textbf{Run as a user}\\Add \code{CAP\_BPF} rights to processes to make it work};
+    \node[stp,right=0.28cm of t] (ve) {{\color{teal}\bfseries\large 3}\enspace\textbf{Verifier}\\Port the touch counting to BPF and pass the BPF verifier};
+    \node[stp,right=0.28cm of ve] (v) {{\color{teal}\bfseries\large 4}\enspace\textbf{Test in QEMU}\\Verify the kernel and the BPF program in QEMU};
+    \node[stp,right=0.28cm of v] (u) {{\color{teal}\bfseries\large 5}\enspace\textbf{Run as a user}\\Each benchmark gets \code{CAP\_BPF} (ambient)};
     \draw[arr] (k) -- (t); \draw[arr] (t) -- (ve); \draw[arr] (ve) -- (v); \draw[arr] (v) -- (u);
   \end{tikzpicture}\\[4pt]
   \raggedright
@@ -276,82 +280,94 @@
       \input{charts/bpf_precheck.tex}
     \end{column}
     \begin{column}{0.54\textwidth}
-      \stat{amber}{Counts only}{BPF maps 4\,KiB pages; the 2\,MiB collapse stays in user space (\code{MADV\_COLLAPSE}) and loses \textbf{$\approx$1\,ms} per region (allocate, copy, flush the TLB)}
+      \stat{amber}{Counts only}{\code{bpf\_fault} cannot map a 2\,MiB page: the kernel maps 4\,KiB pages, and the collapse stays in user space (\code{MADV\_COLLAPSE}: \textbf{1.1--1.3\,ms} per region to allocate, copy and flush the TLB)}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ---------- 6b. BPF results ----------
-\begin{frame}{6. A BPF fault handler: the results}
+\begin{frame}{6. BPF handler results: lower cost, scales with threads}
   \begin{columns}[T]
     \begin{column}{0.54\textwidth}
       \input{charts/bpf.tex}\\[2pt]
-      \cp{Linux 6.17, same policy in both handlers}
+      \cp{Linux 6.17, both at 384/256 (slide 7 ran on 6.8)}
     \end{column}
     \begin{column}{0.44\textwidth}
       \input{charts/threads.tex}\\[2pt]
-      \cp{First-touch cost, dense 1\,GiB}
+      \cp{First-touch cost while filling 1\,GiB densely}
     \end{column}
   \end{columns}
+  \vspace{4pt}
+  {\footnotesize
+  \textbf{Lower cost:} BFS \G{2.03$\times$ $\to$ 1.19$\times$} slower, GraphSAGE algo.\ \G{18.3$\times$ $\to$ 5.9$\times$}, quotes \G{5.2$\times$ $\to$ 1.34$\times$}.\\
+  \textbf{Scales:} from 1 to 8 threads, filling gets 1.6$\times$ faster with \code{userfaultfd} (one handler thread), \G{9.8$\times$} with BPF.\\
+  \textbf{Still slower than \code{always}:} every new block is still registered and promoted from user space.\par}
 \end{frame}
 
 \setpart{PART IV \,$\cdot$\, GOING FURTHER}
 % ---------- 7. tcmalloc + kernel ----------
-\begin{frame}{7. What about TCMalloc and the new kernel release?}
+\begin{frame}{7. glibc vs TCMalloc, and Linux 7.3}
   \begin{columns}[T]
     \begin{column}{0.37\textwidth}
       {\color{teal}\bfseries Allocation-heavy churn}\\[4pt]
       \resizebox{\linewidth}{!}{\input{charts/allocator.tex}}\\[4pt]
-      \footnotesize glibc: \R{0 huge pages} even with \code{always}: its heap is never 2\,MiB aligned. TCMalloc (Temeraire, OSDI'21) reserves aligned memory: 1\,GiB huge, 150$\times$ fewer faults.
+      \footnotesize glibc: \R{6\,MiB of 2\,GiB} in huge pages, even with \code{always}: its small-object heap is not 2\,MiB aligned. TCMalloc (Temeraire, OSDI'21) allocates in aligned 2\,MiB spans: \G{1\,GiB} in huge pages, 150$\times$ fewer faults.
     \end{column}
     \begin{column}{0.60\textwidth}
       {\color{teal}\bfseries Same THP settings, two allocators}\\[4pt]
       \scriptsize\setlength{\tabcolsep}{3.5pt}
-      \begin{tabular}{@{}ll rrrr r@{}}
+      \begin{tabular}{@{}ll rrrr rr@{}}
         \toprule
-        & & \textbf{GUPS} & \multicolumn{3}{c}{\textbf{GAPBS}} & \textbf{huge GiB}\\
-        \cmidrule(lr){4-6}
-        & & & BFS & CC & PR & GUPS / GAPBS\\
+        & & \multicolumn{4}{c}{\textbf{time} vs glibc, 4\,KiB pages} & \multicolumn{2}{c}{\textbf{huge pages} (GiB)}\\
+        \cmidrule(lr){3-6}\cmidrule(l){7-8}
+        & & GUPS & BFS & CC & PR & GUPS & GAPBS\\
         \midrule
-        glibc & never        & 1.00 & 1.00 & 1.00 & 1.00 & 0 / 0\\
-              & always       & 0.65 & 0.91 & 0.74 & 0.65 & 8.0 / 4.4\\
-              & madvise      & 0.97 & 1.00 & 1.00 & 1.02 & 0 / 0\\
-              & our handler  & 0.65 & \R{2.00} & 1.19 & 0.71 & 8.0 / 4.4\\
+        glibc & never        & 1.00 & 1.00 & 1.00 & 1.00 & -- & --\\
+              & always       & 0.65 & 0.91 & 0.74 & 0.65 & 8.0 & 4.4\\
+              & madvise      & 0.97 & 1.00 & 1.00 & 1.02 & -- & --\\
+              & our handler  & 0.65 & \R{2.00} & 1.19 & 0.71 & 8.0 & 4.4\\
         \midrule
-        TCMalloc & never     & 1.04 & 0.92 & 0.95 & 1.01 & 0 / 0\\
-              & always       & 0.68 & 0.88 & 0.72 & 0.65 & 8.0 / 4.4\\
-              & madvise      & 1.04 & 0.92 & 0.94 & 1.03 & 0 / 0\\
-              & our handler  & 0.70 & \G{0.91} & 0.93 & \R{1.21} & 8.0 / \R{3.9}\\
+        TCMalloc & never     & 1.04 & 0.92 & 0.95 & 1.01 & -- & --\\
+              & always       & 0.68 & 0.88 & 0.72 & 0.65 & 8.0 & 4.4\\
+              & madvise      & 1.04 & 0.92 & 0.94 & 1.03 & -- & --\\
+              & our handler  & 0.70 & \G{0.91} & 0.93 & \R{1.21} & 8.0 & \R{3.9}\\
         \bottomrule
       \end{tabular}\\[3pt]
-      \cp{Time vs glibc with 4\,KiB pages ($<$1: faster). Linux 6.17, median of 3.}\\[2pt]
-      \footnotesize TCMalloc reuses its reserved ranges, so our handler's BFS penalty vanishes; PageRank pays instead.
+      \cp{BFS, CC (connected components), PR (PageRank): the GAPBS kernels. $<$1: faster. --: no huge pages. Linux 6.17, median of 3.}\\[2pt]
+      \footnotesize With TCMalloc, BFS reuses ranges the handler already promoted: \G{2.00 $\to$ 0.91}. PageRank gets slower (\R{1.21}), which we have not explained.
     \end{column}
   \end{columns}
   \vspace{6pt}
-  {\footnotesize\color{teal}\bfseries Linux 7.3.8 vs 6.17:} {\footnotesize within $\pm$5\% on every program and setting, except a khugepaged bug (next slide).\par}
+  {\footnotesize\color{teal}\bfseries Linux 7.3.8 vs 6.17:} {\footnotesize all programs and settings within $\pm$5\%. A new khugepaged feature has a bug (next slide).\par}
 \end{frame}
 
 % ---------- 7b. kernel bug ----------
 \begin{frame}{7. The bug we found: khugepaged never stops collapsing}
-  \small Since Linux 7.2, khugepaged collapses into mTHP sizes (16\,KiB--1\,MiB), but never treats them as done.\\[6pt]
+  \small Since Linux 7.2, khugepaged collapses into mTHP sizes (16\,KiB--1\,MiB), and redoes it on every scan.\\[4pt]
   \begin{columns}[T]
     \begin{column}{0.40\textwidth}
       \begin{tikzpicture}[
-          box/.style={fill=card,rounded corners=4pt,inner sep=4pt,text width=4.2cm,align=left,font=\scriptsize},
+          box/.style={fill=card,rounded corners=4pt,inner sep=4pt,text width=3.9cm,align=left,font=\scriptsize},
           arr/.style={-latex,thick,teal}]
         \node[box] (a) {\textbf{Scan}: a 64\,KiB folio looks like 16 small pages};
         \node[box,below=0.2cm of a,fill=bad!12] (b) {\textbf{Collapse}: allocate, lock \code{mmap\_lock}, flush the TLB for 2\,MiB};
         \node[box,below=0.2cm of b] (c) {\textbf{Check}: already large enough, back out};
         \draw[arr] (a) -- (b); \draw[arr] (b) -- (c);
         \draw[arr,bad] (c.east) -- ++(0.3,0) |- node[pos=0.25,right,font=\tiny\itshape,text=muted]{next scan} (a.east);
-      \end{tikzpicture}\\[10pt]
-      \input{charts/bug_slowdown.tex}
+      \end{tikzpicture}
     \end{column}
     \begin{column}{0.56\textwidth}
       \input{charts/bug_attempts.tex}\\[2pt]
-      \cp{64\,KiB folios on 512\,MiB, scan every 100\,ms}\\[6pt]
-      \stat{bad}{44\% of a CPU}{22,000 useless collapses per second, forever.}
+      \cp{64\,KiB folios on 512\,MiB, scan every 100\,ms}
+    \end{column}
+  \end{columns}
+  \vspace{2pt}
+  \begin{columns}[c]
+    \begin{column}{0.40\textwidth}
+      \input{charts/bug_slowdown.tex}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \stat{bad}{44\% of a CPU}{22,000 collapse attempts per second, for as long as the region lives}
     \end{column}
   \end{columns}
 \end{frame}
@@ -359,23 +375,23 @@
 % ---------- 8. conclusion ----------
 \begin{frame}{8. Conclusion}
   \begin{columns}[T]
-    \begin{column}{0.46\textwidth}
-      \stat{good}{Met on sparse data}{0 huge pages, faster than \code{always}}
-      \stat{good}{1.15$\times$ vs 1.04$\times$}{our policy vs \code{always}, 22\% less memory}
-      \stat{amber!75!black}{Not end to end}{observing faults from user space is too slow}
+    \begin{column}{0.44\textwidth}
+      \stat{good}{Met on sparse data}{the 5\% goal: 0 huge pages \mbox{(6 vs 514\,MiB)}, faster than \code{always}}
+      \stat{good}{$-$13\% vs $-$4\% time}{our 256/64 policy vs \code{always} on the sweep, with 22\% less memory}
+      \stat{amber!75!black}{Missed end to end}{3 of 12 cases within 5\%: first touches still go through user space}
     \end{column}
-    \begin{column}{0.50\textwidth}
-      {\color{teal}\bfseries What we learned}
-      \begin{enumerate}\setlength{\itemsep}{5pt}\small
-        \item First-touch density predicts well.
-        \item Observing faults costs more than deciding: do it in the kernel.
-        \item Too early fails, everything bloats.
-        \item The allocator decides if huge pages are possible.
+    \begin{column}{0.52\textwidth}
+      {\color{teal}\bfseries Findings}
+      \begin{enumerate}\setlength{\itemsep}{4pt}\footnotesize
+        \item \textbf{Touch count and run pick the regions:} dense and contiguous regions are promoted; sparse and scattered ones stay at 4\,KiB, where \code{always} and khugepaged are about 2$\times$ slower.
+        \item \textbf{The fault round trip is the cost:} filling with 8 threads takes 4.2\,$\mu$s per page with \code{userfaultfd}, 0.42 with BPF, 0.30 without a handler.
+        \item \textbf{Promoting on the first fault fails:} 51\% of GAPBS collapses return \code{EAGAIN}, and sparse regions are promoted too.
+        \item \textbf{The allocator sets the coverage:} under \code{always}, glibc's small objects get almost no huge pages; TCMalloc's get 1\,GiB.
       \end{enumerate}
     \end{column}
   \end{columns}
   \vspace{4pt}
-  {\scriptsize\color{muted} Reproducible: one script per experiment, host THP settings journaled and restored; \code{make evaluation-correctness} and the \code{LD\_PRELOAD} race tests (8/8) pass.\par}
+  {\scriptsize\color{muted} Reproducible: one script per experiment; host THP settings journaled and restored. Tests: \code{make evaluation-correctness} (includes racing first touches) and the \code{LD\_PRELOAD} library's tests pass.\par}
 \end{frame}
 
 % ---------- backup ----------
@@ -387,21 +403,21 @@
 \end{frame}}
 
 % ---------- backup 3 ----------
-\begin{frame}{\texorpdfstring{\code{always}}{always}: wins on dense data, losses on sparse}
+\begin{frame}{\texorpdfstring{\code{always}}{always}: wins on dense data, loses on sparse data}
   \begin{columns}[T]
     \begin{column}{0.66\textwidth}
       \includegraphics[width=\linewidth]{plots/E1_steady_per_op_by_policy.png}\\
       \cp{Steady-state time per operation (median of 5, whiskers min--max)}
       \small
       \begin{itemize}
-        \item Sequential matrix gains only 7--13\%: the prefetcher already hides translation cost. Filling memory is 36--48\% cheaper (one fault per 2\,MiB instead of 512).
-        \item \code{use\_zero\_page=1} breaks read-before-write code (hash 1.4--1.7$\times$ slower) but makes sparse data 25$\times$ faster.
+        \item Sequential matrix: only $-$7 to $-$13\% time, because the prefetcher already hides the translation cost. Filling memory takes 36--48\% less time (one fault per 2\,MiB instead of 512).
+        \item \code{use\_zero\_page=1} slows code that reads before it writes (hash 1.4--1.7$\times$ slower) but makes sparse data 25$\times$ faster.
       \end{itemize}
     \end{column}
     \begin{column}{0.31\textwidth}
-      \stat{good}{$-$31 to $-$43\%}{steady time, chase and hash (dTLB misses 11\% $\to$ 2.9\%)}
-      \stat{bad}{88$\times$}{RSS on sparse chase (5.8 $\to$ 514\,MiB)}
-      \stat{bad}{60$\times$}{sparse chase total time (3.3 $\to$ 199\,ms)}
+      \stat{good}{$-$31 to $-$43\%}{steady-state time, chase and hash (dTLB misses \mbox{11\% $\to$ 2.9\%})}
+      \stat{bad}{88$\times$}{memory on the sparse chase (\mbox{5.8 $\to$ 514\,MiB})}
+      \stat{bad}{60$\times$ slower}{sparse chase, total time (\mbox{3.3 $\to$ 199\,ms})}
     \end{column}
   \end{columns}
 \end{frame}
@@ -418,7 +434,7 @@
       \footnotesize\setlength{\tabcolsep}{3pt}
       \begin{tabular}{@{}lrrr@{}}
         \toprule
-        \rowcolor{navy}\hd{chase, dense} & \hd{disabled} & \hd{always} & \hd{gain}\\
+        \rowcolor{navy}\hd{chase, dense} & \hd{4\,KiB} & \hd{always} & \hd{gain}\\
         \midrule
         32\,MiB  & 55.2\,ns  & 31.5\,ns  & \G{$-$43\%}\\
         128\,MiB & 99.7\,ns  & 82.7\,ns  & \G{$-$17\%}\\
@@ -428,7 +444,7 @@
       \end{tabular}
 
       \vspace{0.8em}
-      Even an idle host can fail huge-page allocations: one 2\,GiB run saw 723 fallbacks to 4\,KiB pages while another process held 23\,GiB. A policy must expect this.
+      Huge-page allocations can fail: one 2\,GiB run fell back to 4\,KiB pages 723 times while another process held 23\,GiB. A policy must handle failed collapses.
     \end{column}
   \end{columns}
 \end{frame}
@@ -443,7 +459,7 @@
     \begin{column}{0.40\textwidth}
       \begin{itemize}
         \item Clean memory: all five defrag modes within $\pm$5\%.
-        \item \code{always}, \code{madvise}, \code{defer+madvise}: $\sim$95\% coverage and the full gain, but $\sim$1,100 compaction stalls (filling 70--90\% costlier).
+        \item \code{always}, \code{madvise}, \code{defer+madvise}: $\sim$95\% coverage and the full gain, but $\sim$1,100 compaction stalls (filling takes 70--90\% longer than on clean memory).
         \item \code{defer}, \code{never}: $\le$1\% coverage; chase $\cdot$ random is 29\% slower (139 vs 108\,ns).
         \item Fragmentation is synthetic and fully movable; real machines may compact less well.
       \end{itemize}
@@ -452,7 +468,7 @@
 \end{frame}
 
 % ---------- backup 6 ----------
-\begin{frame}{khugepaged is slow; mTHP barely helps on x86}
+\begin{frame}{khugepaged is slow by default; mTHP barely helps on Intel}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
       \includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{plots/E3_khugepaged_knobs.png}\\
@@ -460,7 +476,7 @@
       \small
       \begin{itemize}
         \item Default settings (10\,s / 4096 pages) merge nothing in 3\,s; at 100\,ms / 65536 the full 512\,MiB merges.
-        \item \code{max\_ptes\_none} $\le$ 256 keeps sparse RSS at 5.8\,MiB (vs 514) while dense regions still merge: the density threshold the policy needs.
+        \item \code{max\_ptes\_none} $\le$ 256 keeps sparse memory at 5.8\,MiB (vs 514) while dense regions still merge: the density threshold the policy needs.
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
@@ -469,7 +485,7 @@
       \small
       \begin{itemize}
         \item Sizes below 2\,MiB mainly make faults cheaper (2.1 $\to$ 1.3\,$\mu$s per page); steady state only drops at 2\,MiB (95\,ns/op).
-        \item Sparse RSS grows with page size (5.8 $\to$ 514\,MiB). Worth repeating on ARM.
+        \item Sparse memory grows with page size (5.8 $\to$ 514\,MiB). Worth repeating on CPUs that coalesce PTEs (AMD, ARM).
       \end{itemize}
     \end{column}
   \end{columns}
@@ -478,20 +494,20 @@
 % ---------- backup 7 ----------
 \begin{frame}{\texorpdfstring{\code{selective\_reclaim}}{selective\_reclaim} gives unused huge pages back}
   \begin{columns}[T]
-    \begin{column}{0.62\textwidth}
+    \begin{column}{0.60\textwidth}
       \includegraphics[width=\linewidth,height=0.44\textheight,keepaspectratio]{plots/E7_reclaim_main.png}\\
       \cp{Memory use and steady-state time with and without reclaim}
     \end{column}
-    \begin{column}{0.34\textwidth}
-      \stat{good}{$-$99\%}{phase RSS, 515 $\to$ 5\,MiB}
-      \stat{good}{$-$50\%}{partial RSS, 515 $\to$ 259\,MiB}
-      \stat{amber}{+1--16\%}{steady time on those}
+    \begin{column}{0.36\textwidth}
+      \stat{good}{$-$99\%}{phase memory, \mbox{515 $\to$ 5\,MiB}}
+      \stat{good}{$-$50\%}{partial memory, \mbox{515 $\to$ 259\,MiB}}
+      \stat{amber}{+1 to +16\%}{steady-state time on those two}
     \end{column}
   \end{columns}
   \footnotesize
   \begin{itemize}
-    \item Phase needs swap to page cold regions out. Cold threshold of 100--300\,ms costs 20--30\% on dense data; 1\,s brings it within 3\%.
-    \item Detecting accesses from user space makes \code{read()} into protected regions fail; DAMON in the kernel is the suggested fix.
+    \item Paging cold regions out needs swap. A cold threshold of 100--300\,ms costs +20--30\% time on dense data; 1\,s (the default) keeps it within 3\%.
+    \item Sampling sets a region to \code{PROT\_NONE}, so a \code{read()} into it returns \code{EFAULT}. The library retries its wrapped I/O calls; \code{fread} and other system calls are not covered.
   \end{itemize}
 \end{frame}
 
