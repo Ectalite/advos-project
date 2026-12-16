@@ -1,10 +1,28 @@
+# macOS
 .DS_Store
+
+# LaTeX build byproducts (any folder)
 *.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
 *.fdb_latexmk
 *.fls
+*.lof
 *.log
-report/main.bbl
-report/main.bcf
-report/main.blg
-report/main.out
-report/main.run.xml
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.xdv
+*-blx.bib
+
+# thp_study writes .out files that are run transcripts, not TeX byproducts: keep them
+!thp_study/**/*.out
