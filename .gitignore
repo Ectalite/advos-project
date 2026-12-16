@@ -3,3 +3,8 @@
 *.fdb_latexmk
 *.fls
 *.log
+report/main.bbl
+report/main.bcf
+report/main.blg
+report/main.out
+report/main.run.xml

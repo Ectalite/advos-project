@@ -1,0 +1,355 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[top=1in,bottom=1in,left=0.75in,right=0.75in,columnsep=0.33in]{geometry}
+\usepackage{graphicx,booktabs,tikz,xcolor,microtype,enumitem,caption}
+\usepackage[backend=biber,style=numeric,sorting=none,giveninits=true,maxbibnames=99,url=true,doi=true,isbn=false]{biblatex}
+\addbibresource{references.bib}
+% entries with a DOI print the DOI only, not the same address again as a URL
+\DeclareSourcemap{\maps[datatype=bibtex]{\map{\step[fieldsource=doi,final]\step[fieldset=url,null]}}}
+\AtEveryBibitem{\clearlist{location}\clearlist{publisher}\clearlist{address}\clearfield{series}}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{positioning,arrows.meta}
+\input{charts/colors.tex}
+\definecolor{card}{HTML}{EEF2F5}
+\definecolor{teal}{HTML}{1F7A8C}
+\definecolor{bad}{HTML}{C8553D}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\newcommand{\code}[1]{\texttt{#1}}
+% Charts come from the slides: their \tiny labels are enlarged for print.
+\newcommand{\chart}[1]{{\renewcommand{\tiny}{\fontsize{5.5}{6.5}\selectfont}\input{charts/#1.tex}}}
+\hyphenation{TCMalloc Fleetbench GraphSAGE khugepaged userfaultfd}
+
+\title{\Large\bfseries Huge, If True: Fault-Guided Selective Huge Pages}
+\author{%
+  Team \raisebox{-0.17em}{\includegraphics[height=1.05em]{team-name-navy.pdf}} -- Bare metal enjoyers\\[2pt]
+  {\normalsize Xavier Hueber \quad Guo Yu \quad Gregory Preisig \quad Dylan Frei}\\[2pt]
+  {\normalsize\itshape CS-477 Advanced Operating Systems, EPFL, Project 3}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Transparent huge pages (THP) in \code{always} mode map every eligible 2\,MiB region with one huge page at its first fault. This reduces TLB misses on densely used memory but allocates a full 2\,MiB for regions in which only a few 4\,KiB pages are used. We implement a user-space policy that observes the first touch of every 4\,KiB page through \code{userfaultfd}, counts touched pages and the longest contiguous run per 2\,MiB region, and promotes a region with \code{MADV\_COLLAPSE} once either count reaches a threshold. We evaluate it on three synthetic workloads with four access patterns and on five unmodified programs (GUPS, GAPBS, Redis, Fleetbench, GraphSAGE), on Linux 6.8, 6.17 and 7.3.8. On sparse data the policy maps no huge pages and is faster than \code{always}; on a 24-case threshold sweep, thresholds of 256 touched pages or a 64-page run give $-$13\% steady-state time against $-$4\% for \code{always}, with 22\% less memory. End to end, the policy is within 5\% of \code{always} in only 3 of 12 cases, because every first touch before promotion costs a round trip to a user-space thread. Counting first touches in the kernel with \code{bpf\_fault} makes GraphSAGE 3.1--3.9$\times$ faster than with \code{userfaultfd}. We also compare glibc and TCMalloc and report a khugepaged defect in Linux 7.2 and later.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+
+A 2\,MiB huge page replaces 512 page-table entries and 512 TLB entries with one. Linux offers huge pages to anonymous memory through THP~\cite{thp}. In \code{always} mode the kernel allocates a huge page at the first fault in an aligned 2\,MiB region, whether the program later uses one 4\,KiB page of it or all 512. In \code{madvise} mode only regions marked with \code{MADV\_HUGEPAGE} are eligible, and the background thread khugepaged collapses already populated regions into huge pages.
+
+Neither mode uses information about how a region is actually used. \code{always} wastes memory on sparse data: on our pointer-chase workload with 4 touched pages per region, memory grows from 5.8 to 514\,MiB (\S\ref{sec:sens}). khugepaged at its default settings promoted nothing within the first 3\,s of our workloads (\S\ref{sec:sens}).
+
+The project asks whether the first touches of a region predict whether a huge page will pay off. We make the following contributions:
+\begin{itemize}
+  \item A \code{userfaultfd} handler that counts first touches per 2\,MiB region and promotes a region with \code{MADV\_COLLAPSE} when a configurable threshold is reached (\S\ref{sec:design}), a variant that also returns unused memory, and an \code{LD\_PRELOAD} library that applies the handler to unmodified programs.
+  \item An evaluation of the TLB sensitivity of eight workloads under THP settings, thread counts and two allocators (\S\ref{sec:sens}, \S\ref{sec:alloc}).
+  \item A threshold sweep that changes the default from 384/256 to 256/64 and an analysis of the cases in which first touches mispredict later use (\S\ref{sec:policy}).
+  \item A second backend that counts first touches in the kernel with \code{bpf\_fault}~\cite{zussman2026bpffault,zussman2024ebpf} (\S\ref{sec:bpf}).
+  \item A defect in khugepaged's mTHP collapse in Linux 7.2 and later (\S\ref{sec:k73}).
+\end{itemize}
+
+% =====================================================================
+\section{Background and terminology}
+\label{sec:background}
+
+\textbf{Terminology.} The following terms are used with one meaning throughout.
+\begin{itemize}
+  \item \emph{Region}: a 2\,MiB-aligned, 2\,MiB-long range of anonymous memory (512 pages of 4\,KiB).
+  \item \emph{First touch}: the first access to a 4\,KiB page that has no physical page yet; it raises a missing-page fault.
+  \item \emph{Promotion}: replacing the 4\,KiB pages of a region with one huge page. \emph{Collapse} is the kernel operation that performs it (\code{MADV\_COLLAPSE} or khugepaged).
+  \item \emph{Density} $n$: number of distinct pages of a region touched so far. \emph{Run} $\ell$: length of the longest sequence of adjacent touched pages in the region.
+  \item \emph{Population time}: time from the start of a workload until all its data is written. \emph{Steady-state time}: time of the measured accesses after population. \emph{End-to-end time}: their sum.
+  \item \emph{Memory}: resident set size (RSS). \emph{Huge-page coverage}: memory mapped by 2\,MiB pages (\code{AnonHugePages}).
+  \item \code{never}, \code{always}, \code{madvise}: the three values of the THP \code{enabled} setting. \emph{4\,KiB pages} denotes \code{never}.
+\end{itemize}
+
+\textbf{THP and khugepaged.} khugepaged wakes every \code{scan\_sleep\_millisecs} (default 10\,s), scans \code{pages\_to\_scan} page-table entries (default 4,096) and collapses a region if it has at most \code{max\_ptes\_none} unpopulated pages (default 511, so one touched page suffices). Since Linux 7.2 it can also collapse into multi-size THP (mTHP) folios of 16\,KiB to 1\,MiB.
+
+\textbf{\code{MADV\_COLLAPSE}.} Available since Linux 6.1, this \code{madvise} operation collapses a range synchronously in the calling thread: it allocates a huge page (compacting memory if needed), takes \code{mmap\_lock} for writing, copies the 4\,KiB pages and flushes the TLB for the range. It returns \code{EAGAIN} if the range is concurrently being changed.
+
+\textbf{\code{userfaultfd}.} A process registers a range in \emph{missing} mode; a fault on a missing page in that range is then delivered as a message on a file descriptor, and the faulting thread sleeps until a handler thread resolves the fault (\code{UFFDIO\_ZEROPAGE} or \code{UFFDIO\_COPY}) and wakes it.
+
+\textbf{\code{bpf\_fault}.} \code{bpf\_fault}~\cite{zussman2026bpffault,zussman2024ebpf} is a research fork of Linux 6.17 that runs a BPF program on each page fault, in the faulting thread, inside the kernel. It has not been merged upstream.
+
+\textbf{Related work.} Ingens~\cite{ingens} promotes a region in the kernel once the fraction of its pages in use exceeds a threshold; HawkEye~\cite{hawkeye} ranks regions by access coverage. Both are kernel modifications. Our handler applies a similar utilization rule from user space, on an unmodified kernel, and decides at fault time. Temeraire~\cite{temeraire} makes TCMalloc allocate in 2\,MiB-aligned spans so that THP can back them; we use it in \S\ref{sec:alloc}.
+
+% =====================================================================
+\section{Design and implementation}
+\label{sec:design}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    box/.style={fill=card,rounded corners=3pt,inner sep=4pt,text width=3.25cm,align=flush left,font=\footnotesize},
+    hot/.style={box,fill=teal!15},
+    arr/.style={-latex,thick,teal}]
+  \node[box] (app) {\textbf{1. Application thread}\\first touch of a 4\,KiB page; sleeps};
+  \node[hot,right=0.35cm of app] (h) {\textbf{2. Fault thread}\\maps the page, updates $n$ and $\ell$ of the region, wakes the application};
+  \node[box,below=0.35cm of h] (q) {\textbf{3. Threshold test}\\if $n \ge d$ or $\ell \ge r$: unregister the region, append it to the queue};
+  \node[hot,left=0.35cm of q] (w) {\textbf{4. Promotion thread}\\\code{MADV\_HUGEPAGE}, then \code{MADV\_COLLAPSE}; retry on \code{EAGAIN}};
+  \draw[arr] (app) -- (h);
+  \draw[arr] (h) -- (q);
+  \draw[arr] (q) -- (w);
+\end{tikzpicture}
+\caption{The handler. After step 3, faults in the region are handled by the kernel; after step 4, the region is mapped by one huge page.}
+\label{fig:handler}
+\end{figure}
+
+\subsection{Fault handling and promotion}
+A \emph{container} is an anonymous mapping aligned to 2\,MiB and registered with \code{userfaultfd} in missing mode. Each container keeps, per region, a bitmap of touched pages, the density $n$, the run $\ell$ and a state (\emph{tracking}, \emph{unregistering}, \emph{queued}, \emph{promoted}). Figure~\ref{fig:handler} shows the path of a first touch:
+\begin{enumerate}
+  \item The application touches a missing page and sleeps.
+  \item The fault thread reads the event, maps the page with \code{UFFDIO\_ZEROPAGE}, sets its bit and updates $n$ and $\ell$.
+  \item If $n \ge d$ or $\ell \ge r$, the fault thread unregisters the region with \code{UFFDIO\_UNREGISTER}, wakes every thread waiting on it, and appends the region to the promotion queue. The state change and the queue append happen under one mutex, so the promotion thread never sees a region that is still registered.
+  \item The promotion thread calls \code{MADV\_HUGEPAGE} and \code{MADV\_COLLAPSE} on the region. On \code{EAGAIN} it retries 3 times (with a 1\,ms sleep on Linux 6.17 and later, where \code{EAGAIN} is returned while the region is being written), then requeues the region up to 8 times with a backoff of 1 to 64\,ms.
+\end{enumerate}
+A fault event that arrives after its region was unregistered is answered with \code{UFFDIO\_WAKE}; the faulting thread then retries and the kernel handles the fault.
+
+The thresholds $d$ and $r$ are configuration values. $d = r = 1$ promotes a region at its first fault (``no policy'', \S\ref{sec:nopolicy}). The initial values were $d = 384$, $r = 256$; \S\ref{sec:policy} changes them to $d = 256$, $r = 64$.
+
+\subsection{Reclaiming unused memory}
+The \code{selective\_reclaim} mode adds a third thread. Every 100\,ms it sets each promoted region to \code{PROT\_NONE} for one round; the first access raises \code{SIGSEGV}, whose handler restores access and marks the region as used. A region unused for 10 rounds (1\,s) is paged out with \code{MADV\_PAGEOUT}, which requires swap. A region with at least 256 all-zero pages, fewer than $d$ non-zero pages and no non-zero run of length $r$ is released with \code{MADV\_DONTNEED}; released pages read back as zeroes, so program results are unchanged.
+
+\subsection{Unmodified programs}
+The external programs cannot call the handler. A library loaded with \code{LD\_PRELOAD} turns every \code{malloc}-family block and anonymous read-write \code{mmap} of at least 4\,MiB into a container. It adopts TCMalloc's reserved 1\,GiB ranges as containers in place. To avoid deadlocks with the program's allocator, the library allocates from a private memory area and starts its threads when it is loaded. Statically linked programs and forked children are not supported.
+
+\subsection{BPF backend}
+The BPF backend replaces steps 1 to 3 of Figure~\ref{fig:handler}. A BPF program attached through \code{bpf\_fault} counts $n$ and $\ell$ in the faulting thread and reports a region that reaches a threshold through a ring buffer; the kernel then maps the 4\,KiB page itself. \code{bpf\_fault} cannot map a 2\,MiB page from the handler, so promotion stays in the user-space promotion thread (step 4). The BPF verifier rejected the first port twice: it lost the bound of a bitmap index, and the run-counting loop exceeded the 1-million-instruction limit. The final program computes runs 64 bits at a time; it matched the simple loop on 200,000 random bitmaps.
+
+\subsection{Correctness tests}
+\code{make evaluation-correctness} runs 8 threads that race first touches and writes on the same regions. It passes with both modes of the handler. \code{selective\_reclaim} ran it more than 45 times with 2\,ms rounds and immediate release, which exercised every reclaim path, with 0 failures. Two defects in the library were found through two failed GAPBS runs and fixed: a \code{read()} into a region held at \code{PROT\_NONE} returned \code{EFAULT} (the library now restores access and retries its wrapped I/O calls), and a segmentation fault outside a container looped forever instead of terminating the process.
+
+% =====================================================================
+\section{Methodology}
+\label{sec:method}
+
+\textbf{Machine.} A KVM guest with 16 vCPUs of an Intel Xeon Platinum 8276L and 31\,GiB of memory, without swap except where stated. Three kernels were used: Linux 6.8, the \code{bpf\_fault} fork of Linux 6.17, and Linux 7.3.8. Every table and figure states its kernel. Results are compared only within one kernel, because baselines differ by up to 22\% between 6.8 and 6.17.
+
+\textbf{Synthetic workloads.} A matrix scan, a pointer chase and a hash table, each on 512\,MiB (256 regions) unless stated, with four access patterns: \emph{dense} (every page), \emph{sparse} (4 pages per region), \emph{random} (every page, in shuffled order) and \emph{phase} (populated densely, then 4 pages reused). Each sample is a fresh, single-threaded process pinned to one CPU; each configuration has 5 passes in shuffled order.
+
+\textbf{External programs.} GUPS (random updates to an 8\,GiB table), GAPBS~\cite{gapbs} (BFS, connected components and PageRank on a Kronecker graph with $2^{25}$ vertices, 8 threads), Redis (4\,M keys of 512\,B, then a snapshot \code{fork}), Fleetbench (9 suites, statically linked TCMalloc) and GraphSAGE~\cite{graphsage} from GraphBench~\cite{graphbench} (the \emph{quotes} social graph and 20\,k algorithmic-reasoning graphs, \emph{algo.}). Each configuration ran 3 times; we report medians relative to \code{never}.
+
+\textbf{Configurations.} \code{never}; \code{always}; khugepaged (\code{madvise}, \code{MADV\_HUGEPAGE} after population); the handler (\code{madvise}, handler and \code{MADV\_COLLAPSE}). Each run writes the THP settings it needs, records the previous values and restores them afterwards.
+
+\textbf{Metrics.} The terms of \S\ref{sec:background}, plus the dTLB load-miss rate from \code{perf} (user space, Linux 6.8) and the collapse cost per region.
+
+% =====================================================================
+\section{Evaluation}
+
+\subsection{TLB sensitivity of the workloads}
+\label{sec:sens}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Workload & steady-state time & dTLB miss rate & population\\
+\midrule
+chase, dense   & $-$32\% & 11.1 $\to$ 2.9\% & $-$40\%\\
+chase, random  & $-$43\% & 11.1 $\to$ 2.6\% & $-$40\%\\
+hash, dense    & $-$31\% & 6.3 $\to$ 1.0\% & $-$48\%\\
+matrix, dense  & $-$7\%  & $\approx$0 & $-$36\%\\
+matrix, random & $-$13\% & 0.1 $\to$ 0.01\% & $-$32\%\\
+\midrule
+chase, sparse  & \multicolumn{3}{l}{memory 5.8 $\to$ 514\,MiB; end-to-end 60$\times$ slower}\\
+\bottomrule
+\end{tabular}
+\caption{Synthetic workloads, \code{always} vs.\ \code{never}, 512\,MiB, Linux 6.8, median of 5.}
+\label{tab:e1}
+\end{table}
+
+Table~\ref{tab:e1} shows the synthetic workloads. The pointer chase and the hash table are latency-bound and miss the TLB on 6--11\% of loads with 4\,KiB pages; huge pages remove 31--43\% of their steady-state time. The matrix scan is sequential, the hardware prefetcher hides its translations, and it gains 7--13\%. Population is 32--48\% faster because one fault maps 2\,MiB. On sparse data \code{always} allocates 2\,MiB for 4 touched pages: memory grows 88$\times$ and the end-to-end time grows from 3.3 to 199\,ms, almost all of it spent zeroing huge pages.
+
+On the external programs, \code{always} reduces GUPS update time by 31\%, PageRank by 35\%, GraphSAGE quotes by 31\% and Fleetbench by 10\%. GUPS misses the TLB on 33\% of accesses with 4\,KiB pages, the highest rate of all programs. Redis throughput changes by at most 3\%, its \code{fork} is 6$\times$ faster (37 $\to$ 6\,ms) because its page tables have 512$\times$ fewer entries, and its LPUSH 99th-percentile latency nearly doubles (0.80 $\to$ 1.5\,ms). A likely cause is copy-on-write after the \code{fork}, which copies 2\,MiB instead of 4\,KiB per first write; we did not measure it directly.
+
+\textbf{Threads.} With GAPBS at 1, 2, 4 and 8 threads (Linux 6.17), the time of \code{always} relative to \code{never} stays within 0.90--0.92 for BFS, 0.69--0.71 for CC and 0.65--0.68 for PageRank: the gain does not depend on the thread count.
+
+\textbf{khugepaged.} With the default settings (10\,s, 4,096 pages) khugepaged collapsed 0\,MiB within 3\,s. With a 100\,ms interval and 65,536 pages it collapsed all 512\,MiB and reduced chase steady-state time by 18\%. With the default \code{max\_ptes\_none} of 511 it also collapsed sparse regions (memory 5.8 $\to$ 514\,MiB); with \code{max\_ptes\_none} $\le$ 256 it left them at 4\,KiB pages.
+
+% ---------------------------------------------------------------------
+\subsection{The handler without a policy}
+\label{sec:nopolicy}
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\chart{no_policy_time}}\\[4pt]
+\resizebox{0.6\columnwidth}{!}{\chart{no_policy_huge}}
+\caption{Handler with $d=r=1$ (no policy) vs.\ the policy (384/256). Top: time vs.\ 4\,KiB pages. Bottom: huge-page coverage. Linux 6.17, median of 3.}
+\label{fig:nopolicy}
+\end{figure}
+
+With $d = r = 1$ every region is queued at its first fault (Figure~\ref{fig:nopolicy}). Only one fault per region goes to user space, so the handler's cost falls: GAPBS BFS goes from 2.03$\times$ to 1.22$\times$ slower than 4\,KiB pages and GraphSAGE algo.\ from 18$\times$ to 10$\times$. The collapse, however, now runs while other threads are still writing the region, and \code{MADV\_COLLAPSE} returns \code{EAGAIN} until the retries are exhausted. 4,208 of 8,245 GAPBS regions (51\%) and 1,453 of 1,599 Redis regions (91\%) were left at 4\,KiB pages; Redis kept 0.6 of 3.1\,GiB in huge pages. On a sparse micro-benchmark (64\,MiB, 4 pages per region), no policy promotes 32 of 32 regions and the policy 0 of 32. Without a policy the handler promotes too early on dense data and wrongly on sparse data.
+
+% ---------------------------------------------------------------------
+\subsection{The handler with the policy}
+\label{sec:first}
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\chart{handler_vs_always}}
+\caption{External programs: \code{always} and the handler (384/256) vs.\ 4\,KiB pages. Linux 6.8, clean memory, median of 3.}
+\label{fig:first}
+\end{figure}
+
+Figure~\ref{fig:first} shows the handler on the external programs with the initial thresholds. On GUPS all 4,096 regions of the table are promoted and the update time falls by 38\%, against 31\% for \code{always}; the dTLB miss rate is 25.9\%, against 29.1\% for \code{always} and 33.3\% for 4\,KiB pages. On GAPBS the miss rate falls from 31.6\% (4\,KiB) to 16.6\% (\code{always}) and 12.9\% (handler).
+
+The handler is 1.6--29$\times$ slower on programs that allocate large blocks repeatedly. Each block of at least 4\,MiB becomes a container, and its first touches go through the fault thread until each region reaches the threshold. On the synthetic workloads a first touch through the handler costs 10--15\,$\mu$s, against 1.3--2.4\,$\mu$s for a kernel fault. GAPBS BFS allocates new arrays for every trial and is 3.2$\times$ slower; GraphSAGE creates 5,150 containers per run and is 8.4$\times$ (quotes) to 29$\times$ (algo.) slower. The handler does not reduce the number of page faults (0.6--1.3$\times$ of \code{never}), whereas \code{always} reduces it 21--125$\times$. Its memory overhead is at most 0.1\%, except GraphSAGE (+4\%), where freed blocks leave partly used regions.
+
+% ---------------------------------------------------------------------
+\subsection{Choosing the thresholds}
+\label{sec:policy}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{plots/E13_threshold_tradeoff_chase.png}
+\caption{Threshold sweep on the pointer chase, 128\,MiB, Linux 6.8: geometric mean over 24 cases against total memory, one point per $(d, r)$. The y axis is speed-up, the inverse of the time ratio used elsewhere ($>$1: faster).}
+\label{fig:sweep}
+\end{figure}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Pattern & \code{always} & khugepaged & 384/256 & 256/64\\
+\midrule
+dense          & 0.74 & 0.79 & 0.76 & 0.74\\
+random         & 0.69 & 0.74 & 1.59 & 1.22\\
+contiguous 64  & 0.69 & 0.66 & 1.06 & 0.80\\
+scattered 64   & 2.00 & 1.89 & 1.05 & 1.02\\
+scattered 128  & 1.52 & 1.54 & 1.00 & 1.00\\
+sparse         & 2.44 & 1.47 & 1.04 & 1.16\\
+\midrule
+geomean        & 0.96 & 0.92\rlap{$^*$} & 0.94 & \textbf{0.87}\\
+memory (MiB)   & 3,072 & -- & 1,858 & 2,402\\
+\bottomrule
+\end{tabular}
+\caption{Pointer-chase steady-state time vs.\ 4\,KiB pages ($<$1: faster), 128\,MiB, Linux 6.8, steady phase starting right after population. Geometric mean and memory over all 24 cases (memory with 4\,KiB pages: 1,602\,MiB). $^*$12 cases.}
+\label{tab:sweep}
+\end{table}
+
+We swept $d, r \in \{64, 128, 256, 384, 512\}$ with three trigger modes (density only, run only, either) on the pointer chase and the matrix scan, with 12 patterns: dense, random, phase, sparse, and \emph{contiguous}~$p$ (the first $p$ pages of each region) and \emph{scattered}~$p$ ($p$ evenly spaced pages) for $p \in \{64, 128, 256, 384\}$. Each pattern was measured twice: with the steady phase starting right after population, and after the promotion queue is empty (24 cases). No threshold changes the matrix scan by more than 5\%, so Figure~\ref{fig:sweep} and Table~\ref{tab:sweep} show the pointer chase.
+
+$d = 256$, $r = 64$ gives the lowest geometric-mean steady-state time (0.87 of 4\,KiB pages, i.e.\ $-$13\%), against 0.94 for 384/256 and 0.96 for \code{always}, with 22\% less memory than \code{always}. It promotes \emph{contiguous}~64, where a huge page pays off although only 12\% of it is used, through the run trigger; it leaves \emph{scattered}~64--128 and \emph{sparse} at 4\,KiB pages. On these three patterns \code{always} and khugepaged are 1.5--2.4$\times$ slower than 4\,KiB pages. Our hypothesis is cache-set conflicts: the workload touches each page at offset 0, so inside one 2\,MiB page the touched lines share their low physical address bits. This was not verified with cache counters. 256/64 is now the default.
+
+On the five external programs (same boot, Linux 6.8), 256/64 reduces GAPBS BFS from 3.2$\times$ to 1.95$\times$ slower and GraphSAGE quotes from 8.5$\times$ to 4.5$\times$ slower than 4\,KiB pages; GUPS and Fleetbench change by at most 3\%. Coverage is the same within 3\% and no region failed.
+
+\textbf{Where first touches mispredict.} Three patterns violate the assumption that first touches predict later use.
+\begin{itemize}
+  \item \emph{Random}: every region fills at the same rate, so all 64 regions cross the threshold within a few percent of the population time and wait for one promotion thread (about 2\,ms per collapse). When the steady phase starts, 30 (256/64) to 43 (384/256) regions are still queued, and the pointer chase is 1.2$\times$ (256/64) to 1.6$\times$ (384/256) slower than 4\,KiB pages. After the queue is empty it is 1.34$\times$ faster, like \code{always} (1.38$\times$). With the promotion thread on its own CPU and requeue on \code{EAGAIN}, random takes 19\% less time than with 4\,KiB pages while promotions still run.
+  \item \emph{Phase}: regions are dense when populated and sparse afterwards; the decision cannot be revised at fault time. \code{selective\_reclaim} pages out the cold regions after 1\,s and reduces memory from 515 to 5\,MiB.
+  \item \emph{Interleaved sparse fills}: a prototype that lowers $d$ by 50\% when consecutive faults alternate between regions reduced random population from 214 to 162\,ms, but it also promoted a pattern that stays at 25\% density (\emph{scattered}~128 filled in random order): memory grew 4$\times$ and steady-state time 2.4$\times$. It remains disabled.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{The 5\% goal}
+\label{sec:goal}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Pattern & steady-state & end-to-end & huge pages saved\\
+\midrule
+sparse & 0.39--0.86 & 0.10--0.13 & 100\%\\
+dense  & 1.00--1.01 & 1.32--2.22 & 0\%\\
+phase  & 1.00--1.06 & 2.18--3.14 & 0\%\\
+random & 1.16--2.37 & 2.10--5.46 & 0\%\\
+\bottomrule
+\end{tabular}
+\caption{Handler (256/64) / \code{always}, range over chase, hash and matrix, 512\,MiB, Linux 6.8. $<$1: the handler is faster.}
+\label{tab:goal}
+\end{table}
+
+The project goal is a performance within 5\% of \code{always} with fewer huge pages. Table~\ref{tab:goal} gives the ratio of the handler to \code{always} on the three synthetic workloads.
+\begin{itemize}
+  \item \emph{Sparse}: the goal is met. The handler maps no huge pages and its end-to-end time is 8--10$\times$ shorter than that of \code{always}.
+  \item \emph{Dense} and \emph{phase}: the steady-state time equals that of \code{always}, but every region is promoted, so no huge page is saved, and the end-to-end time is 1.3--3.1$\times$ that of \code{always}. Each collapse costs 1.1--1.3\,ms per dense region in addition to the first touches through the handler.
+  \item \emph{Random}: the steady phase starts while promotions are still queued (\S\ref{sec:policy}).
+\end{itemize}
+End to end, 3 of 12 cases are within 5\% of \code{always}, at both 384/256 and 256/64.
+
+% ---------------------------------------------------------------------
+\subsection{The BPF backend and threads}
+\label{sec:bpf}
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\chart{bpf}}\\[4pt]
+\resizebox{0.9\columnwidth}{!}{\chart{threads}}
+\caption{Top: time vs.\ 4\,KiB pages with \code{always}, the \code{userfaultfd} handler and the BPF handler (both 384/256), Linux 6.17. Bottom: population time per page when filling 1\,GiB densely with 1--8 threads.}
+\label{fig:bpf}
+\end{figure}
+
+Moving steps 1--3 into the kernel removes most of the handler's cost on programs that allocate (Figure~\ref{fig:bpf}, top): GAPBS BFS goes from 2.03$\times$ to 1.19$\times$ slower than 4\,KiB pages, CC from 1.23$\times$ slower to 4\% faster, GraphSAGE algo.\ from 18.3$\times$ to 5.9$\times$ and quotes from 5.2$\times$ to 1.34$\times$ slower. Coverage is unchanged on the long-lived data of GUPS, GAPBS and Fleetbench. Neither handler is faster than \code{madvise} with the program's own opt-in to huge pages on any program, because both still register every block and promote it from user space.
+
+\textbf{Threads.} The \code{userfaultfd} handler resolves all faults of a container in one fault thread. Filling 1\,GiB densely becomes only 1.6$\times$ faster from 1 to 8 threads (6.58 $\to$ 4.19\,$\mu$s per page), against 6.8$\times$ for 4\,KiB pages and 9.8$\times$ for the BPF handler (4.11 $\to$ 0.42\,$\mu$s), which runs in each faulting thread (Figure~\ref{fig:bpf}, bottom). On GAPBS BFS the \code{userfaultfd} handler adds about 0.2\,s per trial at every thread count, which is +10\% at 1 thread and +99\% at 8 threads. With the BPF handler, promotion becomes the limit: at 8 threads 96 of 1,024\,MiB are huge when population ends, and the rest after 674\,ms.
+
+% ---------------------------------------------------------------------
+\subsection{glibc vs.\ TCMalloc}
+\label{sec:alloc}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{time vs.\ glibc, \code{never}} & huge\\
+\cmidrule(lr){3-6}
+& & GUPS & BFS & CC & PR & GiB\\
+\midrule
+glibc & \code{always} & 0.65 & 0.91 & 0.74 & 0.65 & 4.4\\
+      & handler       & 0.65 & 2.00 & 1.19 & 0.71 & 4.4\\
+TCMalloc & \code{never}  & 1.04 & 0.92 & 0.95 & 1.01 & --\\
+      & \code{always} & 0.68 & 0.88 & 0.72 & 0.65 & 4.4\\
+      & handler       & 0.70 & 0.91 & 0.93 & 1.21 & 3.9\\
+\bottomrule
+\end{tabular}
+\caption{Allocators under identical THP settings, Linux 6.17, median of 3. Huge: GAPBS huge-page coverage; --: none. \code{madvise} equals \code{never} for both allocators.}
+\label{tab:alloc}
+\end{table}
+
+On the allocation-churn workload (objects of at most 8\,KiB, 2\,GiB), glibc obtains 6\,MiB of huge pages under \code{always}: its heap grows in pieces that are not 2\,MiB-aligned. TCMalloc allocates in aligned 2\,MiB spans~\cite{temeraire} and obtains 1\,GiB; its population time falls by 37--43\%, its page faults by 150$\times$ and its dTLB miss rate by 3$\times$. With 4\,KiB pages TCMalloc already has fewer dTLB misses than glibc (0.40\% vs.\ 0.63\%).
+
+On GUPS and GAPBS (Table~\ref{tab:alloc}), which allocate a few large arrays, \code{always} gives the same gain with both allocators. TCMalloc removes the handler's penalty on BFS (2.00 $\to$ 0.91) and CC (1.19 $\to$ 0.93): it reuses its four reserved 1\,GiB ranges, which the library adopted once and which are already promoted, whereas glibc maps a new block for every trial. PageRank with TCMalloc and the handler is 1.21$\times$ slower than with glibc; we have not identified the cause.
+
+% ---------------------------------------------------------------------
+\subsection{Linux 7.3 and a khugepaged defect}
+\label{sec:k73}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.95\columnwidth}{!}{\chart{bug_attempts}}
+\caption{khugepaged collapse attempts on 512\,MiB already collapsed into 64\,KiB folios, scan every 100\,ms, Linux 7.3.8.}
+\label{fig:bug}
+\end{figure}
+
+On Linux 7.3.8 every external program and THP setting is within $\pm$5\% of Linux 6.17, the noise level with 3 repetitions, and the handler's counters match within a few percent. Nothing in Linux 6.18--7.3 changes the conclusions above.
+
+Linux 7.2 lets khugepaged collapse into mTHP sizes. This bounds the memory of sparse data (5\,MiB at 4\,KiB, 65\,MiB at 64\,KiB, 513\,MiB at 2\,MiB), but on this CPU sizes below 2\,MiB give no steady-state gain: the TLB still holds one entry per 4\,KiB page. We also found that khugepaged collapses folios it has already collapsed, on every scan (Figure~\ref{fig:bug}). On 512\,MiB collapsed into 64\,KiB folios, the number of folios stays at 8,192 while \code{collapse\_alloc} grows by about 22,000 per second for as long as the region exists, and khugepaged uses 44\% of a CPU. With 2\,MiB it collapses once and stops. In the 7.3.8 source, the scan counts every mapped entry as present whatever the size of its folio; \code{collapse\_huge\_page()} then allocates a folio, takes \code{mmap\_lock} for writing and flushes the TLB for the 2\,MiB range before it detects that the folio is already large enough and backs out. Each attempt therefore costs CPU, a write lock and a TLB flush, but never corrupts data. Dense matrix steady-state time is 17\% higher at 16--64\,KiB; we attribute it to these flushes but did not measure them directly. At the default scan rate the attempts are about 1,600$\times$ rarer.
+
+% =====================================================================
+\section{Limitations}
+\begin{itemize}
+  \item The machine is a KVM guest. If the hypervisor backs guest memory with 4\,KiB pages, a guest huge page still uses 4\,KiB TLB entries; the absolute TLB gains on bare metal may be larger. This also makes GAPBS's dTLB miss rate vary between 0.04\% and 13\% across identical runs on Linux 6.17 and 7.3; we do not use it there.
+  \item The synthetic workloads are single-threaded and pinned to one CPU. The promotion thread then shares that CPU with the workload, which is the main cause of the random-pattern loss (\S\ref{sec:policy}).
+  \item The threshold sweep uses two workloads on 128\,MiB and one kernel. Its pointer chase touches pages at offset 0, which may exaggerate the penalty of huge pages on sparse data.
+  \item External programs ran 3 times per configuration; differences below 5\% are within noise.
+  \item The \code{LD\_PRELOAD} library measures the cost of one container per large allocation, not the cost of a handler integrated into an allocator.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+A threshold on first-touch density and contiguous run selects the regions that benefit from a huge page: on the pointer-chase sweep, 256/64 gives $-$13\% steady-state time against $-$4\% for \code{always}, with 22\% less memory, and on sparse data it maps no huge pages and runs faster than \code{always}. The goal of staying within 5\% of \code{always} end to end is met in 3 of 12 cases. The remaining cost is the fault round trip: until a region is promoted, every first touch goes through one user-space thread, which costs 10--15\,$\mu$s per page and does not scale with threads. Counting in the kernel with \code{bpf\_fault} makes GraphSAGE 3.1--3.9$\times$ faster, but requires an unmerged kernel. Promoting at the first fault avoids the cost but fails for 51\% of GAPBS regions. The allocator decides whether huge pages are available at all: under \code{always}, glibc's small objects obtain almost none and TCMalloc's obtain 1\,GiB.
+
+\textbf{Reproducibility.} Each experiment has one script in \code{thp\_study/}; host THP settings are recorded before a run and restored after it. Raw samples, summaries and plots are in the project repository.
+
+\small
+\printbibliography
+
+\end{document}
