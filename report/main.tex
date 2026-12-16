@@ -370,7 +370,7 @@ A threshold on first-touch density and contiguous run selects the regions that b
 
 \textbf{The possible khugepaged defect.} The repeated collapse attempts of \S\ref{sec:k73} may be a defect in khugepaged. To decide, we would (1) trace khugepaged with \code{ftrace} or BPF to confirm that every attempt aborts in \code{collapse\_huge\_page()} because the folio already has the target size, (2) reproduce the behaviour on bare metal and on the current mainline kernel, to exclude effects of the KVM guest and of changes after 7.3.8, and (3) search the \code{linux-mm} mailing list for an existing report or fix. If the behaviour is confirmed and not intended, we would send a bug report to the \code{linux-mm} list and the maintainers of the mTHP collapse code, with a minimal reproducer (a dense 512\,MiB region collapsed into 64\,KiB folios, scanned every 100\,ms), the \code{collapse\_alloc} counts of Figure~\ref{fig:bug} and the source analysis above. A candidate fix is to skip, during the scan, a range that is already mapped by folios of the target size.
 
-\textbf{Reproducibility.} Each experiment has one script in \code{thp\_study/}; host THP settings are recorded before a run and restored after it. Raw samples, summaries and plots are in the project repository.
+\textbf{Reproducibility.} Each experiment has one script in \code{thp\_study/}; host THP settings are recorded before a run and restored after it. The code, the scripts, the raw samples, the summaries and the plots are in the project repository: \url{https://github.com/Ectalite/advos-project}.
 
 \small
 \printbibliography
