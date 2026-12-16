@@ -1,0 +1,9 @@
+mst_easy
+flow_easy
+topologicalorder_easy
+bipartite_matching_easy
+steinertree_easy
+bridges_easy
+maxclique_easy
+bluesky_quotes
+bluesky_replies

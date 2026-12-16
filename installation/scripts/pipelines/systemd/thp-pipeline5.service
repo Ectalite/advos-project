@@ -1,0 +1,18 @@
+[Unit]
+Description=THP study E8: bpf_fault handler benchmarks (runs only on the bpf_fault kernel, once)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=advos2026-1
+Group=advos2026-1
+WorkingDirectory=/home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking
+# bpf_fault's struct_ops program needs CAP_BPF (+ CAP_PERFMON); ambient so every benchmark process inherits them.
+AmbientCapabilities=CAP_BPF CAP_PERFMON
+ExecStart=/bin/bash /home/advos2026-1/benchmarks/pipeline5.sh
+StandardOutput=append:/home/advos2026-1/benchmarks/pipeline5.log
+StandardError=append:/home/advos2026-1/benchmarks/pipeline5.log
+
+[Install]
+WantedBy=multi-user.target

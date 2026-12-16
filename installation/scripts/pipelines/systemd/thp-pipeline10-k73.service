@@ -1,0 +1,17 @@
+[Unit]
+Description=THP study K73: kernel THP + userfaultfd handler benchmarks on mainline 7.3.8 (runs only on 7.3.8-thp73, once)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=advos2026-1
+Group=advos2026-1
+WorkingDirectory=/home/advos2026-1/gregory/CS477-Proj-THP_Benchmarking
+AmbientCapabilities=CAP_PERFMON
+ExecStart=/bin/bash /home/advos2026-1/benchmarks/pipeline10_k73.sh
+StandardOutput=append:/home/advos2026-1/benchmarks/pipeline10_k73.log
+StandardError=append:/home/advos2026-1/benchmarks/pipeline10_k73.log
+
+[Install]
+WantedBy=multi-user.target
