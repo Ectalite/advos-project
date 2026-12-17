@@ -37,10 +37,15 @@
 }
 
 @inproceedings{temeraire,
-  author       = {Hunter, A. H. and Kennelly, Chris and Turner, Paul and Gove, Darryl and Moseley, Tipp and Ranganathan, Parthasarathy},
+  author       = {A. H. Hunter and Chris Kennelly and Paul Turner and Darryl Gove and Tipp Moseley and Parthasarathy Ranganathan},
   title        = {Beyond malloc efficiency to fleet efficiency: a hugepage-aware memory allocator},
-  booktitle    = {15th USENIX Symposium on Operating Systems Design and Implementation (OSDI)},
+  booktitle    = {15th {USENIX} Symposium on Operating Systems Design and Implementation ({OSDI} 21)},
   year         = {2021},
+  isbn         = {978-1-939133-22-9},
+  pages        = {257--273},
+  url          = {https://www.usenix.org/conference/osdi21/presentation/hunter},
+  publisher    = {{USENIX} Association},
+  month        = jul
 }
 
 @inproceedings{ingens,
@@ -78,4 +83,63 @@
   eprint       = {2512.04475},
   eprinttype   = {arXiv},
   year         = {2025},
+}
+
+@online{userfaultfd,
+  author       = {{The Linux kernel documentation}},
+  title        = {Userfaultfd},
+  url          = {https://docs.kernel.org/admin-guide/mm/userfaultfd.html},
+}
+
+@online{madvise,
+  author       = {{Linux man-pages project}},
+  title        = {madvise(2): give advice about use of memory},
+  url          = {https://man7.org/linux/man-pages/man2/madvise.2.html},
+}
+
+@online{mthpcollapse,
+  author       = {Pache, Nico},
+  title        = {[PATCH 7.2 v16 00/13] khugepaged: {mTHP} support},
+  year         = {2026},
+  url          = {https://ratatoskr.run/lkml/2026/04/3519474/t},
+}
+
+@online{redislatency,
+  author       = {{Redis documentation}},
+  title        = {Diagnosing latency issues},
+  url          = {https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/},
+}
+
+@inproceedings{fleetbench,
+  author       = {Abel, Andreas and Li, Yuying and O'Grady, Richard and Kennelly, Chris and Gove, Darryl},
+  title        = {A Profiling-Based Benchmark Suite for Warehouse-Scale Computers},
+  booktitle    = {2024 IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)},
+  year         = {2024},
+}
+
+@inproceedings{hpcc,
+  author       = {Luszczek, Piotr and Bailey, David H. and Dongarra, Jack J. and Kepner, Jeremy and Lucas, Robert F. and Rabenseifner, Rolf and Takahashi, Daisuke},
+  title        = {The {HPC} Challenge ({HPCC}) Benchmark Suite},
+  booktitle    = {Proceedings of the 2006 ACM/IEEE Conference on Supercomputing (SC '06)},
+  year         = {2006},
+}
+
+@inproceedings{vmitosis,
+  author       = {Panwar, Ashish and Achermann, Reto and Basu, Arkaprava and Bhattacharjee, Abhishek and Gopinath, K. and Gandhi, Jayneel},
+  title        = {Fast Local Page-Tables for Virtualized {NUMA} Servers with {vMitosis}},
+  booktitle    = {26th International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  year         = {2021},
+}
+
+@manual{armarm,
+  author       = {{Arm Limited}},
+  title        = {Arm Architecture Reference Manual for {A}-profile architecture},
+  note         = {DDI 0487},
+  url          = {https://developer.arm.com/documentation/ddi0487/latest},
+}
+
+@manual{amdzen,
+  author       = {{Advanced Micro Devices}},
+  title        = {Software Optimization Guide for {AMD} Family 17h Processors},
+  note         = {Publication 55723},
 }
