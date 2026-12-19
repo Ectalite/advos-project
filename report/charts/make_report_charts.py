@@ -23,16 +23,30 @@ import make_charts as mc  # noqa: E402
 mc.OUT = HERE
 
 
+def rfmt(v):
+    """Value labels: 2 decimals below 3, 1 decimal below 10, integer above."""
+    if round(v, 1) >= 10:
+        return f"{v:.0f}"
+    if v >= 3:
+        return f"{v:.1f}"
+    return f"{v:.2f}"
+
+
+# One row order and one x range for the three bar charts of the external programs (Figures 2, 3, 5).
+LO, HI, TICKS = 0.1, 40, [0.1, 0.3, 1, 3, 10, 30]
+XLAB = "time vs 4\\,KiB pages (log; left = faster)"
+
+
 def no_policy():
     # E8 (policy 384/256 and always baseline) + E9 (no policy), Linux 6.17, time vs never.
     mc.hbars("no_policy_time",
              [("GUPS", [0.661, 1 / 1.51, 0.695]), ("GAPBS PageRank", [0.676, 0.71, 0.679]),
+              ("Redis fork", [0.144, 0.15, 0.817]),
               ("GAPBS CC", [0.769, 1.23, 0.948]), ("GAPBS BFS", [0.917, 2.03, 1.223]),
-              ("Redis fork", [0.144, 0.15, 0.817]), ("GraphSAGE quotes", [0.631, 5.2, 2.557]),
+              ("GraphSAGE quotes", [0.631, 5.2, 2.557]),
               ("GraphSAGE algo.", [0.997, 18.3, 9.989])],
              [("always", "always"), ("uffd", "handler, 384/256"), ("nopol", "handler, no policy")],
-             0.1, 30, [0.1, 0.3, 1, 3, 10, 30], "time vs 4\\,KiB pages (log; left = faster)",
-             width=4.4, row_h=0.5, label_w=2.3, bar_h=0.12)
+             LO, HI, TICKS, XLAB, width=4.4, row_h=0.57, label_w=2.3, bar_h=0.125, vfmt=rfmt)
     mc.hbars("no_policy_huge",
              [("GUPS", [8190 / 1024, 8192 / 1024, 8040 / 1024]),
               ("GraphSAGE", [7264 / 1024, 7552 / 1024, 6902 / 1024]),
@@ -84,9 +98,9 @@ def sweep():
     o.append(f"\\node[font=\\scriptsize,text=cmuted,anchor=south,rotate=90] at (-0.6,{H/2}) "
              "{steady-state time vs 4\\,KiB (geo.\\ mean)};")
     named = {("disabled", "0", "0"): ("base", "4\\,KiB pages", "south west"),
-             ("always", "0", "0"): ("always", "always", "south east"),
+             ("always", "0", "0"): ("always", "always", "north"),
              ("selective", "384", "256"): ("uffd", "384/256", "north"),
-             ("selective", "256", "64"): ("uffdnew", "256/64", "south"),
+             ("selective", "256", "64"): ("uffdnew", "256/64", "north west"),
              ("selective", "1", "1"): ("nopol", "1/1, no policy", "north west")}
     for k, (m, t) in sorted(pts.items()):
         if k not in named:
@@ -110,12 +124,49 @@ def handler_vs_always():
               ("Redis fork", [0.17, 0.18]), ("Fleetbench", [0.90, 0.93]),
               ("GAPBS CC", [0.82, 1.60]), ("GAPBS BFS", [0.93, 3.18]),
               ("GraphSAGE quotes", [0.69, 8.4]), ("GraphSAGE algo.", [0.99, 29])],
-             [("always", "always"), ("uffd", "handler, 384/256")], 0.1, 40, [0.1, 0.3, 1, 3, 10, 30],
-             "time vs 4\\,KiB pages (log; left = faster)", width=5.4, row_h=0.45, label_w=2.4, bar_h=0.16)
+             [("always", "always"), ("uffd", "handler, 384/256")], LO, HI, TICKS, XLAB,
+             width=5.4, row_h=0.45, label_w=2.4, bar_h=0.15, vfmt=rfmt)
+
+
+def bpf_and_threads():
+    # E8 (Linux 6.17): always vs handler vs BPF handler, time vs never. Same values as the slides.
+    mc.hbars("bpf",
+             [("GUPS", [1 / 1.51, 1 / 1.51, 1 / 1.46]), ("GAPBS CC", [0.77, 1.23, 0.96]),
+              ("GAPBS BFS", [0.92, 2.03, 1.19]), ("GraphSAGE quotes", [0.63, 5.2, 1.34]),
+              ("GraphSAGE algo.", [1.00, 18.3, 5.9])],
+             [("always", "always"), ("uffd", "handler"), ("bpf", "BPF handler")], LO, HI, TICKS,
+             XLAB, width=4.6, row_h=0.57, bar_h=0.125, vfmt=rfmt)
+    # E11a: population cost per page vs threads, dense, 1 GiB.
+    mc.lines("threads", ["1", "2", "4", "8"],
+             [("base", "4\\,KiB pages", [2.06, 1.11, 0.58, 0.30]),
+              ("always", "always", [1.71, 0.55, 0.27, 0.15]),
+              ("uffd", "handler", [6.58, 7.99, 5.00, 4.19]),
+              ("bpf", "BPF handler", [4.11, 1.69, 0.87, 0.42])],
+             0.1, 10, [0.1, 0.3, 1, 3, 10], "$\\mu$s per page (log)", "threads", width=3.0, height=2.5)
+    spread_end_labels(os.path.join(HERE, "threads.tex"), gap=0.3)
+
+
+def spread_end_labels(path, gap):
+    """Push line-end labels apart vertically so that none overlap (keeps their order)."""
+    import re
+    with open(path) as f:
+        lines_ = f.read().splitlines()
+    pat = re.compile(r"(\\node\[font=\\scriptsize,text=cink,anchor=west\] at \([0-9.]+,)(-?[0-9.]+)(\).*)")
+    idx = [(i, float(m.group(2))) for i, l in enumerate(lines_) if (m := pat.match(l))]
+    order = sorted(idx, key=lambda t: t[1])
+    ys = [y for _, y in order]
+    for k in range(1, len(ys)):
+        ys[k] = max(ys[k], ys[k - 1] + gap)
+    for (i, _), y in zip(order, ys):
+        m = pat.match(lines_[i])
+        lines_[i] = f"{m.group(1)}{y:.3f}{m.group(3)}"
+    with open(path, "w") as f:
+        f.write("\n".join(lines_) + "\n")
 
 
 if __name__ == "__main__":
     handler_vs_always()
+    bpf_and_threads()
     no_policy()
     bug_attempts()
     p = sweep()
